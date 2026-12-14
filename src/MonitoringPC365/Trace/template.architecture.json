@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "MonitoringPC365 · Trasa procesu",
+    "output": ".archify/architecture-trasa-20261214-142857/trasa.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "origin",
+      "type": "external",
+      "label": "Původ spuštění",
+      "sublabel": "MPC_PARENT_NAME_00000",
+      "explanation": "MPC_CHAIN_TEXT"
+    },
+    {
+      "id": "process",
+      "type": "backend",
+      "label": "MPC_PROCESS_NAME_00000",
+      "sublabel": "MPC_PROCESS_ID_TIME_00",
+      "explanation": "MPC_PROCESS_TEXT"
+    },
+    {
+      "id": "read",
+      "type": "database",
+      "label": "Čtení I/O",
+      "sublabel": "MPC_READ_RATE_00",
+      "explanation": "Zahrnuje čtení ze souborů, sítě a dalších zařízení."
+    },
+    {
+      "id": "write",
+      "type": "database",
+      "label": "Zápis I/O",
+      "sublabel": "MPC_WRITE_RATE_00",
+      "explanation": "Přenosy zahrnují také síť a zařízení. Fyzický disk se identifikuje samostatně."
+    }
+  ],
+  "connections": [
+    {
+      "id": "parent",
+      "from": "origin",
+      "to": "process",
+      "label": "rodič"
+    },
+    {
+      "id": "reads",
+      "from": "process",
+      "to": "read",
+      "label": "čtení"
+    },
+    {
+      "id": "writes",
+      "from": "process",
+      "to": "write",
+      "label": "zápis",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Dostupný řetězec spuštění",
+      "items": [
+        "MPC_CHAIN_TEXT"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Vybraný snímek",
+      "items": [
+        "MPC_PROCESS_TEXT"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Původ přenosů",
+      "items": [
+        "MPC_IO_TEXT"
+      ]
+    }
+  ]
+}
