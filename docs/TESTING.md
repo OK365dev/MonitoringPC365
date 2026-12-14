@@ -1,0 +1,54 @@
+# Ověření MonitoringPC365
+
+Příkazy spouštěj z kořene projektu v PowerShellu na Windows 11 x64 s .NET 10 SDK. Běžné měření zkoušej pod uživatelským účtem.
+
+```powershell
+dotnet build tests/MonitoringPC365.Checks -c Release -warnaserror
+dotnet run --project tests/MonitoringPC365.Checks -c Release --no-build
+dotnet run --project tests/MonitoringPC365.Checks -c Release --no-build -- --live --ui
+```
+
+První běh kontroluje výpočty z umělých vzorků, ztracené údaje, změnu identity PID, limit počtu snímků a vypršení historie. Druhý navíc čte živé čítače Windows a otevře na pět sekund okno. Ověřuje přepnutí snímku, návrat k živým hodnotám, vypršení výběru a příchod měření do tabulky. Při omezení přístupu k čítačům může živá kontrola selhat. Zaznamenej prostředí a konkrétní nedostupnou metriku.
+
+Kontroly také ověřují vyhledání neaktivního procesu, filtrování, řazení s neznámou hodnotou, omezení počtu řádků a vážení diskových údajů. Zkouška okna navíc prověřuje pauzu, zachování seznamu při příchodu nového vzorku, změnu filtru a řazení, přepnutí disku, interval a návrat k aktuálním datům.
+
+## Ruční kontrola
+
+Před závěrečnou zátěží spusť i výše uvedené regresní kontroly. Zahrnují opožděné přenosy při naplnění fronty, hodinovou hranici, výměnu procesu bez doručené události, neodpovídajícího pomocníka a stav zobrazení bez dalšího vzorku. Test WebView2 kontroluje skutečné nastavení profilu po vykreslení. Rozsah a omezení shrnuje [zpráva z revize](REVIEW-2026-12-14.md).
+
+1. Spusť aplikaci. Při kopírování vlastního většího souboru sleduj čtení a zápis. Vliv cache může posunout fyzický přenos v čase.
+2. Vyber špičku myší. Šipkami procházej vzorky, přepni řazení a ověř stejný čas grafu i tabulky. Esc při zaměření grafu nebo tlačítko vrátí živý přehled.
+3. Přepni časová okna 1, 5 a 60 minut. Po 61 minutách ověř vypršení nejstaršího vzorku, po uspání mezeru a po novém spuštění prázdnou historii.
+4. Porovnej CPU a RAM se Správcem úloh a disky s čítači PhysicalDisk v nástroji Perfmon. Zaznamenej dobu měření, interval vzorkování a odchylku. U procesů zohledni souhrn všech typů I/O.
+5. Změř paměť, čas CPU a vlastní zápisy monitoru po zahřátí a po hodině. Porovnej s klidovým stavem, ověř odezvu při změně velikosti okna i při 150% měřítku.
+6. Zavři okno a ověř ukončení procesu. Výsledek a zbývající omezení přidej do [deníku](LOG.md).
+7. Při pozastavení odroluj do středu tabulky, počkej několik vzorků a ověř zachování řádků i pozice. Otestuj hledání, kombinaci s filtrem a dvojí kliknutí na záhlaví s odstupem. Po obnovení ověř zachování filtru.
+8. Tažením v obou směrech vyber stejný interval v grafu disku. Porovnej průměry a čas posledního snímku u procesů. Změň disk a ověř, že se graf vztahuje k vybrané instanci.
+9. Otevři detail řádku Enterem a myší. Porovnej jeho čas a hodnoty s tabulkou. U ukončeného procesu zkontroluj, že se za něj nevydává jiná instance stejného PID. V Archify ověř čitelnost a reakci při kliknutí na uzel. Dotaz pro internet kontroluj v nápovědě tlačítka.
+
+## Živá kontrola ETW ve Windows 11
+
+Volitelná kontrola používá zvláštní sestavení. Po potvrzení UAC čeká na první dávku, pak zapíše a načte 64 KiB v novém dočasném souboru s automatickým odstraněním. Kontroluje čas, PID, čas vzniku procesu, jedinečné jméno a oba objemy FileIO. Objem fyzického zápisu uvádí zvlášť. Test neprokazuje zánik systémové relace při pádu.
+
+```powershell
+dotnet build src/MonitoringPC365 -c Release -warnaserror -p:EtwCheck=true
+& .\src\MonitoringPC365\bin\EtwProbe\Release\net10.0-windows\MonitoringPC365.exe --check-etw
+```
+
+Kód 0 znamená úspěch, 3 zrušenou výzvu UAC, 4 chybu měření, 5 chybějící začátek sběru, 6 neúplné přiřazení a 7 chybu oznámenou pomocníkem.
+
+1. Spusť monitor s běžnými právy. Odmítni UAC a ověř pokračování základních čítačů. Poté zahaj novou relaci a potvrď samostatný pomocný program.
+2. Ve vlastním testovacím adresáři zapiš a načti soubor s jedinečným názvem. Ponech testovací proces otevřený. Zaznamenej časy operací a vyčkej na doručení událostí.
+3. Vyber interval a ověř zdroj, cestu a objem souborového požadavku. Porovnej fyzické přenosy s WPA s ohledem na cache. Přepni na jiný fyzický disk a ověř výběr. Detail procesu musí odpovídat konkrétní instanci. Zkontroluj i souhrn v Archify.
+4. Zopakuj se zaniklým krátkým procesem. Ověř, že nejistá identita nezpůsobí záměnu. Zkontroluj hlášení ztrát při vysokém provozu.
+5. Ukonči ETW, pak zavři monitor při nové aktivní relaci. V izolovaném testovacím prostředí vyzkoušej i pád vlastního testovacího UI. Zkontroluj uvolnění pomocníka a jeho relace. Ponech ostatní systémové relace nedotčené.
+
+## Podklady pro článek
+
+Po běžném sestavení spusť z kořene projektu následující příkaz. Vytvoří nebo nahradí šest PNG v `docs/clanek`. Nepoužívá živé měření ani soubory v modelové složce Atlas. Diagram potřebuje WebView2.
+
+```powershell
+& .\tests\MonitoringPC365.Checks\bin\Release\net10.0-windows\MonitoringPC365.Checks.exe --article
+```
+
+Ověř 64 MiB ve výběru, 32 MiB u největšího výstupu, pomlčky u čteného manifestu a označení SIMULACE na všech snímcích. Kontrola `--ui` navíc ověřuje malou a velkou ikonu okna přes [WM_GETICON](https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-geticon) a verzi s autorem v dialogu.

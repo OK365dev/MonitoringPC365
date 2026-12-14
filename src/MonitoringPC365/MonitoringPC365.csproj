@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <Version>1.0.0</Version>
+    <Authors>Radek Vlach &amp; Codex</Authors>
+    <Company>$(Authors)</Company>
+    <ApplicationIcon>Assets/MonitoringPC365.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <!-- The integration test uses the same executable identity and a separate output directory. -->
+  <PropertyGroup Condition="'$(EtwCheck)' == 'true'">
+    <StartupObject>MonitoringPC365.EtwCheck</StartupObject>
+    <OutputType>Exe</OutputType>
+    <DisableWinExeOutputInference>true</DisableWinExeOutputInference>
+    <OutputPath>bin/EtwProbe/$(Configuration)/</OutputPath>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(EtwCheck)' == 'true'">
+    <Compile Include="../../tests/EtwCheck.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets/MonitoringPC365.ico;Assets/Logo.png" />
+    <ProjectReference Include="../MonitoringPC365.Collector/MonitoringPC365.Collector.csproj" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <EmbeddedResource Include="Trace/template.html" LogicalName="ArchifyProcessTrace" />
+    <None Update="Trace/LICENSE;Trace/NOTICE;Trace/LICENSE-MIT;Trace/THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest"/>
+    <InternalsVisibleTo Include="MonitoringPC365.Checks" />
+  </ItemGroup>
+</Project>
