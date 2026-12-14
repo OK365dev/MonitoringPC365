@@ -1,6 +1,6 @@
 # Práce na MonitoringPC365
 
-Pro vývoj a aktualizaci stavu použij projektový [skill](.agents/skills/monitoringpc365/SKILL.md). [README](README.md) obsahuje mapu záznamů, [úkoly](TASKS.md) určují aktuální postup.
+Pro vývoj a aktualizaci stavu použij projektový [skill](.agents/skills/monitoringpc365/SKILL.md). [Podrobná příručka](docs/PRIRUCKA.md) obsahuje mapu záznamů, [úkoly](TASKS.md) určují aktuální postup.
 
 ## Bezpečný a čitelný kód
 
