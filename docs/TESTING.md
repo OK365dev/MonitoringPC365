@@ -43,6 +43,10 @@ Kód 0 znamená úspěch, 3 zrušenou výzvu UAC, 4 chybu měření, 5 chybějí
 4. Zopakuj se zaniklým krátkým procesem. Ověř, že nejistá identita nezpůsobí záměnu. Zkontroluj hlášení ztrát při vysokém provozu.
 5. Ukonči ETW, pak zavři monitor při nové aktivní relaci. V izolovaném testovacím prostředí vyzkoušej i pád vlastního testovacího UI. Zkontroluj uvolnění pomocníka a jeho relace. Ponech ostatní systémové relace nedotčené.
 
+## Licenční soubory v distribučním balíčku
+
+Po sestavení distribučního balíčku ověř, že složka `Trace` obsahuje soubory `LICENSE`, `NOTICE`, `LICENSE-MIT` a `THIRD_PARTY_NOTICES.md` z vydání Archify uvedeného ve šabloně. Vložená šablona obsahuje označení úprav a text licence písma JetBrains Mono. Tyto údaje zachovej také při aktualizaci Archify.
+
 ## Podklady pro článek
 
 Po běžném sestavení spusť z kořene projektu následující příkaz. Vytvoří nebo nahradí šest PNG v `docs/clanek`. Nepoužívá živé měření ani soubory v modelové složce Atlas. Diagram potřebuje WebView2.

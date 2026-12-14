@@ -53,3 +53,8 @@
 - Naplánována verze 1.1 s přehledem RAM, systémové souborové cache a místním náhledem schránky na vyžádání. Implementace všech čtyř úkolů M5 čeká.
 - V AGENTS.md je pravidlo pro celý projekt. Luna přebírá rutinní práci, Astra změny kódu a Sol hlavní plánování a koordinaci.
 - Ověřeny odkazy a rozdíl dokumentace. Sestavení Release v oddělené výstupní složce prošlo bez chyb a varování. Původní výstupní složka byla při kontrole obsazená spuštěným procesem.
+
+## 14. 12. 2026 · M4-03, licenční oznámení Archify
+
+- Čtyři licenční soubory odpovídají vydání Archify 3.3.5. HTML šablona obsahuje na začátku označení našich úprav.
+- V místním výstupu `dotnet publish` zůstaly všechny čtyři soubory beze změny. V prostředcích sestavené knihovny bylo ověřeno označení úprav, oznámení Archify i licence písma JetBrains Mono. Finální instalátor se bude ověřovat při vydání.
