@@ -1,67 +1,35 @@
 # MonitoringPC365
 
-Lokální monitor pro Windows 11 x64. Zobrazuje souhrn i jednotlivé fyzické disky, vytížení CPU, obsazení RAM a dostupné procesy. Aplikace běží při otevřeném okně s právy uživatele.
+**Co právě vytěžuje můj počítač?** MonitoringPC365 je aplikace pro Windows 11, která pomáhá zjistit, proč disk pracuje, co zatěžuje procesor a které programy zabírají paměť. Když aktivita vyskočí jen na okamžik, můžeš se k ní vrátit v grafu.
 
-## Spuštění
+![Hlavní okno s grafy disku, procesoru a paměti. Ve vybraném okamžiku je v tabulce zvýrazněný PowerShell.](docs/clanek/01-disk-D.png)
 
-Vpravo nahoře otevři tlačítkem **ⓘ O aplikaci** údaje o verzi a autorovi. Pro hlavní panel používej aktuální sestavení ze složky `bin/Release`. Ikona je součástí programu.
+*Ukázka rozhraní se simulovanými hodnotami.*
 
-Pro sestavení stačí .NET 10 SDK s podporou WPF. Z kořene projektu v PowerShellu spusť
+## Co v aplikaci najdeš
 
-```powershell
-dotnet run --project src/MonitoringPC365 -c Release
-```
+- **Přehled výkonu.** Sleduj využití procesoru a paměti, čtení a zápis na jednotlivých discích a přehled procesů v jednom okně.
+- **Pauzu a historii až 60 minut.** Zastav aktualizaci obrazovky, vyber špičku v grafu a v klidu si prohlédni procesy v daném čase.
+- **Vyhledávání a detail procesu.** Najdi program podle názvu, seřaď výsledky podle zátěže a kliknutím zobraz dostupný popis, cestu a údaje o vydavateli. Název můžeš jedním kliknutím vyhledat na webu.
+- **Soubory a původ spuštění.** Zapni podrobné měření a zjisti, do kterých souborů se v daném čase zapisovalo. Diagram Archify ukáže dostupnou cestu od programu, který práci spustil, k procesu, který ji provedl.
 
-Po sestavení lze přímo otevřít `src/MonitoringPC365/bin/Release/net10.0-windows/MonitoringPC365.exe`. Ponech ho vedle souborů DLL a JSON i podsložek. Ke spuštění sestavené verze je potřeba .NET Desktop Runtime 10 x64. Interaktivní diagram používá Microsoft Edge WebView2 Runtime.
+## Když disk pracuje i v nečinnosti
 
-## Jak číst grafy
+1. Vyber disk a sleduj čtení a zápis v grafu.
+2. Jestli chceš vidět konkrétní soubory, před měřením klikni na **Spustit ETW** a potvrď oprávnění ve Windows.
+3. Jakmile disk začne pracovat, označ tažením příslušný čas v grafu. Přehled můžeš zároveň pozastavit.
+4. Otevři **Soubory ETW**. Uvidíš dostupné názvy souborů, množství dat a čas prvního a posledního zápisu.
 
-- Po prvních dvou odečtech se zobrazí rychlosti. Tlačítka 1, 5 a 60 minut určují nejdelší zobrazený úsek. Časová osa se postupně naplňuje od spuštění.
-- Klikni na diskový graf pro snímek nejbližší vybranému času. Šipkami přejdeš mezi vzorky. Esc při zaměření grafu nebo **Zpět naživo** obnoví aktuální přehled. Sběr pokračuje i během prohlížení historie. Po opuštění zobrazeného intervalu se výběr uvolní.
-- Tažením v grafu vybereš interval. U disku uvidíš průměrné rychlosti, aktivní čas, počet operací za sekundu (IOPS) a průměrnou latenci. CPU, RAM a seznam procesů odpovídají konci výběru. Čas snímku je vedle názvu tabulky.
-- Graf měří fyzické disky. Přenosy procesů zahrnují také síť a zařízení. Ruční zásahy jsou v plánu pro M3.
+![Tabulka fyzických přenosů s cestami k souborům, časy prvního a posledního zápisu a objemem dat.](docs/clanek/04-zapisy.png)
 
-## Proč pracuje disk
+*Ukázka zápisů na disk D: se simulovanými hodnotami.* [Další snímky včetně diagramu Archify](docs/clanek/Popisky.md)
 
-1. Před sledovanou činností klikni na **Spustit ETW** a potvrď pomocný program `MonitoringPC365.Collector.exe` ve Windows. Při odmítnutí pokračuje základní měření. ETW je volitelné a pracuje od okamžiku spuštění.
-2. Vyber konkrétní disk a tažením označ interval. Bez označeného intervalu se použije posledních 10 sekund před zobrazeným snímkem. **Pozastavit** podrží zobrazený čas.
-3. Klikni na **Soubory ETW** pod grafem. Karta **Fyzický disk** ukazuje přenosy vybraného disku. Karta **Souborové požadavky** zahrnuje operace napříč disky včetně těch, které mohla vyřídit cache. Objemy obou karet se mohou překrývat. Tlačítko **Obnovit** načte i mezitím doručené události za stejný interval.
-4. Pro konkrétní proces otevři jeho řádek a zvol **Soubory ETW**. Zde se zobrazí jen události přiřazené shodnému PID a času vzniku procesu. Souhrn v Archify obsahuje název souboru z největšího doloženého přenosu s dostupnou cestou. Přednost mají fyzické přenosy.
-5. **Zastavit ETW** ukončí sběr. Záznamy zůstávají v paměti nejvýše hodinu, do zahájení nové relace nebo zavření okna. Při vysokém provozu může 32 768 událostí pokrýt jen krátký úsek. V záhlaví sleduj čas pokrytí a ztráty.
+## Jak aplikaci vyzkoušet
 
-Funkce ETW je experimentální. Živý test ověřil přiřazení kontrolního zápisu a čtení 64 KiB ke konkrétnímu procesu a souboru. Podrobný výsledek je v [deníku](docs/LOG.md). UAC potvrď pod stejným účtem, pod kterým běží monitor. Souborové požadavky nezahrnují stránkování Windows. Fyzické přenosy zůstávají samostatné.
+MonitoringPC365 je ve vývoji pro Windows 11 (64bit). Aktuální verzi lze sestavit ze zdrojového kódu podle postupu v [podrobné příručce](docs/PRIRUCKA.md#spuštění).
 
-V tabulce najdeš čas prvního a posledního zaznamenaného zápisu do souboru v daném výběru. Pomlčka označuje chybějící zápis. Součet v záhlaví zahrnuje i řádky za limitem 100 položek. V Archify se nad diagramem zobrazí největší zápis mezi zobrazenými řádky s ověřenou instancí procesu a známou cestou. Přednost má fyzický disk. [Ukázka se simulovanými daty](docs/clanek/Popisky.md) sleduje PowerShell spuštěný z Codexu.
+Aplikace sleduje výkon při otevřeném okně a naměřenou historii drží v paměti. Základní přehled se spouští bez oprávnění správce. Windows si vyžádá potvrzení při zapnutí podrobného měření.
 
-## Jak najít proces
+## Autorství
 
-1. Klikni na **Pozastavit**. Grafy a řádky zůstanou na místě, další měření se ukládají do historie. **Pokračovat** přejde na poslední vzorek.
-2. Napiš část názvu, název s příponou `.exe` nebo přesné číselné PID. Přidej filtr pro aktivní I/O, čtení, zápis nebo využití CPU. **Vymazat** zruší hledání i filtr.
-3. Kliknutím na záhlaví vyber řazení. Další kliknutí na stejné záhlaví otočí směr. **I/O celkem** je součet čtení a zápisu. RAM odpovídá pracovní sadě. Pomlčka znamená nedostupný údaj.
-
-Historie má nejvýše 60 minut, 3 600 snímků a dva miliony řádků procesů. Při větší zátěži na paměť kvůli počtu procesů může být kratší. Jakmile vyprší snímek, na kterém byl přehled pozastaven, zobrazení se vrátí naživo.
-
-## Co je to za proces
-
-Klikni na řádek nebo zaměř proces klávesnicí a stiskni Enter. Detail podrží vybraný snímek, zobrazí cestu, údaje souboru, stav podpisu a vysvětlení přenosů. Při prohlížení historie pocházejí verze a podpis z aktuálního souboru na zachycené cestě. U rozpoznané komponenty Dell AWCC je k dispozici české vysvětlení. U ostatních programů se detail opírá o dostupný název produktu a popis souboru.
-
-- **Zobrazit trasu v Archify** otevře diagram v aplikaci. Ukazuje bezprostředního rodiče, vybraný proces a celkové I/O. Celý dostupný řetězec je také v kartě pod diagramem. Při ukončení procesu nebo nedostatku oprávnění může část původu chybět.
-- **Vyhledat na internetu** otevře Google ve výchozím prohlížeči. Dotaz obsahuje pouze název spustitelného souboru. Před kliknutím jej lze zkontrolovat v nápovědě tlačítka.
-
-Při zkoumání práce AI agenta zkontroluj i program spuštěný přes jeho terminál. Řetězec ukáže souvislost mezi procesy. U krátce běžících nástrojů může být identita i rodič nedostupný. V takovém případě zkontroluj události za celý disk.
-
-## Kam co zapisujeme
-
-| Obsah | Soubor |
-| --- | --- |
-| Rozsah, pořadí milníků a podmínky dokončení | [ROADMAP.md](ROADMAP.md) |
-| Konkrétní práce, chyby a jejich aktuální stav | [TASKS.md](TASKS.md) |
-| Rozhodnutí, důvody a hranice oprávnění | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| Opakovatelné kontroly a ruční scénáře | [docs/TESTING.md](docs/TESTING.md) |
-| Datované výsledky, omezení a otevřené otázky | [docs/LOG.md](docs/LOG.md) |
-| Zásady bezpečného a čitelného kódu | [AGENTS.md](AGENTS.md) |
-| Pracovní postup pro Codex | [SKILL.md](.agents/skills/monitoringpc365/SKILL.md) |
-| Agent pro revizi před testy | [monitoring-review](.codex/agents/monitoring-review.toml) |
-| Opravy, výsledky a meze předběžné kontroly | [Revize ze 14. 12. 2026](docs/REVIEW-2026-12-14.md) |
-
-V dalším chatu lze zadat třeba „Použij $monitoringpc365 a ověř živý sběr ETW podle testovacího plánu.“
+**Radek Vlach** · vytvořeno s pomocí Codexu.
