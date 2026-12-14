@@ -31,3 +31,18 @@ Sběr běží pouze po dobu otevření aplikace. Historie zůstává v paměti n
 - Hotovo po zkoušce na čistých Windows 11 s běžným účtem a zaznamenání výsledků do [deníku](docs/LOG.md).
 
 Mimo rozsah první verze jsou vzdálená správa, monitorování po zavření aplikace, GPU, samostatný síťový panel a automatická reakce na hrozby.
+
+## M5 · Verze 1.1 · Schránka a paměť
+
+Plánované rozšíření navazuje na ověření první verze. Přidá záložku **Paměť** a samostatný pohled **Schránka**. Cache v této verzi znamená souborovou mezipaměť Windows v RAM.
+
+| Etapa | Co uvidí uživatel | Jak ověříme výsledek |
+| --- | --- | --- |
+| 1. RAM | Využitá a dostupná fyzická paměť, vývoj v čase a nejsilnější spotřebitelé mezi procesy. Vedle paměti fyzicky přítomné v RAM bude vysvětlený i ukazatel potvrzené paměti (commit). | Porovnání stejných veličin se Správcem úloh před spuštěním vlastního testovacího programu, při jeho růstu a po ukončení. Hodnoty procesů mohou zahrnovat sdílené stránky. |
+| 2. Cache | Velikost souborové cache Windows a, podle dostupných údajů, množství paměti v pohotovostním seznamu (standby). Popis vysvětlí, kterou paměť může systém podle potřeby využít znovu. | Porovnání proti RAMMap při opakovaném čtení vlastního testovacího souboru. Vysvětlit překryv počítadel a chybějící údaje označit jako nedostupné. |
+| 3. Schránka | Tlačítko **Zobrazit obsah schránky** načte její aktuální stav. Začneme omezeným náhledem obyčejného textu a informací o ostatních formátech. Podporu náhledu obrázků a seznamů souborů přidáme po ověření limitů. | Ověřit prázdnou a obsazenou schránku, velká data, nepodporované formáty a zavření náhledu. Používat jen připravené vzorky. |
+| 4. Ověření | Záložky fungují s běžnými uživatelskými právy. Měření paměti zachovává pauzu a historii do 60 minut. | Zopakovat srovnání metrik, zkoušku ukončení aplikace, hodinový běh a připravit snímky se simulovanými daty. |
+
+Obsah schránky se načítá na výslovný pokyn a zobrazuje se jen v nativním okně. Po jeho zavření aplikace náhled zahodí. Obsah se automaticky nesleduje, neukládá do historie ani záznamů a neodesílá. V této verzi se nepřidává mazání schránky, vyprazdňování cache, čtení obsahu paměti procesů ani prohlížení cache jednotlivých aplikací.
+
+Podklady pro měření a náhled poskytují [Windows Performance Information](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-performance_information), [RAMMap](https://learn.microsoft.com/en-us/sysinternals/downloads/rammap) a [dokumentace schránky Windows](https://learn.microsoft.com/en-us/windows/win32/dataxchg/using-the-clipboard). Úkoly M5 mají přiřazené modely v [TASKS.md](TASKS.md#měření-a-schránka-ve-verzi-11). Rozdělení práce platí pro celý projekt podle [AGENTS.md](AGENTS.md#rozdělení-práce-v-codexu).

@@ -36,4 +36,12 @@ Pomocník otevře vlastní náhodně pojmenovanou relaci Microsoft TraceEvent s 
 
 **Soukromí.** Cesty k souborům a účty mohou být osobní. Do projektových záznamů ukládat souhrny a anonymizované příklady. Při zavření uvolnit prostředky a zahodit historii.
 
+## Navrženo pro M5 · Paměť a schránka
+
+**RAM a cache.** Rozšířit stávající sběr systémových metrik. Význam dostupné RAM, potvrzené paměti (commit), souborové cache a standby zdokumentovat podle skutečně vybraných zdrojů. Překrývající se veličiny zobrazit odděleně. Výstupem jsou počty bajtů a jejich vývoj v čase.
+
+**Schránka.** Číst při výslovném místním požadavku v běžném uživatelském kontextu. Zobrazit omezený náhled bez vykonávání obsahu a aktivních odkazů. Obsah držet pouze po dobu zobrazení náhledu, mimo historické snímky, ETW, WebView2, výpisy i export. Připravit chování pro dočasně nedostupnou schránku a velikostní limity podle formátu.
+
+Rozsah a pořadí ověření popisuje [roadmapa M5](../ROADMAP.md#m5--verze-11--schránka-a-paměť).
+
 Nová rozhodnutí přidávej s datem, důvodem a dopadem. Při změně označ původní rozhodnutí jako nahrazené.

@@ -9,3 +9,19 @@ Pro vývoj a aktualizaci stavu použij projektový [skill](.agents/skills/monito
 - Odděl výpočty od UI. Pojmenuj metody podle činnosti a udržuj v nich jednu odpovědnost. U Win32 vysvětli důležité příznaky. Sdílej logiku, pokud má stejný význam a životní cyklus.
 - Záznamy o ověření udržuj bez výpisů osobních cest, účtů a seznamů procesů. Zásahy ověřuj pouze na vlastních testovacích cílech.
 - Po úpravě sestav Release s varováními jako chybami a proveď odpovídající scénáře z [testovacího plánu](docs/TESTING.md). Neověřené kroky uveď v deníku.
+
+## Rozdělení práce v Codexu
+
+Před každým úkolem vyber model podle typu práce. U smíšeného zadání rozděl činnosti podle následujících pravidel.
+
+| Model | Práce |
+| --- | --- |
+| GPT-6 Luna (`gpt-6-luna`) | Dokumentace, české popisky, opakovatelné kontroly, příprava testovacích dat, shrnutí výsledků a aktualizace úkolů. |
+| GPT-6.2 Sol (`gpt-6.2-sol`) | Plánování a koordinace. Použij ho také pro rutinní část, pokud Luna není dostupná. |
+| GPT-6.3 Astra (`gpt-6.3-astra`) | Návrh a změny aplikačního kódu včetně testovacího kódu, diagnostika obtížných chyb a odborná revize změn oprávnění, životního cyklu a nakládání s daty. Pokud je k dispozici jiná verze Astry, použij dostupnou Astru. |
+
+- Zadej modelu jen potřebné soubory, rozhodnutí a co má ověřit. Související rutinní podúkoly sluč. Výsledek předej jako krátké shrnutí s odkazy na soubory a testy.
+- Agenta přidej tehdy, když převezme jasně ohraničenou část. U drobné změny stačí jedna relace. Astra pro revizi má vycházet z rozdílu změn a výsledků již provedených kontrol.
+- Model lze zvolit pro novou relaci nebo pro dílčího agenta, pokud to podporuje dané prostředí. Jestli Astra není dostupná, u kódových úkolů tuto skutečnost sděl. Spotřebu sleduj v **Settings → Usage**, protože i práce dílčích agentů se započítává.
+
+Zdroje · [Modely Codexu](https://learn.chatgpt.com/docs/models) · [Dílčí agenti](https://learn.chatgpt.com/docs/agent-configuration/subagents) · [Spotřeba v Codexu](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex)
