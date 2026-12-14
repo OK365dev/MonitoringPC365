@@ -35,3 +35,12 @@ Pořadí vychází z [roadmapy](ROADMAP.md). Značky `[ ]` čeká, `[~]` rozprac
 - [ ] M4-02 Ověřit hranici oprávnění, soukromí, přístupnost a instalaci na čistém PC.
 - [x] M4-02a Vyčistit správu historie a ETW, vytvořit agenta pro revize, ověřit opravy a vybraná pravidla soukromí. [Zpráva z kontroly](docs/REVIEW-2026-12-14.md).
 - [ ] M4-03 Připravit podepsané vydání s instalátorem a ověřenou odinstalací.
+
+## Měření a schránka ve verzi 1.1
+
+| Úkol | Stav | Astra · implementace | Luna · příprava a rutinní ověření |
+| --- | --- | --- | --- |
+| M5-01 · RAM | [ ] | Doplnit systémové a procesní metriky, záložku Paměť a regresní testy výpočtů. | Sepsat české popisky a kontrolní scénář se Správcem úloh. |
+| M5-02 · Cache | [ ] | Ověřit a zapojit podporované zdroje údajů o souborové cache a standby. Ošetřit překryv a nedostupnost. | Připravit tabulku pojmů a vyhodnotit zaznamenané rozdíly při porovnání s RAMMap. |
+| M5-03 · Schránka | [ ] | Přidat čtení na vyžádání, omezený textový náhled a stavy pro chyby a nepodporované formáty. Ověřit vyřazení náhledu. | Připravit neosobní vzorky, popisky a scénář ruční kontroly. |
+| M5-04 · Ověření verze | [ ] | Vyhodnotit správnost měření, oprávnění a nakládání s daty. Opravit nalezené regresní chyby. | Sjednotit výsledky testů, aktualizovat příručku a připravit popisky k ukázkám. |

@@ -47,3 +47,9 @@
 - Samostatný agent zkontroloval kód a zapracování pěti připomínek. Projektová definice monitoring-review prošla kontrolou TOML. Opravy a jejich omezení popisuje [zpráva](REVIEW-2026-12-14.md).
 - Release bez varování a chyb. Regresní kontroly včetně živého PDH, WPF a nastavení WebView2 prošly. Otisky hlavního EXE a obou kontrolovaných DLL se shodovaly se sestavením Review.
 - Živý test přijal 11 430 událostí bez hlášené ztráty. Přiřadil 64 KiB čtení i zápisu kontrolnímu souboru a 64 KiB zápisu fyzickému disku. Po testu zbylo 0 relací a 0 pomocníků. Hodinová zátěž a nezávislý bezpečnostní audit zůstávají neověřené.
+
+## 14. 12. 2026 · M5-01 až M5-04
+
+- Naplánována verze 1.1 s přehledem RAM, systémové souborové cache a místním náhledem schránky na vyžádání. Implementace všech čtyř úkolů M5 čeká.
+- V AGENTS.md je pravidlo pro celý projekt. Luna přebírá rutinní práci, Astra změny kódu a Sol hlavní plánování a koordinaci.
+- Ověřeny odkazy a rozdíl dokumentace. Sestavení Release v oddělené výstupní složce prošlo bez chyb a varování. Původní výstupní složka byla při kontrole obsazená spuštěným procesem.
