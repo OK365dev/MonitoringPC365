@@ -1,0 +1,37 @@
+# MonitoringPC365 · Úkoly
+
+Pořadí vychází z [roadmapy](ROADMAP.md). Značky `[ ]` čeká, `[~]` rozpracováno, `[x]` ověřeno. Při uzavření úkolu připoj důkaz do [deníku](docs/LOG.md).
+
+## M1 · Přehled
+
+- [x] M1-01 Spustit desktopovou aplikaci s českým rozhraním a sběrem mimo vlákno UI.
+- [x] M1-02 Změřit čtení a zápis fyzických disků, CPU a RAM. Ověřit také nedostupná data.
+- [x] M1-03 Seřadit procesy podle celkového I/O, CPU a paměti. Při změně času vzniku PID začít novou řadu.
+- [x] M1-04 Z grafu vybrat snímek a vrátit se k živým hodnotám. Ověřit vypršení historie a limit počtu uchovaných záznamů.
+- [x] M1-05 Pozastavit zobrazení při pokračujícím sběru. Vyhledávat procesy podle názvu nebo PID, filtrovat podle aktivity a řadit podle všech sloupců.
+- [x] M1-06 Vlastní ikona EXE a hlavního panelu, dialog O aplikaci s verzí a autorem.
+
+## M2 · Detail disku
+
+- [x] M2-01 Volba disku, latence, aktivní čas, IOPS a souhrn za výběr. Ověřit více zařízení i nedostupný čítač.
+- [x] M2-01a Detail procesu, metadata souboru, ověření podpisu, vysvětlení AWCC a odkaz na hledání podle názvu.
+- [x] M2-01b Dostupná posloupnost nadřazených procesů a místní interaktivní diagram Archify ve WPF.
+- [x] M2-02 Navrhnout životní cyklus ETW a hranici oprávnění včetně odmítnutí UAC a pádu UI.
+- [~] M2-02a Ověřeno potvrzení a zrušení UAC, přijetí dat, odpojení a zánik vlastní relace. Zbývá samostatná kontrola při pádu UI.
+- [x] M2-03 Propojit události procesů, disků a souborů. Ověřen časový výběr, pokrytí a ztráty i živý přenos 64 KiB.
+- [~] M2-03a Souhrn v Archify je napojen na detail ETW. Zbývá ověřit vazbu na konkrétní práci agenta a doplnit historii původu krátkých procesů.
+- [x] M2-03b Doplnit časy zápisů, součet za interval, cestu v diagramu a připravit [simulaci pro článek](docs/clanek/Popisky.md).
+- [ ] M2-04 Doplnit účet, službu a cesty. Porovnat s řízenou zátěží a WPA.
+
+## M3 · Ruční akce
+
+- [ ] M3-01 Zavřít vlastní testovací aplikaci standardním požadavkem, respektovat zrušení.
+- [ ] M3-02 Ověřit potvrzení a ochrany při vynuceném ukončení procesu.
+- [ ] M3-03 Zastavit povolenou testovací službu po kontrole závislostí, ukázat výsledek zásahu.
+
+## M4 · Vydání
+
+- [ ] M4-01 Změřit režii a ověřit hodinový běh podle [testovacího plánu](docs/TESTING.md).
+- [ ] M4-02 Ověřit hranici oprávnění, soukromí, přístupnost a instalaci na čistém PC.
+- [x] M4-02a Vyčistit správu historie a ETW, vytvořit agenta pro revize, ověřit opravy a vybraná pravidla soukromí. [Zpráva z kontroly](docs/REVIEW-2026-12-14.md).
+- [ ] M4-03 Připravit podepsané vydání s instalátorem a ověřenou odinstalací.

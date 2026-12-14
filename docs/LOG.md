@@ -1,0 +1,49 @@
+# Deník projektu
+
+## 14. 12. 2026 · M1-01 až M1-04
+
+- Vytvořen projekt WPF pro .NET 10 a Windows 11 x64. Projektový skill `monitoringpc365` prošel validátorem `quick_validate.py`.
+- Sestavení Release včetně kontrol s varováními jako chybami prošlo s nulou varování a chyb. Samostatně spuštěný MonitoringPC365.exe otevřel hlavní okno, přijal běžný požadavek na zavření a skončil s kódem 0.
+- Živé ověření na vývojovém PC vrátilo číselné hodnoty obou diskových čítačů, CPU i RAM. Během pětisekundové zkoušky okna se v tabulce zobrazilo 15 procesů. Při posledním samostatném odečtu bylo čtení nulové a zápis přibližně 284 KiB/s.
+- Kontroly na umělých datech prošly pro rychlosti, nulovou i chybějící hodnotu, reset čítače, znovupoužití PID, řazení, vypršení výběru, návrat naživo, časovou mezeru i omezení na 3 600 vzorků. Jeden snímek uchovává nejvýše 35 řádků procesů. Nejstarší vzorky se odstraňují při příchodu nového snímku.
+- Otevřeno pro M2 — přesné přiřazení fyzické diskové operace k procesu a souboru, porovnání s WPA. Otevřeno pro M4 — skutečný hodinový běh, měření režie a ruční scénáře na čistém systému. [Testovací plán](TESTING.md)
+
+## 14. 12. 2026 · M1-05 a M2-01
+
+- Doplněna pauza, vyhledávání podle názvu nebo PID, filtr aktivity a řazení v obou směrech. Snímky nyní obsahují všechny dostupné procesy. Historie má navíc limit dvou milionů řádků.
+- Výběr disku a časového intervalu rozšiřuje přehled o aktivní čas, IOPS a latenci. Procesy se stále vztahují k celému počítači. Přesné přiřazení diskových operací čeká na ETW.
+- Release bez varování a chyb. Živý test vrátil pět instancí čítače včetně souhrnu. V okně bylo 321 dostupných procesů. Samostatná aplikace se spustila a ukončila s kódem 0.
+- Automatické kontroly prošly pro pauzu, pokračování, expiraci, kombinaci hledání s filtrem, řazení, změnu disku, chybějící data a vážené průměry. Ruční kontrola tažení myší, posunu ve velkém seznamu a hodinový běh zůstávají v testovacím plánu.
+
+## 14. 12. 2026 · M2-01a a M2-01b
+
+- Přidán detail řádku a tlačítka pro vyhledání názvu a otevření místního diagramu. Aplikace na vývojovém PC ověřila podpis Dell Technologies Inc. u AWCC.UCSubAgent. Kontrola ověřila složení URL včetně speciálních znaků bez odeslání dotazu.
+- Samostatné sestavení v `bin/Detail` kvůli otevřené předchozí verzi. Test ověřil kliknutí na řádek, metadata, načtení WebView2 a přítomnost jména a PID ve vykresleném uzlu.
+- Kontrolní proces spuštěný přes Codex a PowerShell zapsal 4 KiB do dočasného souboru. Jméno a umístění souboru známe z testu. Přiřazení souborových operací z Windows zůstává úkolem pro M2-03.
+- Archify nedokázal dokončit standardní zápis protokolu příkazem finalize. Použili jsme lokální vykreslovací knihovnu a samostatnou kontrolu HTML. Šablona a ukázka prošly devíti kontrolami. Ruční vizuální kontrola zbývá.
+
+## 14. 12. 2026 · M2-02 až M2-03a
+
+- Přidán samostatný pomocník pro ETW, volitelné spuštění z WPF, výběr fyzických přenosů a souborových požadavků, omezená historie a souhrn v Archify. Sestavení Release je v `bin/Etw`.
+- Pod běžným účtem prošla kontrola místní roury s procesní identitou, velikosti zpráv, přenosu dat, výběru času, PID a disku, ztrát, expirace, obou pohledů tabulky i vloženého diagramu. Výpočet ETW využíval připravené události. Živé PDH, detail procesu a běžné ukončení aplikace fungovaly.
+- Zbývá živé ověření pomocníka s oprávněním správce, odmítnutí UAC, pádu rozhraní a porovnání s WPA. Pracovní účet při testu neměl zvýšená oprávnění.
+
+## 14. 12. 2026 · M1-06, M2-02a a M2-03b
+
+- Hlavní Release a dřívější sestavení Detail, Etw a TraceCheck mají totožné EXE s novou ikonou. Prošla kontrola verze, autorství, obou ikon nativního okna a vizuální kontrola tlačítka na hlavním panelu Windows.
+- Release bez varování a chyb. Prošly výpočty časů a objemu zápisů, zrušení a odpojení testovací roury, živé PDH, detail procesu, tabulky a místní WebView2.
+- První pokus o živou kontrolu ETW skončil uzavřením spojení před první dávkou. Doplněny návratové kódy a čekání na ukončení pomocníka. Další pokus skončil zrušením UAC. Skutečné přiřazení řízeného přenosu 64 KiB a uvolnění systémové relace vyžadují další ověření.
+- Šest snímků rozhraní z modelových dat pro článek. V ukázce bylo zapsáno 64 MiB za osm sekund. Řetězec spuštění odpovídá pozorování na vývojovém PC, údaje o zápisech jsou výhradně simulované.
+
+## 14. 12. 2026 · M2-02a a M2-03, živá kontrola po opravě
+
+- Po přechodu na výslovnou kontrolu SID účtu se pomocník se zvýšenými právy připojil. První běh nepřiřadil přenos testovacímu procesu. Doplněna kontrola vlastníka vlákna včetně jeho času vzniku a krátké čekání před zápisem v testu.
+- Druhý běh přiřadil správnou cestu i instanci. Souborové požadavky vykázaly 128 KiB zápisu při 64 KiB na fyzickém disku. V této relaci bylo hlášeno 12 436 ztrát. Doplněno rozlišení stránkování, rychlejší odběr dávek a větší omezená fronta.
+- Závěrečný živý test prošel s návratovým kódem 0. FileIO vykázalo 65 536 B zápisu a 65 536 B čtení. DiskIO vykázalo 65 536 B zápisu. Všechny tři události kontrolního souboru odpovídaly PID a času vzniku procesu. Z 12 761 přijatých událostí nebyla hlášena žádná ztráta. Po ukončení zůstalo 0 pomocníků a 0 relací MonitoringPC365 podle logman.
+- Sestavení Release bez chyb a varování. Prošly kontroly SID a přístupových pravidel, časů vlákna, příznaků stránkování, řízeného odpojení, živého PDH, WPF i WebView2. Zbývá vynucený pád UI v izolovaném prostředí, dlouhodobá zátěž a porovnání s WPA.
+
+## 14. 12. 2026 · M4-02a, revize před závěrečným testem
+
+- Samostatný agent zkontroloval kód a zapracování pěti připomínek. Projektová definice monitoring-review prošla kontrolou TOML. Opravy a jejich omezení popisuje [zpráva](REVIEW-2026-12-14.md).
+- Release bez varování a chyb. Regresní kontroly včetně živého PDH, WPF a nastavení WebView2 prošly. Otisky hlavního EXE a obou kontrolovaných DLL se shodovaly se sestavením Review.
+- Živý test přijal 11 430 událostí bez hlášené ztráty. Přiřadil 64 KiB čtení i zápisu kontrolnímu souboru a 64 KiB zápisu fyzickému disku. Po testu zbylo 0 relací a 0 pomocníků. Hodinová zátěž a nezávislý bezpečnostní audit zůstávají neověřené.
