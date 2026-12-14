@@ -33,3 +33,5 @@ Aplikace sleduje výkon při otevřeném okně a naměřenou historii drží v p
 ## Autorství
 
 **Radek Vlach** · vytvořeno s pomocí Codexu.
+
+© 2026 Radek Vlach. Všechna práva vyhrazena. Prodej a komerční využití původních částí projektu vyžadují souhlas autora. [Podmínky zpřístupnění a licence třetích stran](LICENSE.md)
