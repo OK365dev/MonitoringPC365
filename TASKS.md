@@ -35,6 +35,7 @@ Pořadí vychází z [roadmapy](ROADMAP.md). Značky `[ ]` čeká, `[~]` rozprac
 - [ ] M4-02 Ověřit hranici oprávnění, soukromí, přístupnost a instalaci na čistém PC.
 - [x] M4-02a Vyčistit správu historie a ETW, vytvořit agenta pro revize, ověřit opravy a vybraná pravidla soukromí. [Zpráva z kontroly](docs/REVIEW-2026-12-14.md).
 - [ ] M4-03 Připravit podepsané vydání s instalátorem a ověřenou odinstalací.
+- [x] M4-03a Připravit a ověřit místní přenosný ZIP pro Windows 11 x64 s přibaleným .NET a kontrolními otisky. [Záznam a SHA-256](docs/LOG.md#14-12-2026--m4-03a-přenosná-verze).
 
 ## Měření a schránka ve verzi 1.1
 
