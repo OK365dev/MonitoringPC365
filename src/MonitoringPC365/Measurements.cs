@@ -138,9 +138,23 @@ internal readonly record struct MemoryStats(long? Total, long? Available, long? 
     }
 }
 
+internal readonly record struct CacheStats(long? Resident, long? Standby)
+{
+    public static CacheStats FromCounters(long? resident, long? reserve, long? normal, long? core)
+    {
+        // All priority groups are required. The resident system cache is a separate gauge.
+        long? standby = null;
+        if (reserve is >= 0 && normal is >= 0 && core is >= 0
+            && reserve <= long.MaxValue - normal - core)
+            standby = reserve + normal + core;
+        return new(resident is >= 0 ? resident : null, standby);
+    }
+}
+
 internal sealed record Sample(DateTimeOffset Time, long Tick, IReadOnlyDictionary<string, DiskStats> Disks,
     double? Cpu, MemoryStats Memory, ProcessRow[] Rows, int Skipped)
 {
+    public CacheStats Cache { get; init; }
     public double? Ram => Memory.Percent;
     public ProcessRow[] LargestWorkingSets() => Rows.OrderByDescending(row => row.MemoryBytes)
         .ThenBy(row => row.Pid).Take(10).ToArray();

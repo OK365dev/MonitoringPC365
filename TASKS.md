@@ -47,7 +47,7 @@ Pořadí vychází z [roadmapy](ROADMAP.md). Značky `[ ]` čeká, `[~]` rozprac
 | Úkol | Stav | Astra · implementace | Luna · příprava a rutinní ověření |
 | --- | --- | --- | --- |
 | M5-01 · RAM | [x] | Doplnit systémové a procesní metriky, záložku Paměť a regresní testy výpočtů. | Sepsat české popisky a kontrolní scénář. Výsledek je v [deníku](docs/LOG.md#15-12-2026--m5-01-přehled-ram). |
-| M5-02 · Cache | [ ] | Ověřit a zapojit podporované zdroje údajů o souborové cache a standby. Ošetřit překryv a nedostupnost. | Připravit tabulku pojmů a vyhodnotit zaznamenané rozdíly při porovnání s RAMMap. |
+| M5-02 · Cache | [x] | Ověřit a zapojit podporované zdroje údajů o souborové cache a standby. Ošetřit překryv a nedostupnost. | Vyhodnotit porovnání s RAMMap a čítači Windows. [Záznam ověření](docs/LOG.md#15-12-2026--m5-02-souborová-cache). |
 | M5-03 · Schránka | [ ] | Přidat čtení na vyžádání, omezený textový náhled a stavy pro chyby a nepodporované formáty. Ověřit vyřazení náhledu. | Připravit neosobní vzorky, popisky a scénář ruční kontroly. |
 | M5-05 · Lokalizace aplikace | [ ] | Převést uživatelské texty včetně nových funkcí do jazykových prostředků. Zajistit inicializaci UI ve zvoleném jazyce při startu. | Připravit české a anglické texty a zkontrolovat je v hlavním okně, detailech i dialozích. |
 | M5-06 · Jazyk instalátoru | [ ] | Nabídnout předvolenou volbu Czech a druhou volbu English. Zajistit, aby zvolený jazyk používal průvodce i aplikace spuštěná pod běžným účtem. | Ověřit obě volby na čistých Windows 11 a jazyk aplikace při prvním i dalším spuštění ze Startu. |

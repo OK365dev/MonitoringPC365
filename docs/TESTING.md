@@ -51,6 +51,12 @@ Před spuštěním zaznamenej výchozí stav. Příkaz `Receive-Job -Job $sample
 
 Při zapnuté pauze ověř, že graf i tabulka zůstávají na stejném historickém vzorku, zatímco nové vzorky přicházejí na pozadí. Po obnovení musí přehled přejít k aktuálním údajům. Opakuj ruční porovnání při návratu k živým hodnotám, aby se historický čas nemíchal s aktuálním odečtem Správce úloh.
 
+### Kontrola souborové cache pomocí RAMMap
+
+Na stejném počítači otevři RAMMap a monitor ponech spuštěný s běžnými uživatelskými právy. Aktualizuj snímek RAMMap z nabídky **File → Refresh** nebo klávesou F5. Na kartě **Use Counts** porovnej sloupec **Standby** v řádku **Total** s hodnotou **Pohotovostní (standby)** na kartě **Paměť** v monitoru. Hodnotu RAMMap v KiB vyděl 1 024, pokud monitor ukazuje MiB. Odečty pořiď ve stejném časovém okně a zaznamenej jejich odstup a odchylku.
+
+Pro opakovatelnou kontrolu použij vlastní neosobní testovací soubor o velikosti nejvýše 64 MiB. V **File Summary** najdi jeho řádek, pak soubor opakovaně přečti přes běžné čtení s vyrovnávací pamětí. Po obnovení snímku porovnej údaje o testovacím souboru a po skončení vlastní soubor odstraň. Stav systému ponech bez zásahu do obsahu cache. Řádek **Mapped File** a jeho sloupec **Active** v RAMMap pomáhají diagnostikovat přítomnost souborových stránek v RAM. Pro číselné ověření **System Cache Resident Bytes** použij stejnojmenný čítač z třídy CIM `Win32_PerfFormattedData_PerfOS_Memory`. Do deníku patří jen souhrnné údaje, odchylky a výsledky pro vlastní zkušební soubor. [Karty RAMMap](https://learn.microsoft.com/en-us/sysinternals/downloads/rammap) · [Čítače cache Windows](https://learn.microsoft.com/en-us/windows-server/administration/performance-tuning/subsystem/cache-memory-management/troubleshoot)
+
 ## Živá kontrola ETW ve Windows 11
 
 Volitelná kontrola používá zvláštní sestavení. Po potvrzení UAC čeká na první dávku, pak zapíše a načte 64 KiB v novém dočasném souboru s automatickým odstraněním. Kontroluje čas, PID, čas vzniku procesu, jedinečné jméno a oba objemy FileIO. Objem fyzického zápisu uvádí zvlášť. Test neprokazuje zánik systémové relace při pádu.

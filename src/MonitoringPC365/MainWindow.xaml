@@ -322,10 +322,23 @@
                             <TextBlock Text="Celková RAM" Foreground="{StaticResource Muted}"/>
                             <TextBlock x:Name="TotalMemory" Text="—" FontSize="19"/>
                         </StackPanel>
+                        <StackPanel ToolTip="Rezidentní část systémové souborové cache ve využité RAM. Nezahrnuje všechny soubory mapované do paměti.">
+                            <TextBlock Text="Souborová cache v RAM" Foreground="{StaticResource Muted}"/>
+                            <TextBlock x:Name="ResidentCache" Text="—" FontSize="19" Foreground="#5EE7C6"/>
+                        </StackPanel>
+                        <StackPanel ToolTip="Standby je součást dostupné RAM. Windows může tyto stránky znovu využít bez zápisu na disk. Mohou obsahovat i jiná data než soubory.">
+                            <TextBlock Text="Pohotovostní (standby)" Foreground="{StaticResource Muted}"/>
+                            <TextBlock x:Name="StandbyMemory" Text="—" FontSize="19" Foreground="#FFB467"/>
+                        </StackPanel>
                     </UniformGrid>
-                    <local:TrendChart x:Name="MemoryHistory" Cursor="Cross" Focusable="True"
-                        AutomationProperties.Name="Vývoj využití fyzické paměti v procentech"
-                        ToolTip="Kliknutím vyberete snímek. Při tažení se zobrazí hodnoty na konci intervalu. Šipky změní čas, Esc obnoví živý přehled."/>
+                    <TextBlock DockPanel.Dock="Bottom" Foreground="{StaticResource Muted}" TextWrapping="Wrap"
+                        Text="Cache je součástí využité RAM. Standby patří do dostupné RAM a systém ji může znovu využít. Hodnoty nesčítejte."/>
+                    <UniformGrid Rows="1" ToolTip="Kliknutím vyberete snímek. Při tažení se zobrazí hodnoty na konci intervalu. Šipky změní čas, Esc obnoví živý přehled.">
+                        <local:TrendChart x:Name="MemoryHistory" Cursor="Cross" Focusable="True"
+                            AutomationProperties.Name="Vývoj využití fyzické paměti v procentech"/>
+                        <local:TrendChart x:Name="CacheHistory" Cursor="Cross" Focusable="True" Margin="12,0,0,0"
+                            AutomationProperties.Name="Vývoj rezidentní souborové cache a standby v paměti"/>
+                    </UniformGrid>
                 </DockPanel>
             </Border>
             <Grid Grid.Row="1">
