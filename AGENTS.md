@@ -29,5 +29,5 @@ Zdroje · [Modely Codexu](https://learn.chatgpt.com/docs/models) · [Dílčí ag
 ## Publikovaná vydání
 
 - Obě distribuční varianty sestav ze stejné schválené revize. Použij stejné číslo verze, společný tag a jedno vydání na GitHubu. Nadpis přenosné varianty je **MonitoringPC365 X.Y.Z (Portable)**. Nadpis varianty s instalátorem je **MonitoringPC365 X.Y.Z**.
-- Do [Vydani](Vydani/README.md) ukládej jen schválené a zveřejněné balíčky. Obě varianty a jejich otisky SHA-256 ulož ve stejné složce čísla verze, například `Vydani/1.1.0/`. Binární soubory publikuj přes GitHub Releases. V Gitu verzuj přehled a kontrolní soubory.
+- Do [releases](releases/README.md) ukládej jen schválené a zveřejněné balíčky. Obě varianty a jejich otisky SHA-256 ulož ve stejné složce čísla verze, například `releases/1.1.0/`. Binární soubory publikuj přes GitHub Releases. V Gitu verzuj přehled, odkazy ke stažení v jednotlivých složkách verzí a kontrolní soubory.
 - Po zveřejnění a ověření nového vydání ponech ve složce, přehledu a v nabídce balíčků ke stažení pouze dvě nejnovější schválené verze. Počítej čísla vydání, aby přenosná a instalační varianta vždy zůstaly spolu. Zdrojové tagy a historii Gitu zachovej.
