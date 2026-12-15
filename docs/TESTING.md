@@ -14,7 +14,9 @@ Kontroly také ověřují vyhledání neaktivního procesu, filtrování, řazen
 
 ## Ruční kontrola
 
-Před závěrečnou zátěží spusť i výše uvedené regresní kontroly. Zahrnují opožděné přenosy při naplnění fronty, hodinovou hranici, výměnu procesu bez doručené události, neodpovídajícího pomocníka a stav zobrazení bez dalšího vzorku. Test WebView2 kontroluje skutečné nastavení profilu po vykreslení. Rozsah a omezení shrnuje [zpráva z revize](REVIEW-2026-12-14.md).
+Před ručními zkouškami spusť i výše uvedené regresní kontroly. Zahrnují opožděné přenosy při naplnění fronty, hodinovou hranici, výměnu procesu bez doručené události, neodpovídajícího pomocníka a stav zobrazení bez dalšího vzorku. Test WebView2 kontroluje skutečné nastavení profilu po vykreslení. Rozsah a omezení shrnuje [zpráva z revize](REVIEW-2026-12-14.md).
+
+U vydání 1.0.0 se hodinový běh přeskočí. Regresní test vypršení historie použije simulovanou hodinovou hranici.
 
 1. Spusť aplikaci. Při kopírování vlastního většího souboru sleduj čtení a zápis. Vliv cache může posunout fyzický přenos v čase.
 2. Vyber špičku myší. Šipkami procházej vzorky, přepni řazení a ověř stejný čas grafu i tabulky. Esc při zaměření grafu nebo tlačítko vrátí živý přehled.
@@ -53,6 +55,13 @@ Po sestavení distribučního balíčku ověř, že složka `Trace` obsahuje sou
 2. Porovnej SHA-256 ZIPu s otiskem z oficiálního vydání. Rozbal jej do nové složky uvnitř testovacího systému.
 3. Spusť `MonitoringPC365.exe` jako běžný uživatel. Ověř otevření okna, načtení přibaleného runtime a aktivaci tlačítka **Soubory ETW** po příchodu prvního vzorku.
 4. Zavři aplikaci a ověř, že její proces skončil. Zapiš výsledek, stav .NET a roli účtu do deníku. Podrobné měření ETW, WebView2 a instalátor ověř samostatně.
+
+## Instalace a odinstalace na čistých Windows 11
+
+1. Připrav [instalátor](../tools/installer/README.md), ověř jeho SHA-256 a spusť ho v čistém [Windows Sandboxu](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/) nebo na testovacím počítači. Ověř umístění v `Program Files`, zástupce ve Startu a položku odinstalace v nastavení.
+2. Porovnej soubory instalace s manifestem SHA-256 ověřeného přenosného ZIPu téže verze. Spusť aplikaci a ověř příchod prvního vzorku.
+3. Ověř odmítnutí přeinstalace přes existující instalaci. Při běžící aplikaci ověř, že se odinstalace zastaví a stav instalace zůstane zachovaný.
+4. Po zavření aplikace spusť odinstalaci. Ověř odstranění souborů z instalátoru, zástupce a záznamu v nastavení. V izolovaném testovacím systému použij neosobní zkušební soubor v instalační složce i v profilu a ověř, že oba zůstaly zachované.
 
 ## Podklady pro článek
 

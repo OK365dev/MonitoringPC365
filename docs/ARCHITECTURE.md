@@ -44,4 +44,8 @@ Pomocník otevře vlastní náhodně pojmenovanou relaci Microsoft TraceEvent s 
 
 Rozsah a pořadí ověření popisuje [roadmapa M5](../ROADMAP.md#m5--verze-11--schránka-a-paměť).
 
+## Distribuční balíčky
+
+**Instalátor 1.0.0.** [Sestavovací skript](../tools/installer/README.md) ověří zveřejněný přenosný ZIP a použije všechny jeho aplikační soubory. Instalátor vyžádá oprávnění pro zápis do Program Files a založí vlastní zástupce a registraci odinstalace. Aplikace se spouští samostatně. Odinstalátor pracuje se seznamem souborů z balíčku, před mazáním ověřuje cíl a zachová cizí soubory i neznámé hodnoty registru.
+
 Nová rozhodnutí přidávej s datem, důvodem a dopadem. Při změně označ původní rozhodnutí jako nahrazené.

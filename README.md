@@ -8,7 +8,7 @@
 
 Před spuštěním porovnej SHA-256 staženého ZIPu s otiskem na stránce vydání. Pak rozbal celý ZIP a spusť `MonitoringPC365.exe`. Přenosná verze obsahuje vlastní .NET a funguje bez instalace aplikace. Pro diagram Archify potřebuje Microsoft Edge WebView2 Runtime. Základní provoz byl ověřen i pod běžným účtem v čistých Windows 11. Balíček je bez digitálního podpisu Authenticode. [Záznam ověření](docs/LOG.md#15-12-2026--m4-02b-ověření-portable-na-čistých-windows-11)
 
-**Instalátor je v přípravě.** Součástí plánu je digitální podpis a ověření instalace i odinstalace na čistých Windows 11. [Milník vydání](ROADMAP.md#m4--ověření-a-distribuce)
+**Instalátor je připravený ke schválení.** Instalace i odinstalace verze 1.0.0 prošly ověřením v čistých Windows 11. Před zveřejněním je otevřený digitální podpis. [Milník vydání](ROADMAP.md#m4--ověření-a-distribuce)
 
 ![Hlavní okno s grafy disku, procesoru a paměti. Ve vybraném okamžiku je v tabulce zvýrazněný PowerShell.](docs/clanek/01-disk-D.png)
 
