@@ -72,3 +72,9 @@
 - Pravidla ukládají ponechat dvě nejnovější schválené verze. Instalátor a přenosný balíček mají společné číslo i zdrojovou revizi. První vydání má zatím přenosný balíček.
 
 Složka byla následně přejmenována na `releases`. Místní balíček se přesunul do `releases/1.0.0/`. Přehled i stránka verze obsahují přímé stažení zveřejněného ZIPu.
+
+## 15. 12. 2026 · M4-02b, ověření portable na čistých Windows 11
+
+- Ověřen zveřejněný [ZIP verze 1.0.0 (Portable)](https://github.com/OK365dev/MonitoringPC365/releases/tag/v1.0.0-portable) podle SHA-256 uvedeného ve vydání. Čerstvý Windows Sandbox běžel bez sítě a sdílení schránky. Složka se ZIPem byla sdílena pouze pro čtení.
+- Stejný balíček se spustil pod běžným místním účtem uvnitř Sandboxu se standardním tokenem a bez systémového .NET 10 x64. Použil `coreclr.dll` z rozbalené složky, otevřel okno, přijal první živý vzorek a po zavření skončil s kódem 0. Sandbox byl po ověření ukončen.
+- Na vývojovém PC prošlo samostatné sestavení Release bez chyb a varování i regresní kontrola `--live --ui` včetně živých čítačů, místní roury a diagramu Archify. Čistý test ověřil základní provoz portable balíčku. Podrobné ETW přes UAC, WebView2 a instalátor se v Sandboxu neověřovaly. Hodinový běh zůstává samostatným úkolem M4-01.

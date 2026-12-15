@@ -34,6 +34,7 @@ Pořadí vychází z [roadmapy](ROADMAP.md). Značky `[ ]` čeká, `[~]` rozprac
 - [ ] M4-01 Změřit režii a ověřit hodinový běh podle [testovacího plánu](docs/TESTING.md).
 - [ ] M4-02 Ověřit hranici oprávnění, soukromí, přístupnost a instalaci na čistém PC.
 - [x] M4-02a Vyčistit správu historie a ETW, vytvořit agenta pro revize, ověřit opravy a vybraná pravidla soukromí. [Zpráva z kontroly](docs/REVIEW-2026-12-14.md).
+- [x] M4-02b Ověřit spuštění zveřejněné portable verze, základní měření a ukončení pod běžným účtem na čistých Windows 11 bez .NET 10. [Záznam ověření](docs/LOG.md#15-12-2026--m4-02b-ověření-portable-na-čistých-windows-11).
 - [ ] M4-03 Připravit podepsané vydání s instalátorem a ověřenou odinstalací.
 - [x] M4-03a Připravit a ověřit místní přenosný ZIP pro Windows 11 x64 s přibaleným .NET a kontrolními otisky. [Záznam a SHA-256](docs/LOG.md#14-12-2026--m4-03a-přenosná-verze).
 - [x] M4-03b Založit složku pro zveřejněné balíčky a ukládat obě varianty společně podle čísla verze. [Přehled vydání](releases/README.md).

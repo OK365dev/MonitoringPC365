@@ -47,6 +47,13 @@ Kód 0 znamená úspěch, 3 zrušenou výzvu UAC, 4 chybu měření, 5 chybějí
 
 Po sestavení distribučního balíčku ověř, že složka `Trace` obsahuje soubory `LICENSE`, `NOTICE`, `LICENSE-MIT` a `THIRD_PARTY_NOTICES.md` z vydání Archify uvedeného ve šabloně. Vložená šablona obsahuje označení úprav a text licence písma JetBrains Mono. Tyto údaje zachovej také při aktualizaci Archify.
 
+## Spuštění portable na čistých Windows 11
+
+1. Použij čisté Windows 11 x64 bez samostatně instalovaného .NET 10. V [Windows Sandboxu](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/) vypni síť a sdílení schránky a mapuj složku se schváleným ZIPem jen pro čtení.
+2. Porovnej SHA-256 ZIPu s otiskem z oficiálního vydání. Rozbal jej do nové složky uvnitř testovacího systému.
+3. Spusť `MonitoringPC365.exe` jako běžný uživatel. Ověř otevření okna, načtení přibaleného runtime a aktivaci tlačítka **Soubory ETW** po příchodu prvního vzorku.
+4. Zavři aplikaci a ověř, že její proces skončil. Zapiš výsledek, stav .NET a roli účtu do deníku. Podrobné měření ETW, WebView2 a instalátor ověř samostatně.
+
 ## Podklady pro článek
 
 Po běžném sestavení spusť z kořene projektu následující příkaz. Vytvoří nebo nahradí šest PNG v `docs/clanek`. Nepoužívá živé měření ani soubory v modelové složce Atlas. Diagram potřebuje WebView2.
