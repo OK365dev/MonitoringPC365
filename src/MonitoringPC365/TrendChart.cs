@@ -6,7 +6,7 @@ using System.Windows.Media;
 
 namespace MonitoringPC365;
 
-internal enum Metric { Disk, Cpu, Ram, MemoryHistory }
+internal enum Metric { Disk, Cpu, Ram, MemoryHistory, CacheHistory }
 
 public sealed class TrendChart : FrameworkElement
 {
@@ -60,7 +60,8 @@ public sealed class TrendChart : FrameworkElement
     {
         dc.DrawRectangle(Brushes.Transparent, null, new Rect(RenderSize));
         bool disk = Metric == Metric.Disk;
-        bool axes = disk || Metric == Metric.MemoryHistory;
+        bool cache = Metric == Metric.CacheHistory;
+        bool axes = disk || cache || Metric == Metric.MemoryHistory;
         if (ActualWidth < 105 || ActualHeight < 38)
             return;
 
@@ -77,13 +78,28 @@ public sealed class TrendChart : FrameworkElement
                 .Select(d => Math.Max(d.Read ?? 0, d.Written ?? 0)).DefaultIfEmpty().Max();
             ceiling = Math.Max(1024, peak * 1.08);
         }
+        else if (cache)
+        {
+            double peak = samples.Select(s => Math.Max(s.Cache.Resident ?? 0, s.Cache.Standby ?? 0)).DefaultIfEmpty().Max();
+            ceiling = Math.Max(1024, peak * 1.08);
+        }
         var gridPen = new Pen(GridColor, 1);
         for (int i = 0; i <= 2; i++)
         {
             double y = plot.Top + plot.Height * i / 2;
             dc.DrawLine(gridPen, new Point(plot.Left, y), new Point(plot.Right, y));
             if (axes)
-                Label(dc, disk ? Display.Rate(ceiling * (2 - i) / 2) : $"{100 - 50 * i} %", 0, y - 8);
+            {
+                double value = ceiling * (2 - i) / 2;
+                string label = Metric switch
+                {
+                    Metric.Disk => Display.Rate(value),
+                    Metric.CacheHistory when ceiling >= 1L << 30 => $"{value / 1073741824d:N2} GiB",
+                    Metric.CacheHistory => Display.Bytes((long)value),
+                    _ => $"{value} %"
+                };
+                Label(dc, label, 0, y - 8);
+            }
         }
         if (samples.Length == 0)
             return;
@@ -103,6 +119,11 @@ public sealed class TrendChart : FrameworkElement
         {
             DrawSeries(dc, s => s.Disk(DiskName).Written, WriteColor, ceiling);
             DrawSeries(dc, s => s.Disk(DiskName).Read, ReadColor, ceiling);
+        }
+        else if (cache)
+        {
+            DrawSeries(dc, s => s.Cache.Standby, WriteColor, ceiling);
+            DrawSeries(dc, s => s.Cache.Resident, ReadColor, ceiling);
         }
         else if (Metric == Metric.Cpu)
             DrawSeries(dc, s => s.Cpu, CpuColor, ceiling);
@@ -127,18 +148,25 @@ public sealed class TrendChart : FrameworkElement
     {
         var geometry = new StreamGeometry();
         Point? last = null;
+        bool isolated = false;
         long lastTick = 0;
         using (var context = geometry.Open())
         {
             foreach (var sample in samples)
             {
-                if (value(sample) is not double number)
+                double? reading = value(sample);
+                if (last is Point previous && (!reading.HasValue || sample.Tick - lastTick > DiskStats.GapMilliseconds))
                 {
+                    // A one-point figure has no line to stroke before a gap.
+                    if (isolated)
+                        dc.DrawEllipse(color, null, previous, 2.5, 2.5);
                     last = null;
-                    continue;
                 }
+                if (reading is not double number)
+                    continue;
                 var point = new Point(X(sample), plot.Bottom - plot.Height * number / ceiling);
-                if (last == null || sample.Tick - lastTick > DiskStats.GapMilliseconds)
+                isolated = last == null;
+                if (isolated)
                     context.BeginFigure(point, false, false);
                 else
                     context.LineTo(point, true, true);

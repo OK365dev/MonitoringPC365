@@ -16,6 +16,10 @@ internal sealed class WindowsSampler : IDisposable
     private readonly nint transfersCounter;
     private readonly nint latencyCounter;
     private readonly nint cpuCounter;
+    private readonly nint residentCacheCounter;
+    private readonly nint standbyReserveCounter;
+    private readonly nint standbyNormalCounter;
+    private readonly nint standbyCoreCounter;
     private Dictionary<ProcessKey, ProcessCounters> previous = new();
     private long previousTick;
 
@@ -30,6 +34,10 @@ internal sealed class WindowsSampler : IDisposable
         transfersCounter = AddCounter(@"\PhysicalDisk(*)\Disk Transfers/sec");
         latencyCounter = AddCounter(@"\PhysicalDisk(*)\Avg. Disk sec/Transfer");
         cpuCounter = AddCounter(@"\Processor(_Total)\% Processor Time");
+        residentCacheCounter = AddCounter(@"\Memory\System Cache Resident Bytes");
+        standbyReserveCounter = AddCounter(@"\Memory\Standby Cache Reserve Bytes");
+        standbyNormalCounter = AddCounter(@"\Memory\Standby Cache Normal Priority Bytes");
+        standbyCoreCounter = AddCounter(@"\Memory\Standby Cache Core Bytes");
     }
 
     private nint AddCounter(string path) =>
@@ -45,6 +53,14 @@ internal sealed class WindowsSampler : IDisposable
         return Math.Max(0, result.Value);
     }
 
+    private static long? ByteValue(nint counter)
+    {
+        // PDH_FMT_LARGE | PDH_FMT_NOSCALE keeps byte gauges in unscaled 64-bit units.
+        const uint formatBytes = 0x400 | 0x1000;
+        return counter != 0 && PdhGetFormattedCounterValue(counter, formatBytes, 0, out var result) == 0
+            && result.Status <= 1 ? result.Bytes : null;
+    }
+
     public Sample Capture()
     {
         bool valid = query != 0 && PdhCollectQueryData(query) == 0;
@@ -52,7 +68,11 @@ internal sealed class WindowsSampler : IDisposable
         long tick = Environment.TickCount64;
         var (rows, skipped) = CaptureProcesses(tick);
         return new(time, tick, valid ? CaptureDisks() : new Dictionary<string, DiskStats>(),
-            valid ? Value(cpuCounter) : null, CaptureMemory(), rows, skipped);
+            valid ? Value(cpuCounter) : null, CaptureMemory(), rows, skipped)
+        {
+            Cache = valid ? CacheStats.FromCounters(ByteValue(residentCacheCounter),
+                ByteValue(standbyReserveCounter), ByteValue(standbyNormalCounter), ByteValue(standbyCoreCounter)) : default
+        };
     }
 
     private Dictionary<string, DiskStats> CaptureDisks()
@@ -185,11 +205,12 @@ internal sealed class WindowsSampler : IDisposable
         public CounterValue Counter;
     }
 
-    [StructLayout(LayoutKind.Sequential)]
+    [StructLayout(LayoutKind.Explicit)]
     private struct CounterValue
     {
-        public uint Status;
-        public double Value;
+        [FieldOffset(0)] public uint Status;
+        [FieldOffset(8)] public double Value;
+        [FieldOffset(8)] public long Bytes;
     }
 
     [StructLayout(LayoutKind.Sequential)]

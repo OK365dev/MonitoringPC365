@@ -30,6 +30,9 @@ public partial class MainWindow : Window
         MemoryHistory.Metric = Metric.MemoryHistory;
         MemoryHistory.Picked += SelectSample;
         MemoryHistory.IntervalPicked += SelectInterval;
+        CacheHistory.Metric = Metric.CacheHistory;
+        CacheHistory.Picked += SelectSample;
+        CacheHistory.IntervalPicked += SelectInterval;
         Disk.Picked += SelectSample;
         Disk.IntervalPicked += SelectInterval;
         DiskPicker.Items.Add(new DiskOption(DiskStats.All, "Všechny fyzické disky"));
@@ -108,7 +111,7 @@ public partial class MainWindow : Window
         Live.Visibility = NoMatches.Visibility = Visibility.Collapsed;
         Rows.ItemsSource = null;
         ShowMemory(null);
-        foreach (var chart in new[] { Disk, Cpu, Ram, MemoryHistory })
+        foreach (var chart in new[] { Disk, Cpu, Ram, MemoryHistory, CacheHistory })
             chart.Update([], null, null);
         DiskTime.Text = ProcessTime.Text = Coverage.Text = "";
         Reads.Text = Writes.Text = CpuText.Text = RamText.Text = "—";
@@ -335,6 +338,7 @@ public partial class MainWindow : Window
         Cpu.Update(visible, selected, intervalStart);
         Ram.Update(visible, selected, intervalStart);
         MemoryHistory.Update(visible, selected, intervalStart);
+        CacheHistory.Update(visible, selected, intervalStart);
         ShowDisk(visible, current);
         CpuText.Text = Percent(current.Cpu);
         RamText.Text = Percent(current.Ram);
@@ -354,6 +358,8 @@ public partial class MainWindow : Window
         UsedMemory.Text = Display.GiB(memory.Used);
         AvailableMemory.Text = Display.GiB(memory.Available);
         TotalMemory.Text = Display.GiB(memory.Total);
+        ResidentCache.Text = current?.Cache.Resident is long resident ? Display.Bytes(resident) : "—";
+        StandbyMemory.Text = current?.Cache.Standby is long standby ? Display.Bytes(standby) : "—";
         CommitMemory.Text = $"{Display.GiB(memory.Committed)} / {Display.GiB(memory.CommitLimit)}";
         WorkingSets.ItemsSource = current?.LargestWorkingSets();
         MemoryCoverage.Text = current == null ? "" :

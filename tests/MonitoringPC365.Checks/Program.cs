@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
 using MonitoringPC365;
 using MonitoringPC365.Collector;
@@ -20,6 +21,7 @@ internal static class Program
             return ArticleScreens.Run();
         CheckRates();
         CheckMemory();
+        CheckCache();
         CheckProcessView();
         CheckDisks();
         CheckHistory();
@@ -47,6 +49,21 @@ internal static class Program
     {
         if (!passed)
             throw new InvalidOperationException(message);
+    }
+
+    private static void CheckCache()
+    {
+        Require(CacheStats.FromCounters(0, 0, 0, 0) == new CacheStats(0, 0), "Valid zero cache counters");
+        Require(CacheStats.FromCounters(null, 1, 2, 4L << 30) == new CacheStats(null, (4L << 30) + 3)
+            && CacheStats.FromCounters(-1, 1, 2, 3) == new CacheStats(null, 6), "Independent cache values");
+        var partial = new CacheStats(42, null);
+        foreach (long? invalid in new long?[] { null, -1 })
+            Require(CacheStats.FromCounters(42, invalid, 2, 3) == partial
+                && CacheStats.FromCounters(42, 1, invalid, 3) == partial
+                && CacheStats.FromCounters(42, 1, 2, invalid) == partial, "Incomplete standby groups");
+        Require(CacheStats.FromCounters(42, long.MaxValue, 0, 1) == partial
+            && CacheStats.FromCounters(42, long.MaxValue, long.MaxValue, long.MaxValue) == partial
+            && CacheStats.FromCounters(42, long.MaxValue - 3, 1, 2).Standby == long.MaxValue, "Standby overflow");
     }
 
     private static void CheckMemory()
@@ -266,6 +283,9 @@ internal static class Program
         var disk = sample.Disk(DiskStats.All);
         Console.WriteLine($"PDH read={disk.Read}, write={disk.Written}, busy={disk.Busy}, IOPS={disk.Iops}, ms={disk.LatencyMs}, instances={sample.Disks.Count}, rows={sample.Rows.Length}");
         Require(sample.Ram is >= 0 and <= 100 && sample.Cpu is >= 0 and <= 100, "CPU/RAM missing");
+        Console.WriteLine($"PDH resident bytes={sample.Cache.Resident}, standby bytes={sample.Cache.Standby}");
+        Require(sample.Cache.Resident >= 0 && sample.Cache.Resident <= sample.Memory.Total
+            && sample.Cache.Standby >= 0 && sample.Cache.Standby <= sample.Memory.Total, "Cache counters missing or inconsistent");
         Require(sample.Memory is { Total: > 0, Available: >= 0, Committed: > 0, CommitLimit: > 0 }
             && sample.Memory.Used + sample.Memory.Available == sample.Memory.Total
             && sample.Memory.Committed <= sample.Memory.CommitLimit, "System memory missing or inconsistent");
@@ -301,18 +321,38 @@ internal static class Program
             && diagram.Contains("worker.exe") && diagram.Contains("312 B/s"), "Trace data isolation");
     }
 
+    private static void CheckCacheGaps()
+    {
+        var chart = new TrendChart { Metric = Metric.CacheHistory };
+        chart.Update([
+            Empty(0), Empty(1000) with { Cache = new(4096, null) }, Empty(2000),
+            Empty(3000) with { Cache = new(0, null) },
+            Empty(7000) with { Cache = new(2048, null) }
+        ], null, null);
+        chart.Measure(new Size(400, 120));
+        chart.Arrange(new Rect(0, 0, 400, 120));
+        var dots = VisualTreeHelper.GetDrawing(chart).Children.OfType<GeometryDrawing>()
+            .Select(d => d.Geometry).OfType<EllipseGeometry>().OrderBy(e => e.Center.X).ToArray();
+        Require(dots.Length == 3 && dots[0].Center.Y < dots[2].Center.Y && dots[2].Center.Y < dots[1].Center.Y,
+            "Isolated cache values including zero must remain visible across missing samples and long gaps");
+    }
+
     private static int CheckWindow()
     {
         var app = new Application();
+        CheckCacheGaps();
         var window = new MainWindow();
         var old = Empty(Environment.TickCount64 - 3_700_000) with
         {
+            Cache = new(0, 6L << 20),
             Memory = MemoryStats.FromPages(4096, 1048576, 262144, 1310720, 1572864)
         };
         window.Present(old);
         window.Present(WithDisks(old.Tick + 500, 0, 0, 0));
         window.SelectSample(old);
         window.MemoryTab.IsChecked = true;
+        Require(window.ResidentCache.Text == Display.Bytes(0) && window.StandbyMemory.Text == Display.Bytes(6L << 20),
+            "Historical cache snapshot");
         Require(window.UsedMemory.Text == Display.GiB(3L << 30) && window.TotalMemory.Text == Display.GiB(4L << 30)
             && window.AvailableMemory.Text == Display.GiB(1L << 30)
             && window.CommitMemory.Text == $"{Display.GiB(5L << 30)} / {Display.GiB(6L << 30)}",
@@ -321,6 +361,7 @@ internal static class Program
             && window.Reads.Text == "—", "History selection");
         window.Live.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
         Require(window.UsedMemory.Text == "—" && window.CommitMemory.Text == "— / —", "Missing memory after resume");
+        Require(window.ResidentCache.Text == "—" && window.StandbyMemory.Text == "—", "Missing cache after resume");
         window.OverviewTab.IsChecked = true;
         Require(window.Live.Visibility == Visibility.Collapsed && window.Reads.Text.Contains("KiB/s"),
             "Back to live");
@@ -333,6 +374,7 @@ internal static class Program
         CheckPause(window);
         window.MaintainHistory(Environment.TickCount64 + 7_200_000, DateTime.UtcNow.AddHours(2).ToFileTimeUtc());
         Require(window.WorkingSets.ItemsSource == null && window.UsedMemory.Text == "—"
+            && window.ResidentCache.Text == "—" && window.StandbyMemory.Text == "—"
             && window.Rows.ItemsSource == null && !window.Pause.IsEnabled && !window.OpenFiles.IsEnabled
             && window.Reads.Text == "—" && window.Live.Visibility == Visibility.Collapsed, "Stale UI after timeout");
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
@@ -347,6 +389,10 @@ internal static class Program
                 window.MemoryTab.IsChecked = true;
                 window.UpdateLayout();
                 var chartPeer = UIElementAutomationPeer.CreatePeerForElement(window.MemoryHistory);
+                var cachePeer = UIElementAutomationPeer.CreatePeerForElement(window.CacheHistory);
+                Require(cachePeer != null && cachePeer.IsKeyboardFocusable() && cachePeer.GetName().Contains("standby")
+                    && window.CacheHistory.ActualHeight > 70 && window.ResidentCache.Text != "—"
+                    && window.StandbyMemory.Text != "—", "Live cache view");
                 Require(chartPeer != null && chartPeer.IsKeyboardFocusable()
                     && chartPeer.GetName() == "Vývoj využití fyzické paměti v procentech",
                     "Accessible memory chart name and focus");
@@ -489,6 +535,7 @@ internal static class Program
         long start = Environment.TickCount64 - 600;
         var first = WithDisks(start, 2048, 2, 10) with
         {
+            Cache = new(4096, null),
             Memory = MemoryStats.FromPages(4096, 1048576, 262144, 1310720, 1572864),
             Rows = [new("Reader", 2, 20, 2, 15, 0), new("Writer", 1, 12, 1, 0, 30)]
         };
@@ -498,6 +545,7 @@ internal static class Program
         var last = WithDisks(start + 300, 8192, 4, 20);
         window.Present(last);
         Require(ReferenceEquals(frozen, window.Rows.ItemsSource) && window.Reads.Text == Display.Rate(3072), "Freeze");
+        Require(window.ResidentCache.Text == Display.Bytes(4096) && window.StandbyMemory.Text == "—", "Frozen partial cache");
         window.Search.Text = "reader";
         Require(window.Rows.Items.Count == 1, "Search while paused");
         window.Filter.SelectedIndex = 3;
@@ -514,6 +562,7 @@ internal static class Program
         window.Pause.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
         Require(window.Reads.Text == Display.Rate(8192) && window.Rows.Items.Count == 0, "Resume to latest");
         window.SelectInterval(first, last);
+        Require(window.ResidentCache.Text == "—" && window.StandbyMemory.Text == "—", "Cache at interval end");
         Require(window.WorkingSets.Items.Count == 0 && window.UsedMemory.Text == "—", "Memory at interval end");
         Require(window.DiskTime.Text.Contains("Průměr") && window.Reads.Text == Display.Rate(8192), "Interval display");
         window.SelectSample(null);
