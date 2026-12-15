@@ -58,3 +58,10 @@
 
 - Čtyři licenční soubory odpovídají vydání Archify 3.3.5. HTML šablona obsahuje na začátku označení našich úprav.
 - V místním výstupu `dotnet publish` zůstaly všechny čtyři soubory beze změny. V prostředcích sestavené knihovny bylo ověřeno označení úprav, oznámení Archify i licence písma JetBrains Mono. Finální instalátor se bude ověřovat při vydání.
+
+## 14. 12. 2026 · M4-03a, přenosná verze
+
+- Místní balíček `MonitoringPC365-1.0.0-portable-win-x64.zip` (68 703 555 bajtů) vznikl ze zdrojů revize [1d635ad](https://github.com/OK365dev/MonitoringPC365/commit/1d635add5b35e443703d6bf25c4f2ef5555459e6). Obě spustitelné části používají přibalený .NET 10.0.16. Balíček má záznam o ověření, český postup a licence přibalených součástí.
+- Po rozbalení prošla kontrola všech 439 položek uvedených v manifestu. Zkouška s upravenou kopií souboru vedla k odlišnému otisku.
+- Z rozbaleného archivu proběhlo spuštění WPF s místním runtime, příjem základního vzorku, přijetí první dávky ETW se zvýšenými právy a standardní ukončení pomocníka přes UI. Ověření proběhlo na vývojovém PC. Test na čistém systému a podpis Authenticode patří do milníku vydání.
+- Kontrolní otisk SHA-256 pro tento konkrétní ZIP je `6da4e13126281ec12c8ee8967396a2d7e6639a8216a7997c4b8a5ae329a080af`. Ověření původu vyžaduje porovnání s otiskem z důvěryhodného zdroje, například s tímto záznamem v oficiálním repozitáři.
