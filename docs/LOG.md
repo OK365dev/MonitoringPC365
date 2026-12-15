@@ -91,3 +91,7 @@ Složka byla následně přejmenována na `releases`. Místní balíček se pře
 - V čerstvém Windows Sandboxu bez sítě a sdílení schránky prošlo spuštění instalátoru dvojklikem, potvrzení českého dialogu a spuštění aplikace z nabídky Start. Kontrola ověřila otevřené okno, zástupce, registraci odinstalace a shodu všech 439 položek manifestu Portable. Odinstalace je ověřená tichým scénářem z M4-03c.
 - Na hostitelských Windows 11 Radek potvrdil výzvu UAC a samostatný dialog instalátoru zavřel. Poté byl ověřen ukončený instalační proces a nepřítomnost instalační složky, registrace odinstalace a zástupce na hlavním PC. Ověření UAC vychází z pozorování na hostiteli. V čistém Sandboxu měl parametr `EnableLUA` hodnotu 0.
 - Stejný instalační EXE a jeho kontrolní soubor byly přidány ke stávajícímu vydání 1.0.0 a uloženy do `releases/1.0.0/`. EXE stažený z veřejného odkazu má 66 038 120 bajtů a SHA-256 `1198fbf6642c743da0f83ff1c73673017efc66d5751c7ecf14f186e2e1230965`. Podpis Authenticode chybí. Otisky obou původních příloh Portable souhlasí s údaji před zveřejněním instalátoru. [GitHub Releases](https://github.com/OK365dev/MonitoringPC365/releases/tag/v1.0.0-portable)
+
+## 15. 12. 2026 · M5-05 až M5-07, plán lokalizace 1.1
+
+- Do plánu verze 1.1 přibyl výběr jazyka instalátoru a aplikace. Předvolená je čeština, druhá možnost je angličtina. Ve verzi 1.1 vznikne také uživatelské README v angličtině s odkazem z českého README. [Roadmapa](../ROADMAP.md#čeština-a-angličtina)
