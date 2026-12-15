@@ -45,4 +45,11 @@ Plánované rozšíření navazuje na ověření první verze. Přidá záložku
 
 Obsah schránky se načítá na výslovný pokyn a zobrazuje se jen v nativním okně. Po jeho zavření aplikace náhled zahodí. Obsah se automaticky nesleduje, neukládá do historie ani záznamů a neodesílá. V této verzi se nepřidává mazání schránky, vyprazdňování cache, čtení obsahu paměti procesů ani prohlížení cache jednotlivých aplikací.
 
-Podklady pro měření a náhled poskytují [Windows Performance Information](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-performance_information), [RAMMap](https://learn.microsoft.com/en-us/sysinternals/downloads/rammap) a [dokumentace schránky Windows](https://learn.microsoft.com/en-us/windows/win32/dataxchg/using-the-clipboard). Úkoly M5 mají přiřazené modely v [TASKS.md](TASKS.md#měření-a-schránka-ve-verzi-11). Rozdělení práce platí pro celý projekt podle [AGENTS.md](AGENTS.md#rozdělení-práce-v-codexu).
+### Čeština a angličtina
+
+- **Instalátor.** Na začátku nabídne **Czech** jako předvolenou volbu a **English** jako druhou možnost. Zvolený jazyk se použije v instalačním průvodci i v nainstalované aplikaci.
+- **Aplikace.** Při volbě **English** se anglicky zobrazí hlavní okno, grafy, detaily, dialogy, stavová a chybová hlášení i nové přehledy paměti a schránky. Volba **Czech** zobrazí stejné funkce česky. Jazyk zůstane nastavený i při dalším spuštění z nabídky Start.
+- **README.** Vedle českého `README.md` vznikne anglický `README.en.md` s popisem funkcí, stažením, postupem instalace a ukázkami. Obě verze budou mít odkaz na druhý jazyk.
+- **Ověření.** Na čistých Windows 11 otestujeme obě volby instalátoru, první i opakované spuštění aplikace pod běžným účtem a odkazy z obou README. [Úkoly verze 1.1](TASKS.md#úkoly-verze-11)
+
+Podklady pro měření a náhled poskytují [Windows Performance Information](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-performance_information), [RAMMap](https://learn.microsoft.com/en-us/sysinternals/downloads/rammap) a [dokumentace schránky Windows](https://learn.microsoft.com/en-us/windows/win32/dataxchg/using-the-clipboard). Úkoly M5 mají přiřazené modely v [TASKS.md](TASKS.md#úkoly-verze-11). Rozdělení práce platí pro celý projekt podle [AGENTS.md](AGENTS.md#rozdělení-práce-v-codexu).

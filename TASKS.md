@@ -42,11 +42,14 @@ Pořadí vychází z [roadmapy](ROADMAP.md). Značky `[ ]` čeká, `[~]` rozprac
 - [x] M4-03d Ověřit klikací instalaci, spuštění ze Startu a výzvu UAC. Zveřejnit instalátor a SHA-256 ve stávajícím vydání. [Záznam ověření](docs/LOG.md#15-12-2026--m4-03d-klikací-instalace-a-vydání).
 - [-] M4-03e Podpis Authenticode pro 1.0.0 vynechán. Vhodný bezplatný veřejně důvěryhodný podpis pro samostatný instalační EXE a současnou licenci se nepodařilo najít.
 
-## Měření a schránka ve verzi 1.1
+## Úkoly verze 1.1
 
 | Úkol | Stav | Astra · implementace | Luna · příprava a rutinní ověření |
 | --- | --- | --- | --- |
 | M5-01 · RAM | [ ] | Doplnit systémové a procesní metriky, záložku Paměť a regresní testy výpočtů. | Sepsat české popisky a kontrolní scénář se Správcem úloh. |
 | M5-02 · Cache | [ ] | Ověřit a zapojit podporované zdroje údajů o souborové cache a standby. Ošetřit překryv a nedostupnost. | Připravit tabulku pojmů a vyhodnotit zaznamenané rozdíly při porovnání s RAMMap. |
 | M5-03 · Schránka | [ ] | Přidat čtení na vyžádání, omezený textový náhled a stavy pro chyby a nepodporované formáty. Ověřit vyřazení náhledu. | Připravit neosobní vzorky, popisky a scénář ruční kontroly. |
-| M5-04 · Ověření verze | [ ] | Vyhodnotit správnost měření, oprávnění a nakládání s daty. Opravit nalezené regresní chyby. | Sjednotit výsledky testů, aktualizovat příručku a připravit popisky k ukázkám. |
+| M5-05 · Lokalizace aplikace | [ ] | Převést uživatelské texty včetně nových funkcí do jazykových prostředků. Zajistit inicializaci UI ve zvoleném jazyce při startu. | Připravit české a anglické texty a zkontrolovat je v hlavním okně, detailech i dialozích. |
+| M5-06 · Jazyk instalátoru | [ ] | Nabídnout předvolenou volbu Czech a druhou volbu English. Zajistit, aby zvolený jazyk používal průvodce i aplikace spuštěná pod běžným účtem. | Ověřit obě volby na čistých Windows 11 a jazyk aplikace při prvním i dalším spuštění ze Startu. |
+| M5-07 · Anglické README | [ ] | | Připravit `README.en.md` a obousměrné odkazy mezi českou a anglickou verzí. Zkontrolovat oba návody, odkazy ke stažení a ukázky. |
+| M5-04 · Ověření verze | [ ] | Vyhodnotit správnost měření, oprávnění, nakládání s daty a zapojení jazykových prostředků. Opravit nalezené regresní chyby. | Sjednotit výsledky testů, aktualizovat příručku a připravit popisky k ukázkám. |
