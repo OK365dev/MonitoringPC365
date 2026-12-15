@@ -2,6 +2,14 @@
 
 **Co právě vytěžuje můj počítač?** MonitoringPC365 je aplikace pro Windows 11, která pomáhá zjistit, proč disk pracuje, co zatěžuje procesor a které programy zabírají paměť. Když aktivita vyskočí jen na okamžik, můžeš se k ní vrátit v grafu.
 
+## Stáhnout pro Windows 11 x64
+
+**[Stáhnout MonitoringPC365 1.0.0 Portable (ZIP, přibližně 66 MiB)](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.0.0-portable/MonitoringPC365-1.0.0-portable-win-x64.zip)** · [Kontrolní soubor SHA-256](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.0.0-portable/MonitoringPC365-1.0.0-portable-win-x64.zip.sha256) · [Podrobnosti vydání](https://github.com/OK365dev/MonitoringPC365/releases/tag/v1.0.0-portable)
+
+Před spuštěním porovnej SHA-256 staženého ZIPu s otiskem na stránce vydání. Pak rozbal celý ZIP a spusť `MonitoringPC365.exe`. Přenosná verze obsahuje vlastní .NET a funguje bez instalace aplikace. Pro diagram Archify potřebuje Microsoft Edge WebView2 Runtime. Balíček byl ověřen na vývojovém PC a je bez digitálního podpisu Authenticode.
+
+**Instalátor je v přípravě.** Součástí plánu je digitální podpis a ověření instalace i odinstalace na čistých Windows 11. [Milník vydání](ROADMAP.md#m4--ověření-a-distribuce)
+
 ![Hlavní okno s grafy disku, procesoru a paměti. Ve vybraném okamžiku je v tabulce zvýrazněný PowerShell.](docs/clanek/01-disk-D.png)
 
 *Ukázka rozhraní se simulovanými hodnotami.*
@@ -24,11 +32,19 @@
 
 *Ukázka zápisů na disk D: se simulovanými hodnotami.* [Další snímky včetně diagramu Archify](docs/clanek/Popisky.md)
 
-## Jak aplikaci vyzkoušet
+## Co chystáme ve verzi 1.1
 
-MonitoringPC365 je ve vývoji pro Windows 11 (64bit). Aktuální verzi lze sestavit ze zdrojového kódu podle postupu v [podrobné příručce](docs/PRIRUCKA.md#spuštění).
+- **Podrobnější přehled RAM.** Využitá a dostupná paměť, vývoj v čase a procesy s nejvyšší spotřebou.
+- **Souborová cache Windows.** Kolik paměti zabírá mezipaměť a kterou její část může systém podle potřeby využít znovu.
+- **Náhled schránky na vyžádání.** Po kliknutí se zobrazí aktuální text. Obsah zůstane místní a nebude v historii měření.
+
+Pořadí práce a plán ověření najdeš v [roadmapě verze 1.1](ROADMAP.md#m5--verze-11--schránka-a-paměť).
+
+## Podrobná příručka
 
 Aplikace sleduje výkon při otevřeném okně a naměřenou historii drží v paměti. Základní přehled se spouští bez oprávnění správce. Windows si vyžádá potvrzení při zapnutí podrobného měření.
+
+Další informace k používání a postup sestavení ze zdrojů jsou v [podrobné příručce](docs/PRIRUCKA.md).
 
 ## Autorství
 
