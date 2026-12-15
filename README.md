@@ -6,7 +6,7 @@
 
 **[Stáhnout MonitoringPC365 1.0.0 (Portable) · ZIP, přibližně 66 MiB](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.0.0-portable/MonitoringPC365-1.0.0-portable-win-x64.zip)** · [Kontrolní soubor SHA-256](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.0.0-portable/MonitoringPC365-1.0.0-portable-win-x64.zip.sha256) · [Přehled vydání](releases/README.md)
 
-Před spuštěním porovnej SHA-256 staženého ZIPu s otiskem na stránce vydání. Pak rozbal celý ZIP a spusť `MonitoringPC365.exe`. Přenosná verze obsahuje vlastní .NET a funguje bez instalace aplikace. Pro diagram Archify potřebuje Microsoft Edge WebView2 Runtime. Balíček byl ověřen na vývojovém PC a je bez digitálního podpisu Authenticode.
+Před spuštěním porovnej SHA-256 staženého ZIPu s otiskem na stránce vydání. Pak rozbal celý ZIP a spusť `MonitoringPC365.exe`. Přenosná verze obsahuje vlastní .NET a funguje bez instalace aplikace. Pro diagram Archify potřebuje Microsoft Edge WebView2 Runtime. Základní provoz byl ověřen i pod běžným účtem v čistých Windows 11. Balíček je bez digitálního podpisu Authenticode. [Záznam ověření](docs/LOG.md#15-12-2026--m4-02b-ověření-portable-na-čistých-windows-11)
 
 **Instalátor je v přípravě.** Součástí plánu je digitální podpis a ověření instalace i odinstalace na čistých Windows 11. [Milník vydání](ROADMAP.md#m4--ověření-a-distribuce)
 
