@@ -28,6 +28,29 @@ U vydání 1.0.0 se hodinový běh přeskočí. Regresní test vypršení histor
 8. Tažením v obou směrech vyber stejný interval v grafu disku. Porovnej průměry a čas posledního snímku u procesů. Změň disk a ověř, že se graf vztahuje k vybrané instanci.
 9. Otevři detail řádku Enterem a myší. Porovnej jeho čas a hodnoty s tabulkou. U ukončeného procesu zkontroluj, že se za něj nevydává jiná instance stejného PID. V Archify ověř čitelnost a reakci při kliknutí na uzel. Dotaz pro internet kontroluj v nápovědě tlačítka.
 
+## Ruční kontrola RAM
+
+Porovnání prováděj na stejném počítači a ve stejnou dobu. Ve Správci úloh otevři **Výkon → Paměť** a v monitoru záložku **Paměť**. Počkej na ustálení alespoň dvou po sobě jdoucích vzorků. Zaznamenej časy a interval vzorkování. Porovnávej využitou, dostupnou a celkovou fyzickou paměť se stejně pojmenovanými údaji Správce úloh. Potvrzenou paměť porovnávej samostatně s hodnotami potvrzené paměti a limitem potvrzení. Tyto údaje neodečítej od fyzické paměti. Hodnotu pracovní sady procesu porovnávej pouze se sloupcem Správce úloh pro pracovní sadu. Zobrazená pracovní sada může zahrnovat sdílené stránky.
+
+Pro bezpečnou zkoušku můžeš spustit vlastní krátký proces, který si vyhradí a postupně zapíše nejvýše 128 MiB a poté paměť uvolní. Následující příkaz běží v PowerShellu 5.1 i 7 a cílí pouze na svůj vlastní proces.
+
+```powershell
+$sample = Start-Job -ScriptBlock {
+    $bytes = 128MB
+    $memory = [byte[]]::new($bytes)
+    for ($i = 0; $i -lt $memory.Length; $i += [Environment]::SystemPageSize) {
+        $memory[$i] = 1
+    }
+    $PID
+    Start-Sleep -Seconds 30
+    [GC]::KeepAlive($memory)
+}
+```
+
+Před spuštěním zaznamenej výchozí stav. Příkaz `Receive-Job -Job $sample -Keep` vypíše PID vlastního zkušebního procesu, jakmile se paměť naplní. Počkej na ustálené vzorky a poznamenej maximum i čas. Po automatickém skončení úlohy ověř návrat hodnot směrem k výchozímu stavu a použij `Remove-Job -Job $sample`. K dřívějšímu ukončení úlohy slouží `Stop-Job -Job $sample`. Sleduj samostatně změnu pracovní sady procesu a změnu systémové potvrzené paměti. Změnu dostupné a využité fyzické paměti může ovlivnit správce paměti Windows i ostatní procesy. Odchylku mezi nástroji zapisuj jen pro odpovídající metriku a časové okno. Záznam o ověření obsahuje jen souhrnné hodnoty a údaje o zkušebním procesu.
+
+Při zapnuté pauze ověř, že graf i tabulka zůstávají na stejném historickém vzorku, zatímco nové vzorky přicházejí na pozadí. Po obnovení musí přehled přejít k aktuálním údajům. Opakuj ruční porovnání při návratu k živým hodnotám, aby se historický čas nemíchal s aktuálním odečtem Správce úloh.
+
 ## Živá kontrola ETW ve Windows 11
 
 Volitelná kontrola používá zvláštní sestavení. Po potvrzení UAC čeká na první dávku, pak zapíše a načte 64 KiB v novém dočasném souboru s automatickým odstraněním. Kontroluje čas, PID, čas vzniku procesu, jedinečné jméno a oba objemy FileIO. Objem fyzického zápisu uvádí zvlášť. Test neprokazuje zánik systémové relace při pádu.

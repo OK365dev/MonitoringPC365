@@ -100,6 +100,8 @@ internal sealed class ProcessView
 
 internal static class Display
 {
+    public static string GiB(long? bytes) => bytes is long value ? $"{value / 1073741824d:N2} GiB" : "—";
+
     public static string Bytes(long bytes) => bytes switch
     {
         < 1024 => $"{bytes:N0} B",
@@ -116,9 +118,33 @@ internal static class Display
     };
 }
 
-internal sealed record Sample(DateTimeOffset Time, long Tick, IReadOnlyDictionary<string, DiskStats> Disks,
-    double? Cpu, double? Ram, ProcessRow[] Rows, int Skipped)
+internal readonly record struct MemoryStats(long? Total, long? Available, long? Committed, long? CommitLimit)
 {
+    public long? Used => Total - Available;
+    public double? Percent => 100d * Used / Total;
+
+    public static MemoryStats FromPages(ulong pageSize, ulong total, ulong available, ulong committed, ulong limit)
+    {
+        if (pageSize == 0)
+            return default;
+
+        long? Bytes(ulong pages) => pages <= long.MaxValue / pageSize ? (long)(pages * pageSize) : null;
+
+        // Validate each pair separately so a faulty counter cannot hide unrelated values.
+        bool physical = total > 0 && available <= total && Bytes(total).HasValue;
+        bool commit = limit > 0 && committed <= limit && Bytes(limit).HasValue;
+        return new(physical ? Bytes(total) : null, physical ? Bytes(available) : null,
+            commit ? Bytes(committed) : null, commit ? Bytes(limit) : null);
+    }
+}
+
+internal sealed record Sample(DateTimeOffset Time, long Tick, IReadOnlyDictionary<string, DiskStats> Disks,
+    double? Cpu, MemoryStats Memory, ProcessRow[] Rows, int Skipped)
+{
+    public double? Ram => Memory.Percent;
+    public ProcessRow[] LargestWorkingSets() => Rows.OrderByDescending(row => row.MemoryBytes)
+        .ThenBy(row => row.Pid).Take(10).ToArray();
+
     public DiskStats Disk(string name) => Disks.GetValueOrDefault(name);
 }
 

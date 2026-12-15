@@ -27,6 +27,9 @@ public partial class MainWindow : Window
         InitializeComponent();
         Cpu.Metric = Metric.Cpu;
         Ram.Metric = Metric.Ram;
+        MemoryHistory.Metric = Metric.MemoryHistory;
+        MemoryHistory.Picked += SelectSample;
+        MemoryHistory.IntervalPicked += SelectInterval;
         Disk.Picked += SelectSample;
         Disk.IntervalPicked += SelectInterval;
         DiskPicker.Items.Add(new DiskOption(DiskStats.All, "Všechny fyzické disky"));
@@ -104,7 +107,8 @@ public partial class MainWindow : Window
         Pause.IsEnabled = OpenFiles.IsEnabled = false;
         Live.Visibility = NoMatches.Visibility = Visibility.Collapsed;
         Rows.ItemsSource = null;
-        foreach (var chart in new[] { Disk, Cpu, Ram })
+        ShowMemory(null);
+        foreach (var chart in new[] { Disk, Cpu, Ram, MemoryHistory })
             chart.Update([], null, null);
         DiskTime.Text = ProcessTime.Text = Coverage.Text = "";
         Reads.Text = Writes.Text = CpuText.Text = RamText.Text = "—";
@@ -330,6 +334,7 @@ public partial class MainWindow : Window
         Disk.Update(visible, selected, intervalStart);
         Cpu.Update(visible, selected, intervalStart);
         Ram.Update(visible, selected, intervalStart);
+        MemoryHistory.Update(visible, selected, intervalStart);
         ShowDisk(visible, current);
         CpuText.Text = Percent(current.Cpu);
         RamText.Text = Percent(current.Ram);
@@ -338,8 +343,21 @@ public partial class MainWindow : Window
         {
             displayed = current;
             ProcessTime.Text = current.Time.ToString("HH:mm:ss");
+            ShowMemory(current);
             ShowRows();
         }
+    }
+
+    private void ShowMemory(Sample? current)
+    {
+        var memory = current?.Memory ?? default;
+        UsedMemory.Text = Display.GiB(memory.Used);
+        AvailableMemory.Text = Display.GiB(memory.Available);
+        TotalMemory.Text = Display.GiB(memory.Total);
+        CommitMemory.Text = $"{Display.GiB(memory.Committed)} / {Display.GiB(memory.CommitLimit)}";
+        WorkingSets.ItemsSource = current?.LargestWorkingSets();
+        MemoryCoverage.Text = current == null ? "" :
+            $"Zobrazeno {WorkingSets.Items.Count} z {current.Rows.Length}  ·  vynecháno {current.Skipped}  ·  — nedostupné";
     }
 
     private void ShowDisk(Sample[] visible, Sample current)

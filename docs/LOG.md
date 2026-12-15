@@ -95,3 +95,10 @@ Složka byla následně přejmenována na `releases`. Místní balíček se pře
 ## 15. 12. 2026 · M5-05 až M5-07, plán lokalizace 1.1
 
 - Do plánu verze 1.1 přibyl výběr jazyka instalátoru a aplikace. Předvolená je čeština, druhá možnost je angličtina. Ve verzi 1.1 vznikne také uživatelské README v angličtině s odkazem z českého README. [Roadmapa](../ROADMAP.md#čeština-a-angličtina)
+
+## 15. 12. 2026 · M5-01, přehled RAM
+
+- Karta **Paměť** ukazuje využitou, dostupnou a celkovou fyzickou RAM, potvrzenou paměť a její limit, graf a deset největších pracovních sad. Sdílí pauzu, výběr času a nejvýše 60 minut historie s kartou **Přehled**. Sběr používá stávající uživatelská oprávnění a běžný vzorkovací cyklus. [Zdroj měření](ARCHITECTURE.md#přijatá-rozhodnutí--15-12-2026)
+- Release s varováními jako chybami prošlo s nulou varování a chyb. Běžné kontroly a `--live --ui` ověřily výpočty a neznámé hodnoty, živý snímek, pořadí pracovních sad, pauzu, výběr, návrat naživo a vypršení historie. Nezávislá revize vedla k doplnění názvu grafu pro asistivní technologie a viditelného zaměření klávesnicí. Automatický test název a možnost zaměření ověřil.
+- Ve vývojovém sestavení byla karta otevřena kliknutím. Souběžné porovnání s čítači Windows přes CIM dalo shodu celkové fyzické paměti a limitu potvrzení na dvě desetinná místa v GiB. Během zkušební alokace 128 MiB se průběžné hodnoty ze dvou odečtů s odstupem přibližně čtyř sekund lišily nejvýše o 0,17 GiB. Vlastní zkušební proces se ukončil po uplynutí intervalu.
+- Ruční porovnání přímo s oknem Správce úloh a zkouška pomocí čtečky obrazovky jsou součástí ověření verze M5-04. [Testovací postup](TESTING.md#ruční-kontrola-ram)

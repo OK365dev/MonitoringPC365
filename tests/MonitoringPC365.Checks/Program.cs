@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -18,6 +19,7 @@ internal static class Program
         if (args is ["--article"])
             return ArticleScreens.Run();
         CheckRates();
+        CheckMemory();
         CheckProcessView();
         CheckDisks();
         CheckHistory();
@@ -33,7 +35,7 @@ internal static class Program
         CheckTransferProtocol().GetAwaiter().GetResult();
         CheckLocalPipe().GetAwaiter().GetResult();
         CheckReaderShutdown().GetAwaiter().GetResult();
-        Console.WriteLine("OK: process and disk measurements, history bounds, ETW selection, IPC and Archify.");
+        Console.WriteLine("OK: process, memory and disk measurements, history bounds, ETW selection, IPC and Archify.");
         if (args.Contains("--live"))
             CheckWindows();
         if (args.Contains("--ui"))
@@ -45,6 +47,35 @@ internal static class Program
     {
         if (!passed)
             throw new InvalidOperationException(message);
+    }
+
+    private static void CheckMemory()
+    {
+        var stats = MemoryStats.FromPages(8192, 8, 2, 10, 12);
+        Require(stats.Total == 65536 && stats.Available == 16384 && stats.Used == 49152
+            && stats.Percent == 75 && stats.Committed == 81920 && stats.CommitLimit == 98304,
+            "Physical and committed pages have distinct totals");
+        var idle = MemoryStats.FromPages(4096, 8, 8, 0, 12);
+        Require(idle.Percent == 0 && idle.Used == 0 && idle.Committed == 0 && Display.GiB(idle.Used) != "—",
+            "Zero memory is a measurement");
+        var full = MemoryStats.FromPages(4096, 8, 0, 12, 12);
+        Require(full.Percent == 100 && full.Available == 0 && full.Committed == full.CommitLimit,
+            "Fully utilized memory");
+        var missing = MemoryStats.FromPages(0, 8, 2, 10, 12);
+        Require(missing == default && missing.Percent == null && Display.GiB(missing.Used) == "—",
+            "Invalid page size and unavailable memory");
+        Require(MemoryStats.FromPages(4096, 8, 9, 10, 12) is { Used: null, Committed: 40960 }
+            && MemoryStats.FromPages(4096, 8, 2, 13, 12) is { Percent: 75, Committed: null }
+            && MemoryStats.FromPages(4096, 0, 0, 0, 0) == default
+            && MemoryStats.FromPages(4096, ulong.MaxValue, 0, 0, 1UL << 51) == default,
+            "Inconsistent counters and byte overflow");
+        var sample = Empty(0) with
+        {
+            Rows = Enumerable.Range(1, 12).Reverse()
+                .Select(pid => new ProcessRow("test", pid, pid / 2, null, null, null)).ToArray()
+        };
+        Require(sample.LargestWorkingSets().Select(row => row.Pid).SequenceEqual([12, 10, 11, 8, 9, 6, 7, 4, 5, 2]),
+            "Ten largest working sets, ties broken by PID, no rate baseline required");
     }
 
     private static void CheckRates()
@@ -165,7 +196,7 @@ internal static class Program
     }
 
     private static Sample Empty(long tick) =>
-        new(DateTimeOffset.UnixEpoch.AddMilliseconds(tick), tick, new Dictionary<string, DiskStats>(), null, null, [], 0);
+        new(DateTimeOffset.UnixEpoch.AddMilliseconds(tick), tick, new Dictionary<string, DiskStats>(), null, default, [], 0);
 
     private static void CheckProcessView()
     {
@@ -235,6 +266,9 @@ internal static class Program
         var disk = sample.Disk(DiskStats.All);
         Console.WriteLine($"PDH read={disk.Read}, write={disk.Written}, busy={disk.Busy}, IOPS={disk.Iops}, ms={disk.LatencyMs}, instances={sample.Disks.Count}, rows={sample.Rows.Length}");
         Require(sample.Ram is >= 0 and <= 100 && sample.Cpu is >= 0 and <= 100, "CPU/RAM missing");
+        Require(sample.Memory is { Total: > 0, Available: >= 0, Committed: > 0, CommitLimit: > 0 }
+            && sample.Memory.Used + sample.Memory.Available == sample.Memory.Total
+            && sample.Memory.Committed <= sample.Memory.CommitLimit, "System memory missing or inconsistent");
         Require(disk.Read >= 0 && disk.Written >= 0 && disk.Iops >= 0 && disk.Busy is >= 0 and <= 100, "Disk counters missing");
         Require(sample.Disks.Any(pair => pair.Key != DiskStats.All && pair.Value.Read >= 0), "No disk instance");
         Require(sample.Rows.Any(row => row.Total.HasValue),
@@ -271,13 +305,23 @@ internal static class Program
     {
         var app = new Application();
         var window = new MainWindow();
-        var old = Empty(Environment.TickCount64 - 3_700_000);
+        var old = Empty(Environment.TickCount64 - 3_700_000) with
+        {
+            Memory = MemoryStats.FromPages(4096, 1048576, 262144, 1310720, 1572864)
+        };
         window.Present(old);
         window.Present(WithDisks(old.Tick + 500, 0, 0, 0));
         window.SelectSample(old);
+        window.MemoryTab.IsChecked = true;
+        Require(window.UsedMemory.Text == Display.GiB(3L << 30) && window.TotalMemory.Text == Display.GiB(4L << 30)
+            && window.AvailableMemory.Text == Display.GiB(1L << 30)
+            && window.CommitMemory.Text == $"{Display.GiB(5L << 30)} / {Display.GiB(6L << 30)}",
+            "Historical memory snapshot");
         Require(window.Live.Visibility == Visibility.Visible
             && window.Reads.Text == "—", "History selection");
         window.Live.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+        Require(window.UsedMemory.Text == "—" && window.CommitMemory.Text == "— / —", "Missing memory after resume");
+        window.OverviewTab.IsChecked = true;
         Require(window.Live.Visibility == Visibility.Collapsed && window.Reads.Text.Contains("KiB/s"),
             "Back to live");
         window.SelectSample(old);
@@ -288,7 +332,8 @@ internal static class Program
         Require(window.Pause.Content.Equals("Pozastavit"), "Expired paused snapshot");
         CheckPause(window);
         window.MaintainHistory(Environment.TickCount64 + 7_200_000, DateTime.UtcNow.AddHours(2).ToFileTimeUtc());
-        Require(window.Rows.ItemsSource == null && !window.Pause.IsEnabled && !window.OpenFiles.IsEnabled
+        Require(window.WorkingSets.ItemsSource == null && window.UsedMemory.Text == "—"
+            && window.Rows.ItemsSource == null && !window.Pause.IsEnabled && !window.OpenFiles.IsEnabled
             && window.Reads.Text == "—" && window.Live.Visibility == Visibility.Collapsed, "Stale UI after timeout");
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
         timer.Tick += (_, _) =>
@@ -299,6 +344,17 @@ internal static class Program
             Console.WriteLine($"Window: {window.Rows.Items.Count} rows, live metrics={measured}");
             if (measured)
             {
+                window.MemoryTab.IsChecked = true;
+                window.UpdateLayout();
+                var chartPeer = UIElementAutomationPeer.CreatePeerForElement(window.MemoryHistory);
+                Require(chartPeer != null && chartPeer.IsKeyboardFocusable()
+                    && chartPeer.GetName() == "Vývoj využití fyzické paměti v procentech",
+                    "Accessible memory chart name and focus");
+                Require(window.MemoryHistory.IsVisible && !window.Disk.IsVisible && window.UsedMemory.Text != "—"
+                    && window.CommitMemory.Text != "— / —" && window.WorkingSets.Items.Count > 0,
+                    "Live memory view");
+                window.OverviewTab.IsChecked = true;
+                window.UpdateLayout();
                 CheckAboutWindow(window);
                 CheckDetailWindow(window);
                 CheckFileWindow(window);
@@ -433,6 +489,7 @@ internal static class Program
         long start = Environment.TickCount64 - 600;
         var first = WithDisks(start, 2048, 2, 10) with
         {
+            Memory = MemoryStats.FromPages(4096, 1048576, 262144, 1310720, 1572864),
             Rows = [new("Reader", 2, 20, 2, 15, 0), new("Writer", 1, 12, 1, 0, 30)]
         };
         window.Present(first);
@@ -445,6 +502,8 @@ internal static class Program
         Require(window.Rows.Items.Count == 1, "Search while paused");
         window.Filter.SelectedIndex = 3;
         Require(window.Rows.Items.Count == 0, "Filter while paused");
+        Require(window.UsedMemory.Text == Display.GiB(3L << 30) && window.WorkingSets.Items.Count == 2
+            && ((ProcessRow)window.WorkingSets.Items[0]).Pid == 2, "Frozen system ranking ignores overview filter");
         window.Search.Clear();
         window.Filter.SelectedIndex = 0;
         var cpu = (System.Windows.Controls.Button)window.Headers.Children[2];
@@ -455,6 +514,7 @@ internal static class Program
         window.Pause.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
         Require(window.Reads.Text == Display.Rate(8192) && window.Rows.Items.Count == 0, "Resume to latest");
         window.SelectInterval(first, last);
+        Require(window.WorkingSets.Items.Count == 0 && window.UsedMemory.Text == "—", "Memory at interval end");
         Require(window.DiskTime.Text.Contains("Průměr") && window.Reads.Text == Display.Rate(8192), "Interval display");
         window.SelectSample(null);
         window.DiskPicker.SelectedIndex = 0;

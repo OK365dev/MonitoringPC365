@@ -107,7 +107,8 @@ internal static class ArticleScreens
             ];
             double cpu = 7 + random.NextDouble() * 6 + written * 1.2;
             var sample = new Sample(Minute.AddSeconds(t), (t + 1) * 1000, new Dictionary<string, DiskStats>
-                { [Disk] = disk, [DiskStats.All] = disk }, cpu, 38 + 0.02 * t, rows, 0);
+                { [Disk] = disk, [DiskStats.All] = disk }, cpu,
+                MemoryStats.FromPages(4096, 4_000_000, (ulong)(2_480_000 - 800 * t), 2_000_000, 6_000_000), rows, 0);
             window.Present(sample);
             samples.Add(sample);
         }
