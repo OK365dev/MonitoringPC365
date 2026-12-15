@@ -25,3 +25,9 @@ Před každým úkolem vyber model podle typu práce. U smíšeného zadání ro
 - Model lze zvolit pro novou relaci nebo pro dílčího agenta, pokud to podporuje dané prostředí. Jestli Astra není dostupná, u kódových úkolů tuto skutečnost sděl. Spotřebu sleduj v **Settings → Usage**, protože i práce dílčích agentů se započítává.
 
 Zdroje · [Modely Codexu](https://learn.chatgpt.com/docs/models) · [Dílčí agenti](https://learn.chatgpt.com/docs/agent-configuration/subagents) · [Spotřeba v Codexu](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex)
+
+## Publikovaná vydání
+
+- Obě distribuční varianty sestav ze stejné schválené revize. Použij stejné číslo verze, společný tag a jedno vydání na GitHubu. Nadpis přenosné varianty je **MonitoringPC365 X.Y.Z (Portable)**. Nadpis varianty s instalátorem je **MonitoringPC365 X.Y.Z**.
+- Do [Vydani](Vydani/README.md) ukládej jen schválené a zveřejněné balíčky. Obě varianty a jejich otisky SHA-256 ulož ve stejné složce čísla verze, například `Vydani/1.1.0/`. Binární soubory publikuj přes GitHub Releases. V Gitu verzuj přehled a kontrolní soubory.
+- Po zveřejnění a ověření nového vydání ponech ve složce, přehledu a v nabídce balíčků ke stažení pouze dvě nejnovější schválené verze. Počítej čísla vydání, aby přenosná a instalační varianta vždy zůstaly spolu. Zdrojové tagy a historii Gitu zachovej.
