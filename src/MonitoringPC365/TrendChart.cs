@@ -1,11 +1,12 @@
 using System.Globalization;
 using System.Windows;
+using System.Windows.Automation.Peers;
 using System.Windows.Input;
 using System.Windows.Media;
 
 namespace MonitoringPC365;
 
-internal enum Metric { Disk, Cpu, Ram }
+internal enum Metric { Disk, Cpu, Ram, MemoryHistory }
 
 public sealed class TrendChart : FrameworkElement
 {
@@ -29,6 +30,15 @@ public sealed class TrendChart : FrameworkElement
     internal event Action<Sample?>? Picked;
     internal event Action<Sample, Sample>? IntervalPicked;
 
+    protected override AutomationPeer? OnCreateAutomationPeer() =>
+        Focusable ? new FrameworkElementAutomationPeer(this) : base.OnCreateAutomationPeer();
+
+    protected override void OnIsKeyboardFocusedChanged(DependencyPropertyChangedEventArgs e)
+    {
+        base.OnIsKeyboardFocusedChanged(e);
+        InvalidateVisual();
+    }
+
     private static Brush ColorBrush(string color)
     {
         var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(color));
@@ -50,10 +60,15 @@ public sealed class TrendChart : FrameworkElement
     {
         dc.DrawRectangle(Brushes.Transparent, null, new Rect(RenderSize));
         bool disk = Metric == Metric.Disk;
-        if (ActualWidth < 100 || ActualHeight < 38)
+        bool axes = disk || Metric == Metric.MemoryHistory;
+        if (ActualWidth < 105 || ActualHeight < 38)
             return;
 
-        plot = disk ? new Rect(78, 10, ActualWidth - 104, ActualHeight - 37)
+        if (IsKeyboardFocused)
+            dc.DrawRoundedRectangle(null, new Pen(ReadColor, 2),
+                new Rect(1, 1, ActualWidth - 2, ActualHeight - 2), 4, 4);
+
+        plot = axes ? new Rect(78, 10, ActualWidth - 104, ActualHeight - 37)
                     : new Rect(1, 2, ActualWidth - 2, ActualHeight - 4);
         double ceiling = 100;
         if (disk)
@@ -67,8 +82,8 @@ public sealed class TrendChart : FrameworkElement
         {
             double y = plot.Top + plot.Height * i / 2;
             dc.DrawLine(gridPen, new Point(plot.Left, y), new Point(plot.Right, y));
-            if (disk)
-                Label(dc, Display.Rate(ceiling * (2 - i) / 2), 0, y - 8);
+            if (axes)
+                Label(dc, disk ? Display.Rate(ceiling * (2 - i) / 2) : $"{100 - 50 * i} %", 0, y - 8);
         }
         if (samples.Length == 0)
             return;
@@ -78,11 +93,14 @@ public sealed class TrendChart : FrameworkElement
             Highlight(dc, X(Nearest(anchor)), Mouse.GetPosition(this).X);
         else if (intervalStart != null && selected != null)
             Highlight(dc, X(intervalStart), X(selected));
-        if (disk)
+        if (axes)
         {
             Label(dc, samples[0].Time.ToString("HH:mm:ss"), plot.Left - 22, plot.Bottom + 7);
             if (samples.Length > 1)
                 Label(dc, samples[^1].Time.ToString("HH:mm:ss"), plot.Right - 22, plot.Bottom + 7);
+        }
+        if (disk)
+        {
             DrawSeries(dc, s => s.Disk(DiskName).Written, WriteColor, ceiling);
             DrawSeries(dc, s => s.Disk(DiskName).Read, ReadColor, ceiling);
         }

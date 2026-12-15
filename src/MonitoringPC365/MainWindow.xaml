@@ -7,6 +7,7 @@
     WindowStartupLocation="CenterScreen" Background="#0C121C" Foreground="#F1F5FC"
     FontFamily="Segoe UI" FontSize="14" Language="cs-CZ" UseLayoutRounding="True">
     <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="VisibleWhenChecked"/>
         <SolidColorBrush x:Key="Muted" Color="#A8B8CF"/>
         <Style TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center"/>
@@ -69,11 +70,12 @@
     <Grid Margin="24,16,24,16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="309"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="280"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <DockPanel Margin="0,0,0,16">
+        <DockPanel Margin="0,0,0,8">
             <Button x:Name="About" DockPanel.Dock="Right" Click="ShowAbout" Margin="10,0,0,0"
                     Width="36" Height="36" Cursor="Hand" ToolTip="O aplikaci"
                     AutomationProperties.Name="O aplikaci">
@@ -113,7 +115,16 @@
             <TextBlock DockPanel.Dock="Left" Text="MonitoringPC365" Margin="12,0,18,0" FontSize="23" FontWeight="SemiBold"/>
             <TextBlock x:Name="Status" Foreground="{StaticResource Muted}" Text="Spouštím měření…" TextTrimming="CharacterEllipsis"/>
         </DockPanel>
-        <Grid Grid.Row="1" Margin="0,0,0,16">
+        <DockPanel Grid.Row="1" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="OverviewTab" Content="Přehled" IsChecked="True"/>
+                <RadioButton x:Name="MemoryTab" Content="Paměť"/>
+            </StackPanel>
+            <Button x:Name="Live" Click="BackToLive" Visibility="Collapsed" HorizontalAlignment="Left"
+                    Padding="10,4" Margin="16,0,0,0" Content="Zpět naživo" Foreground="#10252D" Background="#70E5CB" BorderThickness="0"/>
+        </DockPanel>
+        <Grid Grid.Row="2" Margin="0,0,0,16"
+              Visibility="{Binding IsChecked, ElementName=OverviewTab, Converter={StaticResource VisibleWhenChecked}}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="252"/>
@@ -176,7 +187,8 @@
                 </Border>
             </UniformGrid>
         </Grid>
-        <Border Grid.Row="2" Style="{StaticResource Panel}" Padding="18,14,10,8">
+        <Border Grid.Row="3" Style="{StaticResource Panel}" Padding="18,14,10,8"
+                Visibility="{Binding IsChecked, ElementName=OverviewTab, Converter={StaticResource VisibleWhenChecked}}">
             <DockPanel>
                 <DockPanel DockPanel.Dock="Top" Margin="0,0,8,12">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -211,8 +223,6 @@
                     </StackPanel>
                     <TextBlock DockPanel.Dock="Left" Text="Procesy celého PC" FontSize="19" FontWeight="SemiBold"/>
                     <TextBlock DockPanel.Dock="Left" x:Name="ProcessTime" Margin="12,0,0,0" Foreground="{StaticResource Muted}"/>
-                    <Button x:Name="Live" Click="BackToLive" Visibility="Collapsed" HorizontalAlignment="Left"
-                        Padding="10,4" Margin="16,0,0,0" Content="Zpět naživo" Foreground="#10252D" Background="#70E5CB" BorderThickness="0"/>
                 </DockPanel>
                 <Grid DockPanel.Dock="Top" x:Name="Headers" Margin="0,0,17,0" Height="32" Button.Click="SortChanged" TextElement.FontSize="13">
                     <Grid.Resources>
@@ -281,9 +291,79 @@
                 </Grid>
             </DockPanel>
         </Border>
-        <DockPanel Grid.Row="3" Margin="0,10,0,0" TextElement.FontSize="13" TextElement.Foreground="{StaticResource Muted}">
+        <DockPanel Grid.Row="4" Margin="0,10,0,0" TextElement.FontSize="13" TextElement.Foreground="{StaticResource Muted}"
+                   Visibility="{Binding IsChecked, ElementName=OverviewTab, Converter={StaticResource VisibleWhenChecked}}">
             <TextBlock DockPanel.Dock="Right" x:Name="Coverage"/>
             <TextBlock Text="Kliknutím otevřete detail procesu. I/O zahrnuje i síť a zařízení."/>
         </DockPanel>
+        <Grid Grid.Row="2" Grid.RowSpan="3"
+              Visibility="{Binding IsChecked, ElementName=MemoryTab, Converter={StaticResource VisibleWhenChecked}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="280"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource Panel}" Margin="0,0,0,16">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <TextBlock Text="Využití fyzické paměti" FontSize="19" FontWeight="SemiBold"/>
+                        <TextBlock Margin="12,0" Text="{Binding Text, ElementName=RamText}" Foreground="#C3A6FF" FontSize="20"/>
+                        <TextBlock HorizontalAlignment="Right" Text="{Binding Text, ElementName=ProcessTime}" Foreground="{StaticResource Muted}"/>
+                    </DockPanel>
+                    <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="0,10,0,4">
+                        <StackPanel>
+                            <TextBlock Text="Využitá RAM" Foreground="{StaticResource Muted}"/>
+                            <TextBlock x:Name="UsedMemory" Text="—" FontSize="19" Foreground="#C3A6FF"/>
+                        </StackPanel>
+                        <StackPanel ToolTip="Windows může tuto paměť ihned využít bez předchozího zápisu na disk.">
+                            <TextBlock Text="Dostupná RAM" Foreground="{StaticResource Muted}"/>
+                            <TextBlock x:Name="AvailableMemory" Text="—" FontSize="19"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Celková RAM" Foreground="{StaticResource Muted}"/>
+                            <TextBlock x:Name="TotalMemory" Text="—" FontSize="19"/>
+                        </StackPanel>
+                    </UniformGrid>
+                    <local:TrendChart x:Name="MemoryHistory" Cursor="Cross" Focusable="True"
+                        AutomationProperties.Name="Vývoj využití fyzické paměti v procentech"
+                        ToolTip="Kliknutím vyberete snímek. Při tažení se zobrazí hodnoty na konci intervalu. Šipky změní čas, Esc obnoví živý přehled."/>
+                </DockPanel>
+            </Border>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="340"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Panel}" Margin="0,0,14,0">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="Největší pracovní sady procesů" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock DockPanel.Dock="Bottom" Margin="0,6,0,0" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
+                                   Text="Pracovní sada zahrnuje i sdílené stránky. Stejná stránka se může započítat více procesům."/>
+                        <TextBlock DockPanel.Dock="Top" x:Name="MemoryCoverage" Margin="0,4,0,8" Foreground="{StaticResource Muted}"/>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl x:Name="WorkingSets">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="0,3,8,3">
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding MemoryText}" Foreground="#C3A6FF"/>
+                                            <TextBlock DockPanel.Dock="Right" Width="110" Text="{Binding Pid, StringFormat=PID {0}}" Foreground="{StaticResource Muted}"/>
+                                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Panel}">
+                    <StackPanel>
+                        <TextBlock Text="Potvrzená paměť (commit)" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock Text="Potvrzeno / aktuální limit" Margin="0,12,0,2" Foreground="{StaticResource Muted}"/>
+                        <TextBlock x:Name="CommitMemory" Text="— / —" FontSize="19" Foreground="#83BBFF" TextWrapping="Wrap"/>
+                        <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
+                                   Text="Windows pro tuto paměť zaručuje místo v RAM nebo ve stránkovacím souboru. Část zatím nemusí být v RAM."/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
     </Grid>
 </Window>

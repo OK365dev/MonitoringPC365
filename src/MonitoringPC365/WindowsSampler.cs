@@ -52,7 +52,7 @@ internal sealed class WindowsSampler : IDisposable
         long tick = Environment.TickCount64;
         var (rows, skipped) = CaptureProcesses(tick);
         return new(time, tick, valid ? CaptureDisks() : new Dictionary<string, DiskStats>(),
-            valid ? Value(cpuCounter) : null, MemoryPercent(), rows, skipped);
+            valid ? Value(cpuCounter) : null, CaptureMemory(), rows, skipped);
     }
 
     private Dictionary<string, DiskStats> CaptureDisks()
@@ -110,11 +110,12 @@ internal sealed class WindowsSampler : IDisposable
         }
     }
 
-    private static double? MemoryPercent()
+    private static MemoryStats CaptureMemory()
     {
-        var memory = new MemoryStatus { Length = (uint)Marshal.SizeOf<MemoryStatus>() };
-        return GlobalMemoryStatusEx(ref memory) && memory.Total > 0
-            ? 100d * (memory.Total - memory.Available) / memory.Total : null;
+        return K32GetPerformanceInfo(out var info, (uint)Marshal.SizeOf<PerformanceInformation>())
+            ? MemoryStats.FromPages(info.PageSize, info.PhysicalTotal, info.PhysicalAvailable,
+                info.CommitTotal, info.CommitLimit)
+            : default;
     }
 
     private (ProcessRow[] Rows, int Skipped) CaptureProcesses(long tick)
@@ -192,10 +193,12 @@ internal sealed class WindowsSampler : IDisposable
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    private struct MemoryStatus
+    private struct PerformanceInformation
     {
-        public uint Length, Load;
-        public ulong Total, Available, PageTotal, PageAvailable, VirtualTotal, VirtualAvailable, Extended;
+        public uint Size;
+        public nuint CommitTotal, CommitLimit, CommitPeak, PhysicalTotal, PhysicalAvailable;
+        public nuint SystemCache, KernelTotal, KernelPaged, KernelNonpaged, PageSize;
+        public uint HandleCount, ProcessCount, ThreadCount;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -224,7 +227,7 @@ internal sealed class WindowsSampler : IDisposable
     private static extern uint PdhCloseQuery(nint query);
 
     [DllImport("kernel32.dll")]
-    private static extern bool GlobalMemoryStatusEx(ref MemoryStatus status);
+    private static extern bool K32GetPerformanceInfo(out PerformanceInformation info, uint size);
 
     [DllImport("kernel32.dll")]
     private static extern bool GetProcessIoCounters(SafeProcessHandle process, out IoCounters counters);
