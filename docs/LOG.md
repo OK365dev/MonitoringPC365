@@ -102,3 +102,16 @@ Složka byla následně přejmenována na `releases`. Místní balíček se pře
 - Release s varováními jako chybami prošlo s nulou varování a chyb. Běžné kontroly a `--live --ui` ověřily výpočty a neznámé hodnoty, živý snímek, pořadí pracovních sad, pauzu, výběr, návrat naživo a vypršení historie. Nezávislá revize vedla k doplnění názvu grafu pro asistivní technologie a viditelného zaměření klávesnicí. Automatický test název a možnost zaměření ověřil.
 - Ve vývojovém sestavení byla karta otevřena kliknutím. Souběžné porovnání s čítači Windows přes CIM dalo shodu celkové fyzické paměti a limitu potvrzení na dvě desetinná místa v GiB. Během zkušební alokace 128 MiB se průběžné hodnoty ze dvou odečtů s odstupem přibližně čtyř sekund lišily nejvýše o 0,17 GiB. Vlastní zkušební proces se ukončil po uplynutí intervalu.
 - Ruční porovnání přímo s oknem Správce úloh a zkouška pomocí čtečky obrazovky jsou součástí ověření verze M5-04. [Testovací postup](TESTING.md#ruční-kontrola-ram)
+
+## 15. 12. 2026 · M5-02, souborová cache
+
+- Karta **Paměť** zobrazuje rezidentní systémovou souborovou cache a celkovou standby včetně společného časového grafu. Chybějící údaje mají vlastní stav. Release s varováními jako chybami, regresní kontroly a `--live --ui` prošly. Nezávislá revize vedla k opravě vykreslení izolovaných platných vzorků včetně nuly. [Čítače a hranice oprávnění](ARCHITECTURE.md#přijatá-rozhodnutí--15-12-2026)
+- Nainstalovaný RAMMap 1.62 na hlavním PC neukázal čitelné údaje. Porovnání proběhlo se samostatným podepsaným RAMMap 1.64 v čistém Windows Sandboxu bez sítě a sdílení schránky. Oba nástroje měřily tentýž systém, každý ve vlastním okamžiku. [Postup kontroly](TESTING.md#kontrola-souborové-cache-pomocí-rammap)
+
+| Fáze | Standby v monitoru | Standby v RAMMap | Odchylka |
+| --- | ---: | ---: | ---: |
+| Před opakovaným čtením | 1 831,21 MiB | 1 836,96 MiB | 0,31 % |
+| Po třech čteních | 1 883,42 MiB | 1 887,53 MiB | 0,22 % |
+
+- Test třikrát přečetl vlastní 64MiB soubor, celkem 192 MiB. V kartě **File Summary** měl soubor v obou snímcích 64 MiB ve standby. Mezi snímky s časovým odstupem se promítla také běžná správa paměti systému.
+- Rezidentní souborová cache má vlastní čítač. V obou fázích se její vzorek v aplikaci shodoval na bajt s následným odečtem `SystemCacheResidentBytes` přes CIM. RAMMap poskytl souhrn standby a kontrolu konkrétního souboru. [Popis RAMMap](https://learn.microsoft.com/en-us/sysinternals/downloads/rammap) · [Význam rezidentní cache](https://learn.microsoft.com/en-us/windows-server/administration/performance-tuning/subsystem/cache-memory-management/troubleshoot)
