@@ -78,3 +78,10 @@ Složka byla následně přejmenována na `releases`. Místní balíček se pře
 - Ověřen zveřejněný [ZIP verze 1.0.0 (Portable)](https://github.com/OK365dev/MonitoringPC365/releases/tag/v1.0.0-portable) podle SHA-256 uvedeného ve vydání. Čerstvý Windows Sandbox běžel bez sítě a sdílení schránky. Složka se ZIPem byla sdílena pouze pro čtení.
 - Stejný balíček se spustil pod běžným místním účtem uvnitř Sandboxu se standardním tokenem a bez systémového .NET 10 x64. Použil `coreclr.dll` z rozbalené složky, otevřel okno, přijal první živý vzorek a po zavření skončil s kódem 0. Sandbox byl po ověření ukončen.
 - Na vývojovém PC prošlo samostatné sestavení Release bez chyb a varování i regresní kontrola `--live --ui` včetně živých čítačů, místní roury a diagramu Archify. Čistý test ověřil základní provoz portable balíčku. Podrobné ETW přes UAC, WebView2 a instalátor se v Sandboxu neověřovaly. Hodinový běh zůstává samostatným úkolem M4-01.
+
+## 15. 12. 2026 · M4-03c, instalátor 1.0.0
+
+- Hodinový zátěžový test M4-01 byl na pokyn uživatele pro 1.0.0 přeskočen. Sestavení Release prošlo bez chyb a varování. Příprava instalátoru s NSIS 3.13 prošla v PowerShellu 5.1 i 7.
+- V čistém Windows Sandboxu bez sítě byl ověřen pevný cíl v Program Files, zástupce ve Startu, registrace odinstalace a shoda všech 439 položek kontrolního manifestu Portable. Nainstalovaná aplikace přijala první vzorek a po zavření skončila s kódem 0.
+- Odinstalace během běhu a opakovaná instalace přes existující adresář byly odmítnuty s kódem 2. Běžná odinstalace skončila s kódem 0. Odstranila soubory aplikace a její údaje z registrace. Zachovala zkušební soubory i neznámou hodnotu registru. Úklid po přerušené instalaci byl zkontrolován staticky.
+- Ověřený testovací soubor `MonitoringPC365-1.0.0-setup-win-x64.exe` má 66 038 120 bajtů a SHA-256 `1198fbf6642c743da0f83ff1c73673017efc66d5751c7ecf14f186e2e1230965`. Čeká na schválení zveřejnění. Na vývojovém PC nebyl k dispozici podpisový certifikát. V Sandboxu se ověřoval tichý scénář. Zobrazení UAC a interaktivní průchod instalátorem zůstávají k ověření.

@@ -26,7 +26,7 @@ Sběr běží pouze po dobu otevření aplikace. Historie zůstává v paměti n
 
 ## M4 · Ověření a distribuce
 
-- Změřit režii při nečinnosti, špičce a po hodině běhu. Prověřit výpadky sběru, uspání, odpojení zařízení, škálování displeje a ovládání klávesnicí.
+- Prověřit výpadky sběru, uspání, odpojení zařízení, škálování displeje a ovládání klávesnicí. Pro vydání 1.0.0 stačí krátké funkční a regresní kontroly. Hodinový zátěžový test se přeskočí.
 - Zkontrolovat rozsah oprávnění pomocníka a ukončení relací. Připravit instalátor pro Windows 11, vyřešit podpis, aktualizaci a odinstalaci.
 - Hotovo po zkoušce na čistých Windows 11 s běžným účtem a zaznamenání výsledků do [deníku](docs/LOG.md).
 

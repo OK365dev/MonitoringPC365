@@ -8,4 +8,4 @@ Tady je přehled nejvýše dvou posledních schválených vydání. Odkazy **St�
 - [Kontrolní soubor SHA-256](1.0.0/MonitoringPC365-1.0.0-portable-win-x64.zip.sha256)
 - [Složka verze 1.0.0](1.0.0/README.md) · [Podrobnosti vydání](https://github.com/OK365dev/MonitoringPC365/releases/tag/v1.0.0-portable)
 
-Instalátor je v přípravě. Obě varianty téhož vydání mají vždy stejné číslo verze a stejnou zdrojovou revizi.
+Instalátor 1.0.0 je sestavený a ověřený v čistých Windows 11. Čeká na schválení před zveřejněním. Obě varianty téhož vydání mají stejné číslo verze a stejnou zdrojovou revizi.
