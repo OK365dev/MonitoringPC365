@@ -38,11 +38,15 @@ Pomocník otevře vlastní náhodně pojmenovanou relaci Microsoft TraceEvent s 
 
 ## Navrženo pro M5 · Paměť a schránka
 
-**RAM a cache.** Rozšířit stávající sběr systémových metrik. Význam dostupné RAM, potvrzené paměti (commit), souborové cache a standby zdokumentovat podle skutečně vybraných zdrojů. Překrývající se veličiny zobrazit odděleně. Výstupem jsou počty bajtů a jejich vývoj v čase.
+**Cache.** Rozšířit stávající sběr systémových metrik o souborovou cache a standby. Význam veličin zdokumentovat podle skutečně vybraných zdrojů. Překrývající se veličiny zobrazit odděleně. Výstupem jsou počty bajtů a jejich vývoj v čase.
 
 **Schránka.** Číst při výslovném místním požadavku v běžném uživatelském kontextu. Zobrazit omezený náhled bez vykonávání obsahu a aktivních odkazů. Obsah držet pouze po dobu zobrazení náhledu, mimo historické snímky, ETW, WebView2, výpisy i export. Připravit chování pro dočasně nedostupnou schránku a velikostní limity podle formátu.
 
 Rozsah a pořadí ověření popisuje [roadmapa M5](../ROADMAP.md#m5--verze-11--schránka-a-paměť).
+
+## Přijatá rozhodnutí · 15. 12. 2026
+
+**ADR-14 · Přehled RAM.** Běžný sběr čte systémové počty stránek jedním voláním `K32GetPerformanceInfo`. Násobení velikostí stránky dává počet bajtů. Využití fyzické paměti vychází z rozdílu celkové a dostupné fyzické paměti. Hodnoty commit a jeho limit popisují samostatnou systémovou veličinu. Živý přehled, graf a detail paměti používají stejnou historii a volbu času. Seznam největších pracovních sad využívá údaje z již pořízeného snímku procesů. Pracovní sady mohou zahrnovat sdílené stránky. [GetPerformanceInfo](https://learn.microsoft.com/en-us/windows/win32/api/psapi/nf-psapi-getperformanceinfo) · [Význam počtů stránek](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-performance_information) · [Pracovní sada procesu](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.workingset64)
 
 ## Distribuční balíčky
 
