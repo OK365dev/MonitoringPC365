@@ -65,3 +65,8 @@
 - Po rozbalení prošla kontrola všech 439 položek uvedených v manifestu. Zkouška s upravenou kopií souboru vedla k odlišnému otisku.
 - Z rozbaleného archivu proběhlo spuštění WPF s místním runtime, příjem základního vzorku, přijetí první dávky ETW se zvýšenými právy a standardní ukončení pomocníka přes UI. Ověření proběhlo na vývojovém PC. Test na čistém systému a podpis Authenticode patří do milníku vydání.
 - Kontrolní otisk SHA-256 pro tento konkrétní ZIP je `6da4e13126281ec12c8ee8967396a2d7e6639a8216a7997c4b8a5ae329a080af`. Ověření původu vyžaduje porovnání s otiskem z důvěryhodného zdroje, například s tímto záznamem v oficiálním repozitáři.
+
+## 15. 12. 2026 · M4-03b, složka zveřejněných vydání
+
+- Přenosný ZIP verze 1.0.0 a jeho kontrolní soubor byly zkopírovány do `Vydani/1.0.0`. SHA-256 kopie odpovídá zveřejněnému souboru. Pod novým nadpisem **MonitoringPC365 1.0.0 (Portable)** zůstaly na GitHubu dostupné oba soubory.
+- Pravidla ukládají ponechat dvě nejnovější schválené verze. Instalátor a přenosný balíček mají společné číslo i zdrojovou revizi. První vydání má zatím přenosný balíček.

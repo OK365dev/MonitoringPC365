@@ -8,3 +8,9 @@
 .artifacts/
 .archify/
 .agents/skills/archify/
+
+# Published binaries are distributed through GitHub Releases.
+/Vydani/*/*.zip
+/Vydani/*/*.exe
+/Vydani/*/*.msi
+/Vydani/*/*.msix
