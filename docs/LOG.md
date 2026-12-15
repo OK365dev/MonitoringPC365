@@ -70,3 +70,5 @@
 
 - Přenosný ZIP verze 1.0.0 a jeho kontrolní soubor byly zkopírovány do `Vydani/1.0.0`. SHA-256 kopie odpovídá zveřejněnému souboru. Pod novým nadpisem **MonitoringPC365 1.0.0 (Portable)** zůstaly na GitHubu dostupné oba soubory.
 - Pravidla ukládají ponechat dvě nejnovější schválené verze. Instalátor a přenosný balíček mají společné číslo i zdrojovou revizi. První vydání má zatím přenosný balíček.
+
+Složka byla následně přejmenována na `releases`. Místní balíček se přesunul do `releases/1.0.0/`. Přehled i stránka verze obsahují přímé stažení zveřejněného ZIPu.
