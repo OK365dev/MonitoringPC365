@@ -11,6 +11,7 @@ public static class UiText
 {
     private const string SettingsPath = @"Software\MonitoringPC365";
     private const string LanguageValue = "Language";
+    private const string UninstallPath = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\MonitoringPC365";
     private static readonly ResourceManager Main = ResourcesFor("Main");
     private static readonly ResourceManager Dialogs = ResourcesFor("Dialogs");
     private static readonly ResourceManager Trace = ResourcesFor("Trace");
@@ -36,13 +37,49 @@ public static class UiText
         _ => null
     };
 
-    public static string ResolveLanguage(string[] args, string? saved)
+    public static string ResolveLanguage(string[] args, string? saved, string? installed = null)
     {
         for (int i = 0; i + 1 < args.Length; i++)
             if (args[i].Equals("--language", StringComparison.OrdinalIgnoreCase)
                 && Normalize(args[i + 1]) is string language)
                 return language;
-        return Normalize(saved) ?? "cs";
+        return Normalize(saved) ?? (installed == "en" ? "en" : "cs");
+    }
+
+    internal static string? ReadInstallerLanguage()
+    {
+        try
+        {
+            using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
+            using var key = machine.OpenSubKey(UninstallPath, writable: false);
+            if (key is null || key.GetValueKind("InstallLocation") != RegistryValueKind.String
+                || !MatchesInstallation(key.GetValue("InstallLocation", null,
+                    RegistryValueOptions.DoNotExpandEnvironmentNames) as string, AppContext.BaseDirectory)
+                || key.GetValueKind("InstallerLanguage") != RegistryValueKind.String)
+                return null;
+
+            var language = key.GetValue("InstallerLanguage", null, RegistryValueOptions.DoNotExpandEnvironmentNames) as string;
+            return language is "cs" or "en" ? language : null;
+        }
+        catch (Exception ex) when (ex is SecurityException or IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    internal static bool MatchesInstallation(string? location, string appDirectory)
+    {
+        if (string.IsNullOrWhiteSpace(location) || !Path.IsPathFullyQualified(location))
+            return false;
+        try
+        {
+            return string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(location)),
+                Path.TrimEndingDirectorySeparator(Path.GetFullPath(appDirectory)), StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception ex) when (ex is ArgumentException or IOException or NotSupportedException)
+        {
+            return false;
+        }
     }
 
     public static string? ReadPreference()
