@@ -25,9 +25,9 @@ internal readonly record struct FileSignature(bool Verified, string? Signer, str
             const int noSignature = unchecked((int)0x800B0100);
             return result switch
             {
-                0 => new(true, ReadSigner(data.State), "Podpis ověřen místně"),
-                noSignature => new(false, null, "Vložený podpis nenalezen"),
-                _ => new(false, null, $"Ověření se nezdařilo (0x{result:X8})")
+                0 => new(true, ReadSigner(data.State), UiText.Get("Dialogs.Verified")),
+                noSignature => new(false, null, UiText.Get("Dialogs.Unsigned")),
+                _ => new(false, null, UiText.Format("Dialogs.SignatureError", result))
             };
         }
         finally

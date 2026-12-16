@@ -83,7 +83,8 @@ internal static class ClipboardChecks
         var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
         timer.Tick += (_, _) =>
         {
-            shown = window.PreviewText.Text == sample && window.PreviewFormats.Text.Contains("soubory");
+            shown = window.PreviewText.Text == sample && window.PreviewFormats.Text.Contains(UiText.Get("Dialogs.Files"))
+                && window.Title == UiText.Get("Dialogs.ClipboardTitle");
             if (shown || ++ticks >= 60)
                 window.Close();
         };

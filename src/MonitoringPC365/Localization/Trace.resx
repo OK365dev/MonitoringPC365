@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Trace.viewer.kind.frontend" xml:space="preserve"><value>Uživatelské rozhraní</value></data>
+  <data name="Trace.viewer.kind.backend" xml:space="preserve"><value>Serverová část</value></data>
+  <data name="Trace.viewer.kind.database" xml:space="preserve"><value>Databáze</value></data>
+  <data name="Trace.viewer.kind.cloud" xml:space="preserve"><value>Cloud</value></data>
+  <data name="Trace.viewer.kind.security" xml:space="preserve"><value>Zabezpečení</value></data>
+  <data name="Trace.viewer.kind.messagebus" xml:space="preserve"><value>Sběrnice zpráv</value></data>
+  <data name="Trace.viewer.kind.external" xml:space="preserve"><value>Externí</value></data>
+  <data name="Trace.viewer.kind.neutral" xml:space="preserve"><value>Neutrální</value></data>
+  <data name="Trace.viewer.kind.node" xml:space="preserve"><value>Uzel</value></data>
+  <data name="Trace.viewer.kind.start" xml:space="preserve"><value>Začátek</value></data>
+  <data name="Trace.viewer.kind.active" xml:space="preserve"><value>Aktivní</value></data>
+  <data name="Trace.viewer.kind.waiting" xml:space="preserve"><value>Čekání</value></data>
+  <data name="Trace.viewer.kind.decision" xml:space="preserve"><value>Rozhodnutí</value></data>
+  <data name="Trace.viewer.kind.success" xml:space="preserve"><value>Úspěch</value></data>
+  <data name="Trace.viewer.kind.failure" xml:space="preserve"><value>Neúspěch</value></data>
+  <data name="Trace.viewer.toolbar.actions" xml:space="preserve"><value>Akce diagramu</value></data>
+  <data name="Trace.viewer.diagnosis.button" xml:space="preserve"><value>Analýza kódu</value></data>
+  <data name="Trace.viewer.diagnosis.title" xml:space="preserve"><value>Diagnostika architektury</value></data>
+  <data name="Trace.viewer.diagnosis.local" xml:space="preserve"><value>Součást Archify, běží místně</value></data>
+  <data name="Trace.viewer.diagnosis.starMapTitle" xml:space="preserve"><value>Hvězdicová mapa</value></data>
+  <data name="Trace.viewer.diagnosis.starMap" xml:space="preserve"><value>Prozkoumejte závislosti mezi soubory a funkcemi ve hvězdicové mapě.</value></data>
+  <data name="Trace.viewer.diagnosis.modelTitle" xml:space="preserve"><value>Otočný 3D model</value></data>
+  <data name="Trace.viewer.diagnosis.model" xml:space="preserve"><value>Otáčením 3D modelu prozkoumáte vazby mezi moduly.</value></data>
+  <data name="Trace.viewer.diagnosis.countsTitle" xml:space="preserve"><value>Problémy podle komponent</value></data>
+  <data name="Trace.viewer.diagnosis.counts" xml:space="preserve"><value>Zjistěte počty problémů každé komponenty včetně přetížených oblastí, cyklických závislostí a závislostí mimo diagram.</value></data>
+  <data name="Trace.viewer.diagnosis.findingsTitle" xml:space="preserve"><value>Zdroj a opravy pomocí AI</value></data>
+  <data name="Trace.viewer.diagnosis.findings" xml:space="preserve"><value>Otevřete zdroj nálezu a předejte opravu umělé inteligenci.</value></data>
+  <data name="Trace.viewer.diagnosis.ask" xml:space="preserve"><value>Požádejte asistenta AI</value></data>
+  <data name="Trace.viewer.diagnosis.prompt" xml:space="preserve"><value>Vytvoř pomocí Archify diagram architektury tohoto projektu a spusť diagnostiku architektury.</value></data>
+  <data name="Trace.viewer.diagnosis.copy" xml:space="preserve"><value>Kopírovat zadání</value></data>
+  <data name="Trace.viewer.theme.toggle.title" xml:space="preserve"><value>Přepnout motiv (T)</value></data>
+  <data name="Trace.viewer.theme.toggle" xml:space="preserve"><value>Přepnout barevný motiv</value></data>
+  <data name="Trace.viewer.theme.dark" xml:space="preserve"><value>Tmavý</value></data>
+  <data name="Trace.viewer.theme.light" xml:space="preserve"><value>Světlý</value></data>
+  <data name="Trace.viewer.preset.choose.title" xml:space="preserve"><value>Vybrat styl (přepínání klávesou S)</value></data>
+  <data name="Trace.viewer.preset.choose" xml:space="preserve"><value>Vybrat styl</value></data>
+  <data name="Trace.viewer.preset.style" xml:space="preserve"><value>Styl</value></data>
+  <data name="Trace.viewer.preset.menu" xml:space="preserve"><value>Vizuální styl</value></data>
+  <data name="Trace.viewer.preset.identity" xml:space="preserve"><value>Vzhled</value></data>
+  <data name="Trace.viewer.preset.cycles" xml:space="preserve"><value>pro přepnutí</value></data>
+  <data name="Trace.viewer.preset.classic" xml:space="preserve"><value>Klasický</value></data>
+  <data name="Trace.viewer.preset.classic.short" xml:space="preserve"><value>Klasický</value></data>
+  <data name="Trace.viewer.preset.classic.hint" xml:space="preserve"><value>Výchozí technický vzhled</value></data>
+  <data name="Trace.viewer.preset.flow" xml:space="preserve"><value>Tok signálu</value></data>
+  <data name="Trace.viewer.preset.flow.short" xml:space="preserve"><value>Tok</value></data>
+  <data name="Trace.viewer.preset.flow.hint" xml:space="preserve"><value>Prezentace s animací</value></data>
+  <data name="Trace.viewer.preset.blueprint" xml:space="preserve"><value>Výkres</value></data>
+  <data name="Trace.viewer.preset.blueprint.hint" xml:space="preserve"><value>Technická kontrola</value></data>
+  <data name="Trace.viewer.preset.editorial" xml:space="preserve"><value>Redakční</value></data>
+  <data name="Trace.viewer.preset.editorial.hint" xml:space="preserve"><value>Publikace a poznámky k vydání</value></data>
+  <data name="Trace.viewer.preset.badge.signalFlow" xml:space="preserve"><value>TOK SIGNÁLU</value></data>
+  <data name="Trace.viewer.preset.badge.blueprint" xml:space="preserve"><value>VÝKRES / REVIZE 01</value></data>
+  <data name="Trace.viewer.preset.badge.editorial" xml:space="preserve"><value>REDAKCE / POZNÁMKA</value></data>
+  <data name="Trace.viewer.preset.badge.editorialPlate" xml:space="preserve"><value>ARCHIFY / LIST 04</value></data>
+  <data name="Trace.viewer.preset.current" xml:space="preserve"><value>Vizuální styl {style}. Vybrat styl</value></data>
+  <data name="Trace.viewer.motion.live" xml:space="preserve"><value>Živě</value></data>
+  <data name="Trace.viewer.motion.still" xml:space="preserve"><value>Klid</value></data>
+  <data name="Trace.viewer.motion.pause" xml:space="preserve"><value>Pozastavit animaci</value></data>
+  <data name="Trace.viewer.motion.resume" xml:space="preserve"><value>Obnovit animaci</value></data>
+  <data name="Trace.viewer.motion.reduced" xml:space="preserve"><value>Animace pozastavena kvůli omezení pohybu</value></data>
+  <data name="Trace.viewer.motion.hidden" xml:space="preserve"><value>Animace pozastavena, dokud je stránka skrytá</value></data>
+  <data name="Trace.viewer.motion.yielding" xml:space="preserve"><value>Pozastavit animaci. Přednost má {owner}</value></data>
+  <data name="Trace.viewer.motion.yielding.title" xml:space="preserve"><value>Živý náhled zapnut · přednost má {owner}</value></data>
+  <data name="Trace.viewer.owner.route" xml:space="preserve"><value>Průzkum trasy</value></data>
+  <data name="Trace.viewer.owner.lens" xml:space="preserve"><value>Filtr typů</value></data>
+  <data name="Trace.viewer.owner.relationship" xml:space="preserve"><value>Náhled vazby</value></data>
+  <data name="Trace.viewer.owner.intent" xml:space="preserve"><value>Sledování záměru</value></data>
+  <data name="Trace.viewer.owner.focus" xml:space="preserve"><value>výběr uzlu</value></data>
+  <data name="Trace.viewer.owner.legend" xml:space="preserve"><value>náhled legendy</value></data>
+  <data name="Trace.viewer.owner.reader" xml:space="preserve"><value>interakce čtenáře</value></data>
+  <data name="Trace.viewer.present.enter" xml:space="preserve"><value>Spustit prezentaci</value></data>
+  <data name="Trace.viewer.present.enter.title" xml:space="preserve"><value>Prezentace (F)</value></data>
+  <data name="Trace.viewer.present.exit" xml:space="preserve"><value>Ukončit prezentaci</value></data>
+  <data name="Trace.viewer.present.exit.title" xml:space="preserve"><value>Ukončit prezentaci (F nebo Escape)</value></data>
+  <data name="Trace.viewer.present.present" xml:space="preserve"><value>Prezentace</value></data>
+  <data name="Trace.viewer.present.exit.label" xml:space="preserve"><value>Ukončit</value></data>
+  <data name="Trace.viewer.export.button" xml:space="preserve"><value>Export</value></data>
+  <data name="Trace.viewer.export.button.title" xml:space="preserve"><value>Exportovat diagram (E)</value></data>
+  <data name="Trace.viewer.export.diagram" xml:space="preserve"><value>Exportovat diagram</value></data>
+  <data name="Trace.viewer.export.menu" xml:space="preserve"><value>Export</value></data>
+  <data name="Trace.viewer.export.subtitle" xml:space="preserve"><value>Přenosné výstupy</value></data>
+  <data name="Trace.viewer.export.share" xml:space="preserve"><value>Sdílet</value></data>
+  <data name="Trace.viewer.export.shareCard" xml:space="preserve"><value>Karta ke sdílení</value></data>
+  <data name="Trace.viewer.export.routeShareCard" xml:space="preserve"><value>Karta trasy</value></data>
+  <data name="Trace.viewer.export.reachShareCard" xml:space="preserve"><value>Karta dosahu</value></data>
+  <data name="Trace.viewer.export.copyDiagram" xml:space="preserve"><value>Kopírovat diagram</value></data>
+  <data name="Trace.viewer.export.clipboardPng" xml:space="preserve"><value>PNG do schránky</value></data>
+  <data name="Trace.viewer.export.raster" xml:space="preserve"><value>Rastrové obrázky</value></data>
+  <data name="Trace.viewer.export.image" xml:space="preserve"><value>Obrázek</value></data>
+  <data name="Trace.viewer.export.lossless" xml:space="preserve"><value>Bezztrátový obrázek</value></data>
+  <data name="Trace.viewer.export.compact" xml:space="preserve"><value>Kompaktní obrázek</value></data>
+  <data name="Trace.viewer.export.modern" xml:space="preserve"><value>Moderní obrázek</value></data>
+  <data name="Trace.viewer.export.vectorMotion" xml:space="preserve"><value>Vektory a animace</value></data>
+  <data name="Trace.viewer.export.vectorMotion.heading" xml:space="preserve"><value>Vektory a animace</value></data>
+  <data name="Trace.viewer.export.editable" xml:space="preserve"><value>Upravitelný vektor</value></data>
+  <data name="Trace.viewer.export.svg.auto" xml:space="preserve"><value>SVG · Automaticky</value></data>
+  <data name="Trace.viewer.export.svg.auto.hint" xml:space="preserve"><value>Podle motivu hostitele</value></data>
+  <data name="Trace.viewer.export.svg.light" xml:space="preserve"><value>SVG · Světlé</value></data>
+  <data name="Trace.viewer.export.svg.light.hint" xml:space="preserve"><value>Vždy světlé</value></data>
+  <data name="Trace.viewer.export.svg.dark" xml:space="preserve"><value>SVG · Tmavé</value></data>
+  <data name="Trace.viewer.export.svg.dark.hint" xml:space="preserve"><value>Vždy tmavé</value></data>
+  <data name="Trace.viewer.export.motion6s" xml:space="preserve"><value>6 s animace</value></data>
+  <data name="Trace.viewer.export.unsupported" xml:space="preserve"><value>Prohlížeč tuto funkci nepodporuje</value></data>
+  <data name="Trace.viewer.export.clipboardUnsupported" xml:space="preserve"><value>Prohlížeč nepodporuje zápis obrázku do schránky</value></data>
+  <data name="Trace.viewer.export.clipboardUnsupported.short" xml:space="preserve"><value>Prohlížeč nepodporuje zápis obrázku do schránky.</value></data>
+  <data name="Trace.viewer.export.motionUnavailable" xml:space="preserve"><value>Prohlížeč nepodporuje záznam animace</value></data>
+  <data name="Trace.viewer.export.webmUnavailable" xml:space="preserve"><value>WebM není v prohlížeči dostupné</value></data>
+  <data name="Trace.viewer.export.failed" xml:space="preserve"><value>Export se nezdařil ({message})</value></data>
+  <data name="Trace.viewer.export.unknownVariant" xml:space="preserve"><value>Neznámá varianta karty ({variant})</value></data>
+  <data name="Trace.viewer.export.routeRequired" xml:space="preserve"><value>Před exportem karty vyberte trasu</value></data>
+  <data name="Trace.viewer.export.reachRequired" xml:space="preserve"><value>Před exportem karty vyberte dosah</value></data>
+  <data name="Trace.viewer.export.unknown" xml:space="preserve"><value>neznámé</value></data>
+  <data name="Trace.viewer.export.routeFailed" xml:space="preserve"><value>Export karty trasy se nezdařil ({message})</value></data>
+  <data name="Trace.viewer.export.reachFailed" xml:space="preserve"><value>Export karty dosahu se nezdařil ({message})</value></data>
+  <data name="Trace.viewer.export.copyFailed" xml:space="preserve"><value>Kopírování se nezdařilo ({message})</value></data>
+  <data name="Trace.viewer.export.copiedPng" xml:space="preserve"><value>PNG zkopírováno do schránky</value></data>
+  <data name="Trace.viewer.export.downloadedRoute" xml:space="preserve"><value>Karta trasy stažena</value></data>
+  <data name="Trace.viewer.export.downloadedReach" xml:space="preserve"><value>Karta dosahu stažena</value></data>
+  <data name="Trace.viewer.export.downloadedWebm" xml:space="preserve"><value>WebM staženo</value></data>
+  <data name="Trace.viewer.export.recording" xml:space="preserve"><value>Probíhá záznam 6 sekund animace…</value></data>
+  <data name="Trace.viewer.export.card.routeSummary.one" xml:space="preserve"><value>Trasa {source} → {target} · {count} krok</value></data>
+  <data name="Trace.viewer.export.card.routeSummary.other" xml:space="preserve"><value>Trasa {source} → {target} · kroků {count}</value></data>
+  <data name="Trace.viewer.export.card.reachSummary" xml:space="preserve"><value>Směr {direction} z {origin} · {nodes} · {links} · max. {hops}</value></data>
+  <data name="Trace.viewer.export.card.node.one" xml:space="preserve"><value>{count} uzel</value></data>
+  <data name="Trace.viewer.export.card.node.other" xml:space="preserve"><value>Počet uzlů {count}</value></data>
+  <data name="Trace.viewer.export.card.link.one" xml:space="preserve"><value>{count} spojení</value></data>
+  <data name="Trace.viewer.export.card.link.other" xml:space="preserve"><value>Počet spojení {count}</value></data>
+  <data name="Trace.viewer.export.card.hop.one" xml:space="preserve"><value>{count} přechod</value></data>
+  <data name="Trace.viewer.export.card.hop.other" xml:space="preserve"><value>Počet přechodů {count}</value></data>
+  <data name="Trace.viewer.export.card.routeBadge" xml:space="preserve"><value>ARCHIFY · TRASA · {hops}</value></data>
+  <data name="Trace.viewer.export.card.reachBadge" xml:space="preserve"><value>ARCHIFY · DOSAH · {direction}</value></data>
+  <data name="Trace.viewer.export.direction.upstream" xml:space="preserve"><value>Proti směru</value></data>
+  <data name="Trace.viewer.export.direction.downstream" xml:space="preserve"><value>Po směru</value></data>
+  <data name="Trace.viewer.export.error.canvasUnavailable" xml:space="preserve"><value>Plátno pro {label} není dostupné</value></data>
+  <data name="Trace.viewer.export.error.contextUnavailable" xml:space="preserve"><value>2D kontext plátna pro {label} není dostupný</value></data>
+  <data name="Trace.viewer.export.error.toBlobUnavailable" xml:space="preserve"><value>canvas.toBlob není pro {label} dostupné</value></data>
+  <data name="Trace.viewer.export.error.toBlobNull" xml:space="preserve"><value>canvas.toBlob nevrátilo pro {label} žádná data</value></data>
+  <data name="Trace.viewer.export.error.variantsCombined" xml:space="preserve"><value>Varianty karet nelze kombinovat</value></data>
+  <data name="Trace.viewer.export.error.viewerState" xml:space="preserve"><value>Při exportu karty nelze odstranit dočasný stav prohlížeče</value></data>
+  <data name="Trace.viewer.export.error.routeState" xml:space="preserve"><value>Při exportu karty nelze bezpečně zachovat trasu</value></data>
+  <data name="Trace.viewer.export.error.reachState" xml:space="preserve"><value>Při exportu karty nelze bezpečně zachovat dosah</value></data>
+  <data name="Trace.viewer.export.error.webmRequirements" xml:space="preserve"><value>Export WebM vyžaduje animaci trasy a podporu MediaRecorder</value></data>
+  <data name="Trace.viewer.export.error.mediaRecorder" xml:space="preserve"><value>MediaRecorder selhal</value></data>
+  <data name="Trace.viewer.export.error.emptyWebm" xml:space="preserve"><value>MediaRecorder vytvořil prázdné WebM</value></data>
+  <data name="Trace.viewer.export.error.webmBackground" xml:space="preserve"><value>Nelze načíst pozadí SVG pro export WebM</value></data>
+  <data name="Trace.viewer.guide.title" xml:space="preserve"><value>Prozkoumat systém</value></data>
+  <data name="Trace.viewer.focus.selectedNodes" xml:space="preserve"><value>Vybraných uzlů {count}</value></data>
+  <data name="Trace.viewer.guide.eyebrow" xml:space="preserve"><value>Průvodce diagramem</value></data>
+  <data name="Trace.viewer.guide.close" xml:space="preserve"><value>Zavřít průvodce diagramem</value></data>
+  <data name="Trace.viewer.guide.inspecting" xml:space="preserve"><value>Zjišťování vazeb</value></data>
+  <data name="Trace.viewer.guide.actions" xml:space="preserve"><value>Akce pro průzkum diagramu</value></data>
+  <data name="Trace.viewer.guide.find" xml:space="preserve"><value>Najít libovolný uzel</value></data>
+  <data name="Trace.viewer.guide.find.hint" xml:space="preserve"><value>Hledejte podle názvů, rolí, typů a ID.</value></data>
+  <data name="Trace.viewer.guide.route" xml:space="preserve"><value>Sledovat trasu</value></data>
+  <data name="Trace.viewer.guide.route.aria" xml:space="preserve"><value>Sledovat orientovanou trasu</value></data>
+  <data name="Trace.viewer.guide.route.hint" xml:space="preserve"><value>Zjistěte, jak jsou dva uzly propojeny ve směru šipek.</value></data>
+  <data name="Trace.viewer.guide.map" xml:space="preserve"><value>Zobrazit celý systém</value></data>
+  <data name="Trace.viewer.guide.map.hint" xml:space="preserve"><value>Otevřete mapu s aktuálním výřezem a uzly.</value></data>
+  <data name="Trace.viewer.guide.lens" xml:space="preserve"><value>Porovnat typy uzlů</value></data>
+  <data name="Trace.viewer.guide.lens.hint" xml:space="preserve"><value>Zjistěte počty rolí, jejich provoz a přímé vazby.</value></data>
+  <data name="Trace.viewer.guide.present" xml:space="preserve"><value>Spustit prezentaci</value></data>
+  <data name="Trace.viewer.guide.present.hint" xml:space="preserve"><value>Zobrazte diagram přes celou plochu beze změny exportu.</value></data>
+  <data name="Trace.viewer.guide.shortcuts" xml:space="preserve"><value>Další klávesové zkratky</value></data>
+  <data name="Trace.viewer.guide.shortcut.export" xml:space="preserve"><value>Export</value></data>
+  <data name="Trace.viewer.guide.shortcut.theme" xml:space="preserve"><value>Motiv</value></data>
+  <data name="Trace.viewer.guide.shortcut.style" xml:space="preserve"><value>Styl</value></data>
+  <data name="Trace.viewer.guide.shortcut.reset" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="Trace.viewer.guide.shortcut.zoomIn" xml:space="preserve"><value>Přiblížit</value></data>
+  <data name="Trace.viewer.guide.shortcut.zoomOut" xml:space="preserve"><value>Oddálit</value></data>
+  <data name="Trace.viewer.guide.shortcut.close" xml:space="preserve"><value>Zavřít</value></data>
+  <data name="Trace.viewer.guide.credit" xml:space="preserve"><value>Pomáhá vám Archify? Podpořte projekt hvězdičkou na GitHubu</value></data>
+  <data name="Trace.viewer.guide.star" xml:space="preserve"><value>Hvězdička</value></data>
+  <data name="Trace.viewer.feedback.label" xml:space="preserve"><value>Zpětná vazba a podpora</value></data>
+  <data name="Trace.viewer.feedback.tagline" xml:space="preserve"><value>Znázorněte interaktivně cokoli, co potřebujete pochopit, naplánovat nebo sdílet.</value></data>
+  <data name="Trace.viewer.feedback.trigger" xml:space="preserve"><value>Zpětná vazba</value></data>
+  <data name="Trace.viewer.feedback.issue" xml:space="preserve"><value>Založit hlášení</value></data>
+  <data name="Trace.viewer.feedback.issueHint" xml:space="preserve"><value>Chyba nebo návrh</value></data>
+  <data name="Trace.viewer.feedback.email" xml:space="preserve"><value>Odeslat e-mail</value></data>
+  <data name="Trace.viewer.feedback.copyEmail" xml:space="preserve"><value>Kopírovat e-mailovou adresu</value></data>
+  <data name="Trace.viewer.feedback.starPrompt" xml:space="preserve"><value>Pokud vám Archify pomohlo</value></data>
+  <data name="Trace.viewer.feedback.star" xml:space="preserve"><value>Hvězdička</value></data>
+  <data name="Trace.viewer.feedback.starLabel" xml:space="preserve"><value>Dát Archify hvězdičku na GitHubu</value></data>
+  <data name="Trace.viewer.feedback.starTitle" xml:space="preserve"><value>Podpořit Archify na GitHubu</value></data>
+  <data name="Trace.viewer.feedback.starBody" xml:space="preserve"><value>Každá hvězdička pomáhá s dalším vývojem a otevřeným sdílením.</value></data>
+  <data name="Trace.viewer.guide.facts" xml:space="preserve"><value>{nodes} · {relationships}</value></data>
+  <data name="Trace.viewer.guide.fact.node.one" xml:space="preserve"><value>{count} uzel</value></data>
+  <data name="Trace.viewer.guide.fact.node.other" xml:space="preserve"><value>Počet uzlů {count}</value></data>
+  <data name="Trace.viewer.guide.fact.relationship.one" xml:space="preserve"><value>{count} vazba</value></data>
+  <data name="Trace.viewer.guide.fact.relationship.other" xml:space="preserve"><value>Počet vazeb {count}</value></data>
+  <data name="Trace.viewer.guide.open" xml:space="preserve"><value>Otevřít průvodce diagramem</value></data>
+  <data name="Trace.viewer.finder.title" xml:space="preserve"><value>Najít uzel</value></data>
+  <data name="Trace.viewer.finder.close" xml:space="preserve"><value>Zavřít hledání uzlů</value></data>
+  <data name="Trace.viewer.finder.placeholder" xml:space="preserve"><value>Hledat název nebo ID</value></data>
+  <data name="Trace.viewer.finder.search" xml:space="preserve"><value>Hledat uzly diagramu</value></data>
+  <data name="Trace.viewer.finder.results" xml:space="preserve"><value>Uzly diagramu</value></data>
+  <data name="Trace.viewer.finder.empty" xml:space="preserve"><value>Žádné odpovídající uzly</value></data>
+  <data name="Trace.viewer.finder.result.focus" xml:space="preserve"><value>Vybrat {label}</value></data>
+  <data name="Trace.viewer.finder.result.routeStart" xml:space="preserve"><value>Zvolit {label} jako začátek trasy</value></data>
+  <data name="Trace.viewer.finder.result.routeTarget" xml:space="preserve"><value>Zvolit {label} jako cíl trasy, {links}</value></data>
+  <data name="Trace.viewer.finder.status.empty" xml:space="preserve"><value>Žádné odpovídající uzly</value></data>
+  <data name="Trace.viewer.finder.status.count.one" xml:space="preserve"><value>{count} odpovídající uzel</value></data>
+  <data name="Trace.viewer.finder.status.count.other" xml:space="preserve"><value>Nalezených uzlů {count}</value></data>
+  <data name="Trace.viewer.finder.noun.nodes" xml:space="preserve"><value>uzlů</value></data>
+  <data name="Trace.viewer.finder.link.one" xml:space="preserve"><value>{count} spojení</value></data>
+  <data name="Trace.viewer.finder.link.other" xml:space="preserve"><value>Počet spojení {count}</value></data>
+  <data name="Trace.viewer.finder.result.focus.one" xml:space="preserve"><value>Vybrat {label}, {count} související spojení</value></data>
+  <data name="Trace.viewer.finder.result.focus.other" xml:space="preserve"><value>Vybrat {label}, souvisejících spojení {count}</value></data>
+  <data name="Trace.viewer.finder.status.filtered" xml:space="preserve"><value>{visible} z {available} {noun}</value></data>
+  <data name="Trace.viewer.finder.status.all" xml:space="preserve"><value>{available} {noun}</value></data>
+  <data name="Trace.viewer.passport.eyebrow" xml:space="preserve"><value>Podrobnosti uzlu</value></data>
+  <data name="Trace.viewer.passport.metadata" xml:space="preserve"><value>Metadata uzlu</value></data>
+  <data name="Trace.viewer.passport.evidence" xml:space="preserve"><value>Ověřené zdrojové podklady</value></data>
+  <data name="Trace.viewer.passport.verified" xml:space="preserve"><value>Ověřený zdroj</value></data>
+  <data name="Trace.viewer.passport.verificationScope" xml:space="preserve"><value>Ověřeno proti místní revizi v Gitu. Vzdálený přístup nebyl ověřen.</value></data>
+  <data name="Trace.viewer.passport.payload" xml:space="preserve"><value>Data</value></data>
+  <data name="Trace.viewer.passport.payload.role.request" xml:space="preserve"><value>Požadavek</value></data>
+  <data name="Trace.viewer.passport.payload.role.response" xml:space="preserve"><value>Odpověď</value></data>
+  <data name="Trace.viewer.passport.payload.role.flow" xml:space="preserve"><value>Tok</value></data>
+  <data name="Trace.viewer.passport.payload.diff" xml:space="preserve"><value>Přidáno {added} · odebráno {removed} · změněno {modified} · beze změny {unchanged}</value></data>
+  <data name="Trace.viewer.passport.payload.unchanged" xml:space="preserve"><value>Nezměněných polí {count}</value></data>
+  <data name="Trace.viewer.passport.payload.sample" xml:space="preserve"><value>Ukázková data (jen pro čtení)</value></data>
+  <data name="Trace.viewer.passport.payload.after" xml:space="preserve"><value>Data po změně (jen pro čtení)</value></data>
+  <data name="Trace.viewer.passport.payload.before" xml:space="preserve"><value>Data před změnou (jen pro čtení)</value></data>
+  <data name="Trace.viewer.passport.payload.field.added" xml:space="preserve"><value>Přidáno {path} ({after})</value></data>
+  <data name="Trace.viewer.passport.payload.field.removed" xml:space="preserve"><value>Odebráno {path} ({before})</value></data>
+  <data name="Trace.viewer.passport.payload.field.modified" xml:space="preserve"><value>Změněno {path} ({before} → {after})</value></data>
+  <data name="Trace.viewer.passport.payload.field.unchanged" xml:space="preserve"><value>{path}: {after}</value></data>
+  <data name="Trace.viewer.passport.reach" xml:space="preserve"><value>Dosah</value></data>
+  <data name="Trace.viewer.passport.reach.trace" xml:space="preserve"><value>Sledovat dosažitelnost</value></data>
+  <data name="Trace.viewer.passport.upstream" xml:space="preserve"><value>Proti směru</value></data>
+  <data name="Trace.viewer.passport.downstream" xml:space="preserve"><value>Po směru</value></data>
+  <data name="Trace.viewer.passport.upstream.trace" xml:space="preserve"><value>Sledovat dosažitelnost proti směru šipek</value></data>
+  <data name="Trace.viewer.passport.downstream.trace" xml:space="preserve"><value>Sledovat dosažitelnost po směru šipek</value></data>
+  <data name="Trace.viewer.passport.close" xml:space="preserve"><value>Zavřít podrobnosti uzlu</value></data>
+  <data name="Trace.viewer.passport.move" xml:space="preserve"><value>Přesuňte podrobnosti uzlu tažením nebo šipkami. Klávesou Home obnovíte polohu.</value></data>
+  <data name="Trace.viewer.passport.copy" xml:space="preserve"><value>Kopírovat odkaz</value></data>
+  <data name="Trace.viewer.passport.copy.focus" xml:space="preserve"><value>Kopírovat odkaz na vybraný uzel</value></data>
+  <data name="Trace.viewer.passport.relations" xml:space="preserve"><value>Vazby</value></data>
+  <data name="Trace.viewer.passport.relations.show" xml:space="preserve"><value>Zobrazit související vazby</value></data>
+  <data name="Trace.viewer.passport.relations.hide" xml:space="preserve"><value>Skrýt související vazby</value></data>
+  <data name="Trace.viewer.passport.relations.list" xml:space="preserve"><value>Související vazby</value></data>
+  <data name="Trace.viewer.passport.copyRelation" xml:space="preserve"><value>Kopírovat vazbu</value></data>
+  <data name="Trace.viewer.passport.copyNode" xml:space="preserve"><value>Kopírovat uzel</value></data>
+  <data name="Trace.viewer.passport.copyPinned" xml:space="preserve"><value>Kopírovat odkaz na připnutou vazbu</value></data>
+  <data name="Trace.viewer.passport.copySource" xml:space="preserve"><value>Kopírovat odkaz na zdrojový uzel</value></data>
+  <data name="Trace.viewer.passport.copy.focused.success" xml:space="preserve"><value>Odkaz na vybraný uzel zkopírován</value></data>
+  <data name="Trace.viewer.passport.copy.pinned.success" xml:space="preserve"><value>Odkaz na připnutou vazbu zkopírován</value></data>
+  <data name="Trace.viewer.passport.copy.focused.failed" xml:space="preserve"><value>Odkaz na vybraný uzel nelze zkopírovat</value></data>
+  <data name="Trace.viewer.passport.copy.pinned.failed" xml:space="preserve"><value>Odkaz na připnutou vazbu nelze zkopírovat</value></data>
+  <data name="Trace.viewer.passport.relationship.none" xml:space="preserve"><value>Žádné související vazby</value></data>
+  <data name="Trace.viewer.passport.relationship.count.one" xml:space="preserve"><value>{count} vazba</value></data>
+  <data name="Trace.viewer.passport.relationship.count.other" xml:space="preserve"><value>Počet vazeb {count}</value></data>
+  <data name="Trace.viewer.passport.relationship.show.one" xml:space="preserve"><value>Zobrazit {count} související vazbu</value></data>
+  <data name="Trace.viewer.passport.relationship.show.other" xml:space="preserve"><value>Zobrazit související vazby ({count})</value></data>
+  <data name="Trace.viewer.passport.relationship.summary" xml:space="preserve"><value>Odchozí {out} · příchozí {in}{loops}</value></data>
+  <data name="Trace.viewer.passport.relationship.loops" xml:space="preserve"><value> · smyčky {count}</value></data>
+  <data name="Trace.viewer.passport.relationship.explorer" xml:space="preserve"><value>Průzkumník přímých vazeb</value></data>
+  <data name="Trace.viewer.passport.relationship.help" xml:space="preserve"><value>Šipkami procházejte vazby. Enter nebo mezerník připne podrobnosti, Escape zruší výběr.</value></data>
+  <data name="Trace.viewer.passport.relationship.loopsBack" xml:space="preserve"><value>vrací se zpět</value></data>
+  <data name="Trace.viewer.passport.relationship.connectsTo" xml:space="preserve"><value>vede k</value></data>
+  <data name="Trace.viewer.passport.relationship.connectsFrom" xml:space="preserve"><value>vede z</value></data>
+  <data name="Trace.viewer.passport.relationship.pinned" xml:space="preserve"><value>Připnutá vazba · {from} → {to} · {label}</value></data>
+  <data name="Trace.viewer.passport.relationship.inspect" xml:space="preserve"><value>Vazba {index} z {total} mezi {from} a {to}, {label}. Klávesou Enter zobrazíte podrobnosti.</value></data>
+  <data name="Trace.viewer.passport.relationship.group.out" xml:space="preserve"><value>Odchozí</value></data>
+  <data name="Trace.viewer.passport.relationship.group.in" xml:space="preserve"><value>Příchozí</value></data>
+  <data name="Trace.viewer.passport.relationship.group.loop" xml:space="preserve"><value>Smyčky</value></data>
+  <data name="Trace.viewer.passport.relationship.row" xml:space="preserve"><value>{group}: {relationship}, {neighbor}</value></data>
+  <data name="Trace.viewer.passport.relationship.direction.out" xml:space="preserve"><value>VEN →</value></data>
+  <data name="Trace.viewer.passport.relationship.direction.in" xml:space="preserve"><value>← DOVNITŘ</value></data>
+  <data name="Trace.viewer.passport.relationship.direction.loop" xml:space="preserve"><value>SMYČKA</value></data>
+  <data name="Trace.viewer.passport.sourceCount.one" xml:space="preserve"><value>{count} ověřený odkaz na zdroj</value></data>
+  <data name="Trace.viewer.passport.sourceCount.other" xml:space="preserve"><value>Ověřených odkazů na zdroj {count}</value></data>
+  <data name="Trace.viewer.passport.repository.open" xml:space="preserve"><value>Otevřít ověřenou revizi úložiště {revision}</value></data>
+  <data name="Trace.viewer.passport.source.open" xml:space="preserve"><value>Otevřít ověřený zdroj {path} v revizi {revision}</value></data>
+  <data name="Trace.viewer.passport.source.openLink" xml:space="preserve"><value>Otevřít ↗</value></data>
+  <data name="Trace.viewer.passport.reach.upstream.one" xml:space="preserve"><value>Sledovat {count} uzel proti směru</value></data>
+  <data name="Trace.viewer.passport.reach.upstream.other" xml:space="preserve"><value>Sledovat uzly proti směru ({count})</value></data>
+  <data name="Trace.viewer.passport.reach.downstream.one" xml:space="preserve"><value>Sledovat {count} uzel po směru</value></data>
+  <data name="Trace.viewer.passport.reach.downstream.other" xml:space="preserve"><value>Sledovat uzly po směru ({count})</value></data>
+  <data name="Trace.viewer.passport.reach.noUpstream" xml:space="preserve"><value>Žádné uzly proti směru</value></data>
+  <data name="Trace.viewer.passport.reach.noDownstream" xml:space="preserve"><value>Žádné uzly po směru</value></data>
+  <data name="Trace.viewer.passport.reach.status" xml:space="preserve"><value>{direction} · uzly {nodes} · spojení {links} · nejvýše přechodů {hops}</value></data>
+  <data name="Trace.viewer.route.eyebrow" xml:space="preserve"><value>Trasa</value></data>
+  <data name="Trace.viewer.route.start" xml:space="preserve"><value>Klikněte na začátek trasy</value></data>
+  <data name="Trace.viewer.route.start.find" xml:space="preserve"><value>Najít začátek</value></data>
+  <data name="Trace.viewer.route.start.find.aria" xml:space="preserve"><value>Najít začátek trasy</value></data>
+  <data name="Trace.viewer.route.copy" xml:space="preserve"><value>Kopírovat odkaz</value></data>
+  <data name="Trace.viewer.route.copy.aria" xml:space="preserve"><value>Kopírovat odkaz na trasu</value></data>
+  <data name="Trace.viewer.route.clear" xml:space="preserve"><value>Vymazat</value></data>
+  <data name="Trace.viewer.route.clear.aria" xml:space="preserve"><value>Vymazat trasu</value></data>
+  <data name="Trace.viewer.route.traced" xml:space="preserve"><value>Trasa</value></data>
+  <data name="Trace.viewer.route.pickTwo" xml:space="preserve"><value>Klikněte na dva uzly diagramu</value></data>
+  <data name="Trace.viewer.route.pickOne" xml:space="preserve"><value>Klikněte na uzel diagramu</value></data>
+  <data name="Trace.viewer.route.controls" xml:space="preserve"><value>Ovládání průchodu trasou</value></data>
+  <data name="Trace.viewer.route.previous" xml:space="preserve"><value>Předchozí pozice na trase</value></data>
+  <data name="Trace.viewer.route.play" xml:space="preserve"><value>Přehrát průchod trasou</value></data>
+  <data name="Trace.viewer.route.pause" xml:space="preserve"><value>Pozastavit průchod trasou</value></data>
+  <data name="Trace.viewer.route.replay" xml:space="preserve"><value>Znovu přehrát průchod trasou</value></data>
+  <data name="Trace.viewer.route.next" xml:space="preserve"><value>Další pozice na trase</value></data>
+  <data name="Trace.viewer.route.journey" xml:space="preserve"><value>Průchod</value></data>
+  <data name="Trace.viewer.route.pause.label" xml:space="preserve"><value>Pozastavit</value></data>
+  <data name="Trace.viewer.route.replay.label" xml:space="preserve"><value>Znovu</value></data>
+  <data name="Trace.viewer.route.overview" xml:space="preserve"><value>Přehled</value></data>
+  <data name="Trace.viewer.route.overview.aria" xml:space="preserve"><value>Zobrazit celou trasu</value></data>
+  <data name="Trace.viewer.route.instructions" xml:space="preserve"><value>Klikněte na začátek a pak na konec. Trasa vede ve směru šipek.</value></data>
+  <data name="Trace.viewer.route.destination" xml:space="preserve"><value>Kde končí trasa z uzlu {label}?</value></data>
+  <data name="Trace.viewer.route.destination.find" xml:space="preserve"><value>Najít cíl</value></data>
+  <data name="Trace.viewer.route.destination.find.aria" xml:space="preserve"><value>Najít dosažitelný cíl trasy</value></data>
+  <data name="Trace.viewer.route.differentDestination" xml:space="preserve"><value>Zvolit jiný cíl</value></data>
+  <data name="Trace.viewer.route.distinct" xml:space="preserve"><value>Vyberte dva různé uzly.</value></data>
+  <data name="Trace.viewer.route.unreachable" xml:space="preserve"><value>Uzel {label} není odtud dostupný</value></data>
+  <data name="Trace.viewer.route.unreachable.detail" xml:space="preserve"><value>Z uzlu {source} se po šipkách nelze dostat k uzlu {target}. Zvolte zvýrazněný uzel.</value></data>
+  <data name="Trace.viewer.route.start.instructions" xml:space="preserve"><value>Nyní vyberte konec. Zvýrazní se jen dosažitelné uzly.</value></data>
+  <data name="Trace.viewer.route.copy.success" xml:space="preserve"><value>Odkaz na trasu zkopírován</value></data>
+  <data name="Trace.viewer.route.copy.failed" xml:space="preserve"><value>Odkaz na trasu nelze zkopírovat</value></data>
+  <data name="Trace.viewer.route.position" xml:space="preserve"><value>Pozice na trase {index} z {total} · {label}</value></data>
+  <data name="Trace.viewer.route.step" xml:space="preserve"><value>Krok {index} z {total} · {phase} · {label}</value></data>
+  <data name="Trace.viewer.route.motionRequired" xml:space="preserve"><value>Automatický průchod vyžaduje živou animaci</value></data>
+  <data name="Trace.viewer.route.trigger.clear" xml:space="preserve"><value>Vymazat vybranou trasu</value></data>
+  <data name="Trace.viewer.route.overview.status" xml:space="preserve"><value>{nodes} · {hops} · nejkratší trasa</value></data>
+  <data name="Trace.viewer.route.overview.node.one" xml:space="preserve"><value>{count} uzel</value></data>
+  <data name="Trace.viewer.route.overview.node.other" xml:space="preserve"><value>Počet uzlů {count}</value></data>
+  <data name="Trace.viewer.route.overview.hop.one" xml:space="preserve"><value>{count} krok</value></data>
+  <data name="Trace.viewer.route.overview.hop.other" xml:space="preserve"><value>Počet kroků {count}</value></data>
+  <data name="Trace.viewer.route.phase.playing" xml:space="preserve"><value>Přehrávání</value></data>
+  <data name="Trace.viewer.route.phase.complete" xml:space="preserve"><value>Dokončeno</value></data>
+  <data name="Trace.viewer.route.phase.inspecting" xml:space="preserve"><value>Prohlížení</value></data>
+  <data name="Trace.viewer.route.destination.count.one" xml:space="preserve"><value>Zvýrazněn je {count} dosažitelný uzel. Klikněte na něj.</value></data>
+  <data name="Trace.viewer.route.destination.count.other" xml:space="preserve"><value>Počet zvýrazněných dosažitelných uzlů je {count}. Klikněte na jeden z nich.</value></data>
+  <data name="Trace.viewer.route.noOutgoing" xml:space="preserve"><value>Z uzlu nevede žádná šipka. Zrušte výběr a zvolte jiný začátek.</value></data>
+  <data name="Trace.viewer.route.result.title" xml:space="preserve"><value>{source} → {target}</value></data>
+  <data name="Trace.viewer.route.finder.source.title" xml:space="preserve"><value>Vybrat začátek trasy</value></data>
+  <data name="Trace.viewer.route.finder.source.placeholder" xml:space="preserve"><value>Hledat výchozí uzly</value></data>
+  <data name="Trace.viewer.route.finder.source.empty" xml:space="preserve"><value>Žádné odpovídající výchozí uzly</value></data>
+  <data name="Trace.viewer.route.finder.source.results" xml:space="preserve"><value>Možné výchozí uzly</value></data>
+  <data name="Trace.viewer.route.finder.source.noun" xml:space="preserve"><value>výchozích uzlů</value></data>
+  <data name="Trace.viewer.route.finder.source.badge" xml:space="preserve"><value>začátek</value></data>
+  <data name="Trace.viewer.route.finder.target.title" xml:space="preserve"><value>Cíl z uzlu {label}</value></data>
+  <data name="Trace.viewer.route.finder.target.placeholder" xml:space="preserve"><value>Hledat dosažitelné cíle</value></data>
+  <data name="Trace.viewer.route.finder.target.empty" xml:space="preserve"><value>Žádné odpovídající dosažitelné cíle</value></data>
+  <data name="Trace.viewer.route.finder.target.results" xml:space="preserve"><value>Dosažitelné cíle trasy</value></data>
+  <data name="Trace.viewer.route.finder.target.noun" xml:space="preserve"><value>dosažitelných cílů</value></data>
+  <data name="Trace.viewer.route.hop.one" xml:space="preserve"><value>{count} přechod</value></data>
+  <data name="Trace.viewer.route.hop.other" xml:space="preserve"><value>Počet přechodů {count}</value></data>
+  <data name="Trace.viewer.lens.eyebrow" xml:space="preserve"><value>Filtr typů</value></data>
+  <data name="Trace.viewer.lens.title" xml:space="preserve"><value>Porovnat role v systému</value></data>
+  <data name="Trace.viewer.lens.close" xml:space="preserve"><value>Zavřít filtr typů</value></data>
+  <data name="Trace.viewer.lens.instruction" xml:space="preserve"><value>Vyberte až dva typy uzlů. Jeden ukáže provoz, dva porovnají jen přímé vazby.</value></data>
+  <data name="Trace.viewer.lens.kinds" xml:space="preserve"><value>Typy uzlů</value></data>
+  <data name="Trace.viewer.lens.choose" xml:space="preserve"><value>Výběrem typu zobrazíte jeho uzly a související vazby.</value></data>
+  <data name="Trace.viewer.lens.copy" xml:space="preserve"><value>Kopírovat odkaz na filtr typů</value></data>
+  <data name="Trace.viewer.lens.clear" xml:space="preserve"><value>Vymazat filtr typů</value></data>
+  <data name="Trace.viewer.lens.open" xml:space="preserve"><value>Otevřít filtr typů</value></data>
+  <data name="Trace.viewer.lens.openActive" xml:space="preserve"><value>Otevřít aktivní filtr typů</value></data>
+  <data name="Trace.viewer.lens.legend" xml:space="preserve"><value>Legenda typů</value></data>
+  <data name="Trace.viewer.lens.legend.inspect.one" xml:space="preserve"><value>Prozkoumat {label}, {count} uzel</value></data>
+  <data name="Trace.viewer.lens.legend.inspect.other" xml:space="preserve"><value>Prozkoumat {label}, počet uzlů {count}</value></data>
+  <data name="Trace.viewer.lens.kind.count.one" xml:space="preserve"><value>{label}, {count} uzel</value></data>
+  <data name="Trace.viewer.lens.kind.count.other" xml:space="preserve"><value>{label}, počet uzlů {count}</value></data>
+  <data name="Trace.viewer.lens.compare.one" xml:space="preserve"><value>{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} přímá vazba</value></data>
+  <data name="Trace.viewer.lens.compare.other" xml:space="preserve"><value>{first} → {second}: {forward} · {second} → {first}: {reverse} · přímé vazby {count}</value></data>
+  <data name="Trace.viewer.lens.single" xml:space="preserve"><value>{nodes} · {relationships} · připojené uzly zůstanou viditelné</value></data>
+  <data name="Trace.viewer.lens.node.one" xml:space="preserve"><value>{count} uzel typu {label}</value></data>
+  <data name="Trace.viewer.lens.node.other" xml:space="preserve"><value>Počet uzlů typu {label} je {count}</value></data>
+  <data name="Trace.viewer.lens.relationship.one" xml:space="preserve"><value>{count} související vazba</value></data>
+  <data name="Trace.viewer.lens.relationship.other" xml:space="preserve"><value>Souvisejících vazeb {count}</value></data>
+  <data name="Trace.viewer.radar.title" xml:space="preserve"><value>Mapa uzlů</value></data>
+  <data name="Trace.viewer.radar.building" xml:space="preserve"><value>Vytváření přehledu</value></data>
+  <data name="Trace.viewer.radar.openFull" xml:space="preserve"><value>Otevřít celou mapu uzlů</value></data>
+  <data name="Trace.viewer.radar.open" xml:space="preserve"><value>Otevřít mapu</value></data>
+  <data name="Trace.viewer.radar.close" xml:space="preserve"><value>Zavřít mapu uzlů</value></data>
+  <data name="Trace.viewer.radar.surface" xml:space="preserve"><value>Přehled diagramu. Kliknutím vyberte uzel, šipkami posunete pohled.</value></data>
+  <data name="Trace.viewer.radar.click" xml:space="preserve"><value>Klikněte na uzel</value></data>
+  <data name="Trace.viewer.radar.drag" xml:space="preserve"><value>Tažením posunete pohled</value></data>
+  <data name="Trace.viewer.radar.space" xml:space="preserve"><value>Mapa uzlů potřebuje více místa.</value></data>
+  <data name="Trace.viewer.radar.nodes" xml:space="preserve"><value>Uzly mapy diagramu</value></data>
+  <data name="Trace.viewer.radar.focus" xml:space="preserve"><value>Vybrat {label} na mapě uzlů</value></data>
+  <data name="Trace.viewer.radar.status" xml:space="preserve"><value>Počet uzlů {count} · {viewport}</value></data>
+  <data name="Trace.viewer.radar.fullMap" xml:space="preserve"><value>Počet uzlů {count} · celá mapa</value></data>
+  <data name="Trace.viewer.radar.compacted" xml:space="preserve"><value>Mapa byla zmenšena, aby nezakryla podrobnosti uzlu ani ovládání mapy.</value></data>
+  <data name="Trace.viewer.radar.cancelWaiting" xml:space="preserve"><value>Zrušit čekání na místo pro mapu uzlů</value></data>
+  <data name="Trace.viewer.radar.needsSpace" xml:space="preserve"><value>Mapa uzlů vyžaduje více viditelného prostoru</value></data>
+  <data name="Trace.viewer.radar.viewport.full" xml:space="preserve"><value>celá mapa</value></data>
+  <data name="Trace.viewer.radar.viewport.width" xml:space="preserve"><value>{percent} % šířky</value></data>
+  <data name="Trace.viewer.radar.viewport.scale" xml:space="preserve"><value>{percent} % výřezu</value></data>
+  <data name="Trace.viewer.nav.controls" xml:space="preserve"><value>Ovládání zobrazení diagramu</value></data>
+  <data name="Trace.viewer.nav.route" xml:space="preserve"><value>Sledovat orientovanou trasu</value></data>
+  <data name="Trace.viewer.nav.route.title" xml:space="preserve"><value>Sledovat trasu (R)</value></data>
+  <data name="Trace.viewer.nav.route.short" xml:space="preserve"><value>TRASA</value></data>
+  <data name="Trace.viewer.nav.radar" xml:space="preserve"><value>Otevřít mapu uzlů</value></data>
+  <data name="Trace.viewer.nav.radar.title" xml:space="preserve"><value>Mapa uzlů (M)</value></data>
+  <data name="Trace.viewer.nav.radar.short" xml:space="preserve"><value>MAPA</value></data>
+  <data name="Trace.viewer.nav.lens" xml:space="preserve"><value>Otevřít filtr typů</value></data>
+  <data name="Trace.viewer.nav.lens.title" xml:space="preserve"><value>Filtr typů (L)</value></data>
+  <data name="Trace.viewer.nav.lens.short" xml:space="preserve"><value>FILTR</value></data>
+  <data name="Trace.viewer.nav.find" xml:space="preserve"><value>Najít uzel</value></data>
+  <data name="Trace.viewer.nav.find.title" xml:space="preserve"><value>Najít uzel (/)</value></data>
+  <data name="Trace.viewer.outline.title" xml:space="preserve"><value>Rejstřík uzlů</value></data>
+  <data name="Trace.viewer.rail.show" xml:space="preserve"><value>Poznámky a rejstřík</value></data>
+  <data name="Trace.viewer.rail.controls" xml:space="preserve"><value>Boční panel</value></data>
+  <data name="Trace.viewer.rail.collapse" xml:space="preserve"><value>Sbalit boční panel</value></data>
+  <data name="Trace.viewer.rail.bottom" xml:space="preserve"><value>Přesunout panel pod diagram</value></data>
+  <data name="Trace.viewer.rail.right" xml:space="preserve"><value>Přesunout panel vedle diagramu</value></data>
+  <data name="Trace.viewer.nav.guide" xml:space="preserve"><value>Otevřít průvodce diagramem</value></data>
+  <data name="Trace.viewer.nav.guide.title" xml:space="preserve"><value>Průvodce diagramem (?)</value></data>
+  <data name="Trace.viewer.nav.zoomOut" xml:space="preserve"><value>Oddálit</value></data>
+  <data name="Trace.viewer.nav.zoomOut.title" xml:space="preserve"><value>Oddálit (-)</value></data>
+  <data name="Trace.viewer.nav.reset" xml:space="preserve"><value>Obnovit zobrazení diagramu</value></data>
+  <data name="Trace.viewer.nav.reset.title" xml:space="preserve"><value>Obnovit pohled (0)</value></data>
+  <data name="Trace.viewer.nav.read" xml:space="preserve"><value>ČTENÍ</value></data>
+  <data name="Trace.viewer.nav.zoomIn" xml:space="preserve"><value>Přiblížit</value></data>
+  <data name="Trace.viewer.nav.zoomIn.title" xml:space="preserve"><value>Přiblížit (+)</value></data>
+  <data name="Trace.viewer.nav.camera" xml:space="preserve"><value>{hint}. Obnovit zobrazení diagramu</value></data>
+  <data name="Trace.viewer.nav.camera.title" xml:space="preserve"><value>{semantic}{hint} · obnovit pohled (0)</value></data>
+  <data name="Trace.viewer.nav.camera.semantic" xml:space="preserve"><value>Aktivní zaměření · </value></data>
+  <data name="Trace.viewer.nav.level.map" xml:space="preserve"><value>MAPA</value></data>
+  <data name="Trace.viewer.nav.level.read" xml:space="preserve"><value>ČTENÍ</value></data>
+  <data name="Trace.viewer.nav.level.full" xml:space="preserve"><value>VŠE</value></data>
+  <data name="Trace.viewer.nav.level.auto" xml:space="preserve"><value>AUTO</value></data>
+  <data name="Trace.viewer.nav.detail.map" xml:space="preserve"><value>Přiblížením zobrazíte popisky vazeb a kontext uzlů</value></data>
+  <data name="Trace.viewer.nav.detail.read" xml:space="preserve"><value>Dalším přiblížením zobrazíte štítky a poznámky</value></data>
+  <data name="Trace.viewer.nav.detail.full" xml:space="preserve"><value>Všechny podrobnosti diagramu</value></data>
+  <data name="Trace.viewer.intent.summary" xml:space="preserve"><value>{label}. Odchozí {out}, příchozí {in}{loops}. Celkem spojení {total}. Enter zobrazí podrobnosti.</value></data>
+  <data name="Trace.viewer.intent.loops" xml:space="preserve"><value>, smyčky {count}</value></data>
+  <data name="Trace.viewer.common.copied" xml:space="preserve"><value>Zkopírováno</value></data>
+  <data name="Trace.viewer.common.copyFailed" xml:space="preserve"><value>Kopírování se nezdařilo</value></data>
+  <data name="Trace.viewer.common.copyLink" xml:space="preserve"><value>Kopírovat odkaz</value></data>
+  <data name="Trace.viewer.common.clear" xml:space="preserve"><value>Vymazat</value></data>
+  <data name="Trace.viewer.common.close" xml:space="preserve"><value>Zavřít</value></data>
+  <data name="Trace.viewer.passport.explain" xml:space="preserve"><value>Vysvětlit</value></data>
+  <data name="Trace.viewer.passport.explain.show" xml:space="preserve"><value>Zobrazit vysvětlení uzlu</value></data>
+  <data name="Trace.viewer.passport.explanation" xml:space="preserve"><value>Vysvětlení</value></data>
+  <data name="Trace.viewer.passport.explanation.back" xml:space="preserve"><value>Vysvětlení uzlu {label}. Aktivací se vrátíte k podrobnostem</value></data>
+  <data name="Trace.viewer.passport.explanation.backLink" xml:space="preserve"><value>Zpět na podrobnosti</value></data>
+  <data name="Trace.viewer.passport.drilldowns" xml:space="preserve"><value>Podřízené diagramy</value></data>
+  <data name="Trace.viewer.passport.drilldowns.list" xml:space="preserve"><value>Otevřít podřízený diagram</value></data>
+  <data name="Trace.viewer.passport.drilldowns.hint" xml:space="preserve"><value>Ctrl a kliknutí nebo dvojklik otevře první položku</value></data>
+  <data name="Trace.viewer.passport.drilldowns.open" xml:space="preserve"><value>Otevřít {label}</value></data>
+  <data name="Trace.viewer.passport.back" xml:space="preserve"><value>Zpět na nadřazený diagram</value></data>
+  <data name="Trace.viewer.passport.back.aria" xml:space="preserve"><value>Vrátit se k nadřazenému diagramu</value></data>
+  <data name="Trace.viewer.nav.back" xml:space="preserve"><value>Zpět</value></data>
+  <data name="Trace.viewer.nav.back.title" xml:space="preserve"><value>Vrátit se k nadřazenému diagramu</value></data>
+  <data name="Trace.Unknown" xml:space="preserve"><value>Nezjištěno</value></data>
+  <data name="Trace.NoParent" xml:space="preserve"><value>Nadřazený proces nelze ověřit.</value></data>
+  <data name="Trace.Missing" xml:space="preserve"><value>Chybí šablona Archify.</value></data>
+  <data name="Trace.Largest" xml:space="preserve"><value>Největší zobrazený zápis se známou cestou · {0} · {1} – {2} · {3}</value></data>
+  <data name="Trace.LoadError" xml:space="preserve"><value>Diagram nelze načíst (0x{0:X8}). Zkontrolujte dostupnost Microsoft Edge WebView2 Runtime.</value></data>
+  <data name="Trace.ReadHelp" xml:space="preserve"><value>Zahrnuje čtení ze souborů, sítě a dalších zařízení.</value></data>
+  <data name="Trace.WriteHelp" xml:space="preserve"><value>Přenosy zahrnují také síť a zařízení. Fyzický disk se identifikuje samostatně.</value></data>
+  <data name="Trace.Title" xml:space="preserve"><value>Trasa procesu</value></data>
+  <data name="Trace.Description" xml:space="preserve"><value>Diagram spuštění procesu a přenosů I/O v Archify.</value></data>
+  <data name="Trace.Origin" xml:space="preserve"><value>Původ spuštění</value></data>
+  <data name="Trace.Read" xml:space="preserve"><value>Čtení I/O</value></data>
+  <data name="Trace.Write" xml:space="preserve"><value>Zápis I/O</value></data>
+  <data name="Trace.ParentEdge" xml:space="preserve"><value>rodič</value></data>
+  <data name="Trace.ReadEdge" xml:space="preserve"><value>čtení</value></data>
+  <data name="Trace.WriteEdge" xml:space="preserve"><value>zápis</value></data>
+  <data name="Trace.Legend" xml:space="preserve"><value>Legenda</value></data>
+  <data name="Trace.Process" xml:space="preserve"><value>Proces</value></data>
+  <data name="Trace.Io" xml:space="preserve"><value>Přenosy I/O</value></data>
+  <data name="Trace.Parent" xml:space="preserve"><value>Rodič</value></data>
+  <data name="Trace.Chain" xml:space="preserve"><value>Dostupný řetězec spuštění</value></data>
+  <data name="Trace.Snapshot" xml:space="preserve"><value>Vybraný snímek</value></data>
+  <data name="Trace.Source" xml:space="preserve"><value>Původ přenosů</value></data>
+  <data name="Trace.Focus" xml:space="preserve"><value>Vybrat</value></data>
+  <data name="Trace.Component" xml:space="preserve"><value>Součást diagramu</value></data>
+</root>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Main.Title" xml:space="preserve"><value>MonitoringPC365</value></data>
+  <data name="Main.About" xml:space="preserve"><value>About</value></data>
+  <data name="Main.OneMinute" xml:space="preserve"><value>1 min</value></data>
+  <data name="Main.FiveMinutes" xml:space="preserve"><value>5 min</value></data>
+  <data name="Main.Hour" xml:space="preserve"><value>60 min</value></data>
+  <data name="Main.Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Main.PauseHint" xml:space="preserve"><value>Freeze the display while data collection continues.</value></data>
+  <data name="Main.StartEtw" xml:space="preserve"><value>Start ETW</value></data>
+  <data name="Main.StartEtwHint" xml:space="preserve"><value>Start detailed file and disk monitoring using a helper with administrator privileges.</value></data>
+  <data name="Main.Starting" xml:space="preserve"><value>Starting monitoring…</value></data>
+  <data name="Main.Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Main.Memory" xml:space="preserve"><value>Memory</value></data>
+  <data name="Main.Clipboard" xml:space="preserve"><value>Clipboard</value></data>
+  <data name="Main.LiveButton" xml:space="preserve"><value>Back to live</value></data>
+  <data name="Main.Traffic" xml:space="preserve"><value>Disk activity</value></data>
+  <data name="Main.DiskPicker" xml:space="preserve"><value>Physical disk</value></data>
+  <data name="Main.Read" xml:space="preserve"><value>Read</value></data>
+  <data name="Main.Write" xml:space="preserve"><value>Write</value></data>
+  <data name="Main.DiskChart" xml:space="preserve"><value>Disk activity time selection</value></data>
+  <data name="Main.DiskChartHint" xml:space="preserve"><value>Click to select a snapshot or drag to select an interval. Use the arrow keys to change the time and Esc to return to live data.</value></data>
+  <data name="Main.Files" xml:space="preserve"><value>ETW files</value></data>
+  <data name="Main.ActivityHint" xml:space="preserve"><value>Percentage of time the disk was busy. The value for all disks is an average.</value></data>
+  <data name="Main.OperationsHint" xml:space="preserve"><value>Disk operations per second.</value></data>
+  <data name="Main.LatencyHint" xml:space="preserve"><value>Average duration of a disk operation.</value></data>
+  <data name="Main.Processor" xml:space="preserve"><value>Processor</value></data>
+  <data name="Main.PhysicalMemory" xml:space="preserve"><value>RAM</value></data>
+  <data name="Main.Search" xml:space="preserve"><value>Process name or PID</value></data>
+  <data name="Main.SearchHint" xml:space="preserve"><value>Search by name or PID</value></data>
+  <data name="Main.Filter" xml:space="preserve"><value>Process activity</value></data>
+  <data name="Main.AllProcesses" xml:space="preserve"><value>All processes</value></data>
+  <data name="Main.ActiveIo" xml:space="preserve"><value>Active I/O</value></data>
+  <data name="Main.Reading" xml:space="preserve"><value>Reading</value></data>
+  <data name="Main.Writing" xml:space="preserve"><value>Writing</value></data>
+  <data name="Main.UsingCpu" xml:space="preserve"><value>Using CPU</value></data>
+  <data name="Main.Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Main.Processes" xml:space="preserve"><value>System-wide processes</value></data>
+  <data name="Main.Process" xml:space="preserve"><value>Process</value></data>
+  <data name="Main.Pid" xml:space="preserve"><value>PID</value></data>
+  <data name="Main.Cpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="Main.Ram" xml:space="preserve"><value>RAM</value></data>
+  <data name="Main.IoRead" xml:space="preserve"><value>I/O read</value></data>
+  <data name="Main.IoWrite" xml:space="preserve"><value>I/O write</value></data>
+  <data name="Main.IoTotal" xml:space="preserve"><value>Total I/O</value></data>
+  <data name="Main.NoMatches" xml:space="preserve"><value>No processes match your selection.</value></data>
+  <data name="Main.ProcessHint" xml:space="preserve"><value>Click for process details. I/O includes network and device activity.</value></data>
+  <data name="Main.ClipboardTitle" xml:space="preserve"><value>Current clipboard contents</value></data>
+  <data name="Main.ClipboardHint" xml:space="preserve"><value>The app reads the clipboard only when you press the button, even when viewing history. The preview shows up to 4,096 UTF-16 code units of plain text. For other formats, it shows only the type.</value></data>
+  <data name="Main.ShowClipboard" xml:space="preserve"><value>Show clipboard contents</value></data>
+  <data name="Main.ClipboardPrivacy" xml:space="preserve"><value>The preview may contain sensitive data. The app discards it when you close the preview. The clipboard remains unchanged.</value></data>
+  <data name="Main.MemoryTitle" xml:space="preserve"><value>Physical memory usage</value></data>
+  <data name="Main.UsedRam" xml:space="preserve"><value>RAM in use</value></data>
+  <data name="Main.AvailableHint" xml:space="preserve"><value>Windows can use this memory immediately without writing to disk first.</value></data>
+  <data name="Main.AvailableRam" xml:space="preserve"><value>Available RAM</value></data>
+  <data name="Main.TotalRam" xml:space="preserve"><value>Total RAM</value></data>
+  <data name="Main.CacheHint" xml:space="preserve"><value>The part of the system file cache resident in RAM. It does not include all memory-mapped files.</value></data>
+  <data name="Main.Cache" xml:space="preserve"><value>File cache in RAM</value></data>
+  <data name="Main.StandbyHint" xml:space="preserve"><value>Standby memory is part of available RAM. Windows can reuse these pages without writing to disk. They can also contain data other than files.</value></data>
+  <data name="Main.Standby" xml:space="preserve"><value>Standby memory</value></data>
+  <data name="Main.MemoryHint" xml:space="preserve"><value>The cache is part of RAM in use. Standby memory is part of available RAM and can be reused. Do not add these values together.</value></data>
+  <data name="Main.MemoryChartHint" xml:space="preserve"><value>Click to select a snapshot. Drag to see values at the end of an interval. Use the arrow keys to change the time and Esc to return to live data.</value></data>
+  <data name="Main.MemoryChart" xml:space="preserve"><value>Physical memory usage over time as a percentage</value></data>
+  <data name="Main.CacheChart" xml:space="preserve"><value>Resident file cache and standby memory over time</value></data>
+  <data name="Main.WorkingSets" xml:space="preserve"><value>Largest process working sets</value></data>
+  <data name="Main.WorkingSetsHint" xml:space="preserve"><value>Working sets include shared pages. The same page may count towards multiple processes.</value></data>
+  <data name="Main.Commit" xml:space="preserve"><value>Committed memory</value></data>
+  <data name="Main.CommitLimit" xml:space="preserve"><value>Committed / current limit</value></data>
+  <data name="Main.CommitHint" xml:space="preserve"><value>Windows guarantees space in RAM or the paging file for this memory. Some of it may not yet be in RAM.</value></data>
+  <data name="Main.AllDisks" xml:space="preserve"><value>All physical disks</value></data>
+  <data name="Main.CollectionFailed" xml:space="preserve"><value>Monitoring stopped. Check access to Windows performance counters.</value></data>
+  <data name="Main.CancelEtw" xml:space="preserve"><value>Cancel ETW startup</value></data>
+  <data name="Main.ActivityEmpty" xml:space="preserve"><value>Active time  —</value></data>
+  <data name="Main.OperationsEmpty" xml:space="preserve"><value>IOPS  —</value></data>
+  <data name="Main.LatencyEmpty" xml:space="preserve"><value>Latency  —</value></data>
+  <data name="Main.Waiting" xml:space="preserve"><value>Waiting for a new sample…</value></data>
+  <data name="Main.EtwCancelled" xml:space="preserve"><value>ETW startup was canceled. Basic monitoring continues.</value></data>
+  <data name="Main.EtwFailure" xml:space="preserve"><value>{0} Basic monitoring continues.</value></data>
+  <data name="Main.EtwUnavailable" xml:space="preserve"><value>The ETW helper is unavailable. Check your permissions and system session availability. Basic monitoring continues.</value></data>
+  <data name="Main.Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Main.ResumeHint" xml:space="preserve"><value>Go to the latest sample.</value></data>
+  <data name="Main.Coverage" xml:space="preserve"><value>Showing {0} of {1}  ·  skipped {2}  ·  — unavailable</value></data>
+  <data name="Main.Disk" xml:space="preserve"><value>Disk {0}</value></data>
+  <data name="Main.Average" xml:space="preserve"><value>Average {0:HH:mm:ss} – {1:HH:mm:ss}</value></data>
+  <data name="Main.Activity" xml:space="preserve"><value>Active time  {0}</value></data>
+  <data name="Main.Operations" xml:space="preserve"><value>IOPS  {0:N1}</value></data>
+  <data name="Main.Latency" xml:space="preserve"><value>Latency  {0:N2} ms</value></data>
+  <data name="Main.Paused" xml:space="preserve"><value>Paused</value></data>
+  <data name="Main.Live" xml:space="preserve"><value>Live</value></data>
+  <data name="Main.History" xml:space="preserve"><value>History</value></data>
+  <data name="Main.NoDiskData" xml:space="preserve"><value>{0} · disk data unavailable</value></data>
+  <data name="Main.Status" xml:space="preserve"><value>{0} · {1:HH:mm:ss}</value></data>
+  <data name="Main.ExitTimeout" xml:space="preserve"><value>Could not confirm that the ETW helper exited.</value></data>
+  <data name="Main.DataTimeout" xml:space="preserve"><value>The ETW helper stopped sending data.</value></data>
+  <data name="Main.ConnectTimeout" xml:space="preserve"><value>The connection to the ETW helper timed out.</value></data>
+  <data name="Main.PathMismatch" xml:space="preserve"><value>The monitor path does not match. Run both programs from the same build.</value></data>
+  <data name="Main.ConnectFailed" xml:space="preserve"><value>The helper could not connect to the monitor.</value></data>
+  <data name="Main.EtwDenied" xml:space="preserve"><value>Windows did not allow ETW collection.</value></data>
+  <data name="Main.AccessDenied" xml:space="preserve"><value>Windows denied access when the helper connected. Check your account permissions.</value></data>
+  <data name="Main.AccountMismatch" xml:space="preserve"><value>The monitor and helper are running under different Windows accounts. Select the same account when prompted.</value></data>
+  <data name="Main.ProcessMismatch" xml:space="preserve"><value>The connected process does not match the running monitor.</value></data>
+  <data name="Main.ExitCode" xml:space="preserve"><value>The ETW helper exited with code 0x{0:X8}.</value></data>
+</root>

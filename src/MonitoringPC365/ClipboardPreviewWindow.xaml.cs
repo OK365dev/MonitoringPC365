@@ -57,20 +57,20 @@ public partial class ClipboardPreviewWindow : Window
     {
         PreviewStatus.Text = preview.Status switch
         {
-            ClipboardStatus.Empty => "Schránka je prázdná.",
-            ClipboardStatus.Busy => "Schránka je právě nedostupná. Zkuste to později.",
-            ClipboardStatus.Unsupported => "Pro tyto formáty není náhled dostupný.",
-            ClipboardStatus.Text when preview.Text.Length == 0 => "Text je prázdný.",
-            ClipboardStatus.Text => "Prostý text",
-            ClipboardStatus.Truncated => "Zkrácený náhled · limit 4 096 jednotek UTF-16",
-            _ => "Obsah schránky se nepodařilo načíst."
+            ClipboardStatus.Empty => UiText.Get("Dialogs.ClipboardEmpty"),
+            ClipboardStatus.Busy => UiText.Get("Dialogs.ClipboardBusy"),
+            ClipboardStatus.Unsupported => UiText.Get("Dialogs.ClipboardUnsupported"),
+            ClipboardStatus.Text when preview.Text.Length == 0 => UiText.Get("Dialogs.TextEmpty"),
+            ClipboardStatus.Text => UiText.Get("Dialogs.PlainText"),
+            ClipboardStatus.Truncated => UiText.Get("Dialogs.Truncated"),
+            _ => UiText.Get("Dialogs.ClipboardError")
         };
         var types = new List<string>();
-        if (preview.Formats.HasFlag(ClipboardFormats.Image)) types.Add("obrázek");
-        if (preview.Formats.HasFlag(ClipboardFormats.Files)) types.Add("soubory");
-        if (preview.Formats.HasFlag(ClipboardFormats.RichText)) types.Add("formátovaný text");
-        if (preview.Formats.HasFlag(ClipboardFormats.Other)) types.Add("jiný formát");
-        PreviewFormats.Text = types.Count == 0 ? "" : "Bez náhledu: " + string.Join(", ", types);
+        if (preview.Formats.HasFlag(ClipboardFormats.Image)) types.Add(UiText.Get("Dialogs.Image"));
+        if (preview.Formats.HasFlag(ClipboardFormats.Files)) types.Add(UiText.Get("Dialogs.Files"));
+        if (preview.Formats.HasFlag(ClipboardFormats.RichText)) types.Add(UiText.Get("Dialogs.RichText"));
+        if (preview.Formats.HasFlag(ClipboardFormats.Other)) types.Add(UiText.Get("Dialogs.OtherFormat"));
+        PreviewFormats.Text = types.Count == 0 ? "" : UiText.Format("Dialogs.NoPreview", string.Join(", ", types));
         PreviewText.Text = preview.Text;
     }
 

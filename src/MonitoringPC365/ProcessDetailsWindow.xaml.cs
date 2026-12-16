@@ -19,13 +19,13 @@ public partial class ProcessDetailsWindow : Window
         getReport = report;
         EtwInfo.Text = getReport().Summary();
         ProcessTitle.Text = row.Name;
-        Snapshot.Text = $"PID {row.Pid}    ·    Snímek {time:dd.MM.yyyy HH:mm:ss}";
+        Snapshot.Text = UiText.Format("Dialogs.Snapshot", row.Pid, time);
         Read.Text = row.ReadText;
         Write.Text = row.WrittenText;
         Cpu.Text = row.CpuText;
         Ram.Text = row.MemoryText;
-        ImagePath.Text = row.ImagePath ?? "Cesta není dostupná";
-        WebSearch.ToolTip = $"Vyhledat přes Google výraz „{ProcessDetails.SearchName(row)}“";
+        ImagePath.Text = row.ImagePath ?? UiText.Get("Dialogs.NoPath");
+        WebSearch.ToolTip = UiText.Format("Dialogs.Google", ProcessDetails.SearchName(row));
         Interpretation.Text = ProcessDetails.ExplainIo(row);
         Loaded += LoadFile;
     }

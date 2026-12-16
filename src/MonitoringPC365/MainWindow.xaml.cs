@@ -35,7 +35,7 @@ public partial class MainWindow : Window
         CacheHistory.IntervalPicked += SelectInterval;
         Disk.Picked += SelectSample;
         Disk.IntervalPicked += SelectInterval;
-        DiskPicker.Items.Add(new DiskOption(DiskStats.All, "Všechny fyzické disky"));
+        DiskPicker.Items.Add(new DiskOption(DiskStats.All, UiText.Get("Main.AllDisks")));
         DiskPicker.SelectedIndex = 0;
         foreach (var header in Headers.Children.OfType<Button>())
             headerLabels.Add(header, (string)header.Content);
@@ -65,7 +65,7 @@ public partial class MainWindow : Window
             or InvalidOperationException or UnauthorizedAccessException)
         {
             failed = true;
-            Status.Text = "Měření se zastavilo. Ověřte přístup k čítačům Windows.";
+            Status.Text = UiText.Get("Main.CollectionFailed");
         }
     }
 
@@ -94,7 +94,7 @@ public partial class MainWindow : Window
     {
         journal.Expire(fileTime);
         if (tracing != null && !tracing.IsCancellationRequested)
-            Etw.Content = journal.Active ? journal.Status : "Zrušit start ETW";
+            Etw.Content = journal.Active ? journal.Status : UiText.Get("Main.CancelEtw");
         if (!history.Expire(tick))
             return;
         if (history.Latest == null)
@@ -115,11 +115,11 @@ public partial class MainWindow : Window
             chart.Update([], null, null);
         DiskTime.Text = ProcessTime.Text = Coverage.Text = "";
         Reads.Text = Writes.Text = CpuText.Text = RamText.Text = "—";
-        Activity.Text = "Aktivní čas  —";
-        Operations.Text = "IOPS  —";
-        Latency.Text = "Latence  —";
+        Activity.Text = UiText.Get("Main.ActivityEmpty");
+        Operations.Text = UiText.Get("Main.OperationsEmpty");
+        Latency.Text = UiText.Get("Main.LatencyEmpty");
         if (!failed)
-            Status.Text = "Čekám na nový vzorek…";
+            Status.Text = UiText.Get("Main.Waiting");
     }
 
     private void RefreshHistory()
@@ -149,7 +149,8 @@ public partial class MainWindow : Window
 
         using var session = new CancellationTokenSource();
         tracing = session;
-        Etw.Content = "Zrušit start ETW";
+        Etw.Content = UiText.Get("Main.CancelEtw");
+        Etw.ToolTip = null;
         string? failure = null;
         try
         {
@@ -157,27 +158,28 @@ public partial class MainWindow : Window
         }
         catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223)
         {
-            failure = "Spuštění ETW bylo zrušeno. Základní měření pokračuje.";
+            failure = UiText.Get("Main.EtwCancelled");
         }
         catch (OperationCanceledException) when (session.IsCancellationRequested) { }
         catch (Exception ex) when (ex is CollectorException or TimeoutException)
         {
-            failure = $"{ex.Message} Základní měření pokračuje.";
+            failure = UiText.Format("Main.EtwFailure", ex.Message);
         }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException
             or UnauthorizedAccessException or System.IO.IOException or System.IO.InvalidDataException
             or OperationCanceledException or System.Text.Json.JsonException)
         {
-            failure = "Pomocník ETW je nedostupný. Zkontrolujte oprávnění a dostupnost systémové relace. Základní měření pokračuje.";
+            failure = UiText.Get("Main.EtwUnavailable");
         }
         finally
         {
             tracing = null;
             Etw.IsEnabled = true;
-            Etw.Content = "Spustit ETW";
+            Etw.Content = UiText.Get("Main.StartEtw");
+            Etw.ToolTip = UiText.Get("Main.StartEtwHint");
         }
         if (failure != null && IsVisible)
-            MessageBox.Show(this, failure, "MonitoringPC365", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, failure, UiText.Get("Main.Title"), MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private Func<DiskReport> FileSelection(ProcessRow? process)
@@ -202,16 +204,16 @@ public partial class MainWindow : Window
             return;
         }
         pausedAt = history.Latest;
-        Pause.Content = "Pokračovat";
-        Pause.ToolTip = "Přejde k nejnovějšímu měření.";
+        Pause.Content = UiText.Get("Main.Resume");
+        Pause.ToolTip = UiText.Get("Main.ResumeHint");
         Refresh();
     }
 
     private void Resume()
     {
         pausedAt = null;
-        Pause.Content = "Pozastavit";
-        Pause.ToolTip = "Zastaví aktualizaci zobrazení. Sběr pokračuje.";
+        Pause.Content = UiText.Get("Main.Pause");
+        Pause.ToolTip = UiText.Get("Main.PauseHint");
         selected = null;
         intervalStart = null;
         Refresh();
@@ -272,7 +274,7 @@ public partial class MainWindow : Window
         var matches = processes.Apply(displayed.Rows);
         Rows.ItemsSource = matches;
         NoMatches.Visibility = matches.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-        Coverage.Text = $"Zobrazeno {matches.Length} z {displayed.Rows.Length}  ·  vynecháno {displayed.Skipped}  ·  — nedostupné";
+        Coverage.Text = UiText.Format("Main.Coverage", matches.Length, displayed.Rows.Length, displayed.Skipped);
     }
 
     private void BackToLive(object sender, RoutedEventArgs e) => Resume();
@@ -335,7 +337,7 @@ public partial class MainWindow : Window
         foreach (var name in current.Disks.Keys.Order())
         {
             if (!DiskPicker.Items.Cast<DiskOption>().Any(item => item.Name == name))
-                DiskPicker.Items.Add(new DiskOption(name, $"Disk {name}"));
+                DiskPicker.Items.Add(new DiskOption(name, UiText.Format("Main.Disk", name)));
         }
         Disk.Update(visible, selected, intervalStart);
         Cpu.Update(visible, selected, intervalStart);
@@ -366,7 +368,7 @@ public partial class MainWindow : Window
         CommitMemory.Text = $"{Display.GiB(memory.Committed)} / {Display.GiB(memory.CommitLimit)}";
         WorkingSets.ItemsSource = current?.LargestWorkingSets();
         MemoryCoverage.Text = current == null ? "" :
-            $"Zobrazeno {WorkingSets.Items.Count} z {current.Rows.Length}  ·  vynecháno {current.Skipped}  ·  — nedostupné";
+            UiText.Format("Main.Coverage", WorkingSets.Items.Count, current.Rows.Length, current.Skipped);
     }
 
     private void ShowDisk(Sample[] visible, Sample current)
@@ -374,17 +376,17 @@ public partial class MainWindow : Window
         var stats = intervalStart == null ? current.Disk(Disk.DiskName)
             : DiskStats.Average(visible, Disk.DiskName, intervalStart, current);
         DiskTime.Text = intervalStart == null ? current.Time.ToString("HH:mm:ss")
-            : $"Průměr {intervalStart.Time:HH:mm:ss} – {current.Time:HH:mm:ss}";
+            : UiText.Format("Main.Average", intervalStart.Time, current.Time);
         Reads.Text = Display.Rate(stats.Read);
         Writes.Text = Display.Rate(stats.Written);
-        Activity.Text = $"Aktivní čas  {Percent(stats.Busy)}";
-        Operations.Text = stats.Iops is double iops ? $"IOPS  {iops:N1}" : "IOPS  —";
-        Latency.Text = stats.LatencyMs is double ms ? $"Latence  {ms:N2} ms" : "Latence  —";
+        Activity.Text = UiText.Format("Main.Activity", Percent(stats.Busy));
+        Operations.Text = stats.Iops is double iops ? UiText.Format("Main.Operations", iops) : UiText.Get("Main.OperationsEmpty");
+        Latency.Text = stats.LatencyMs is double ms ? UiText.Format("Main.Latency", ms) : UiText.Get("Main.LatencyEmpty");
         if (failed)
             return;
-        string mode = pausedAt != null ? "Pozastaveno" : selected == null ? "Živě" : "Historie";
+        string mode = pausedAt != null ? UiText.Get("Main.Paused") : selected == null ? UiText.Get("Main.Live") : UiText.Get("Main.History");
         Status.Text = stats.Read == null || stats.Written == null
-            ? $"{mode} · data disku nedostupná" : $"{mode} · {current.Time:HH:mm:ss}";
+            ? UiText.Format("Main.NoDiskData", mode) : UiText.Format("Main.Status", mode, current.Time);
     }
 
     private sealed record DiskOption(string Name, string Label);

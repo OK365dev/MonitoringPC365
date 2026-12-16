@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Dialogs.About" xml:space="preserve"><value>O aplikaci</value></data>
+  <data name="Dialogs.AboutDescription" xml:space="preserve"><value>Sleduje využití disku, procesoru a paměti. Pomůže zjistit, které procesy čtou a zapisují soubory.</value></data>
+  <data name="Dialogs.Alienware" xml:space="preserve"><value>Pomocný proces aplikace Alienware Command Center od společnosti Dell. Aplikace spravuje například výkonové profily, chlazení a osvětlení počítače a příslušenství.</value></data>
+  <data name="Dialogs.AppVersion" xml:space="preserve"><value>Verze {0}</value></data>
+  <data name="Dialogs.Author" xml:space="preserve"><value>Autor</value></data>
+  <data name="Dialogs.Chain" xml:space="preserve"><value>Dostupný řetězec spuštění</value></data>
+  <data name="Dialogs.ClipboardBusy" xml:space="preserve"><value>Schránka je právě nedostupná. Zkuste to později.</value></data>
+  <data name="Dialogs.ClipboardEmpty" xml:space="preserve"><value>Schránka je prázdná.</value></data>
+  <data name="Dialogs.ClipboardError" xml:space="preserve"><value>Obsah schránky se nepodařilo načíst.</value></data>
+  <data name="Dialogs.ClipboardTitle" xml:space="preserve"><value>Náhled schránky</value></data>
+  <data name="Dialogs.ClipboardUnsupported" xml:space="preserve"><value>Pro tyto formáty není náhled dostupný.</value></data>
+  <data name="Dialogs.ClipboardWaiting" xml:space="preserve"><value>Čekám na obsah schránky…</value></data>
+  <data name="Dialogs.Close" xml:space="preserve"><value>Zavřít</value></data>
+  <data name="Dialogs.Count" xml:space="preserve"><value>Počet</value></data>
+  <data name="Dialogs.Coverage" xml:space="preserve"><value>Výběr {0:HH:mm:ss} – {1:HH:mm:ss} · ETW od {2:HH:mm:ss} · ztráty {3}{4}</value></data>
+  <data name="Dialogs.Cpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="Dialogs.Description" xml:space="preserve"><value>Popis souboru</value></data>
+  <data name="Dialogs.Disk" xml:space="preserve"><value>Disk {0}</value></data>
+  <data name="Dialogs.EtwAll" xml:space="preserve"><value>Soubory ETW · všechny procesy</value></data>
+  <data name="Dialogs.EtwFiles" xml:space="preserve"><value>Soubory ETW</value></data>
+  <data name="Dialogs.EtwProcess" xml:space="preserve"><value>Soubory ETW · {0} · PID {1}</value></data>
+  <data name="Dialogs.Failed" xml:space="preserve"><value>Jazyk se nepodařilo uložit.</value></data>
+  <data name="Dialogs.FileHint" xml:space="preserve"><value>Verze a podpis patří k souboru dostupnému při otevření detailu. Od pořízení snímku se mohl změnit.</value></data>
+  <data name="Dialogs.FileIo" xml:space="preserve"><value>Souborové I/O</value></data>
+  <data name="Dialogs.FilePath" xml:space="preserve"><value>Cesta k souboru</value></data>
+  <data name="Dialogs.Files" xml:space="preserve"><value>soubory</value></data>
+  <data name="Dialogs.FirstWrite" xml:space="preserve"><value>První zápis</value></data>
+  <data name="Dialogs.Google" xml:space="preserve"><value>Vyhledat přes Google výraz „{0}“</value></data>
+  <data name="Dialogs.Image" xml:space="preserve"><value>obrázek</value></data>
+  <data name="Dialogs.IncompleteIo" xml:space="preserve"><value>Pro tento snímek chybí úplné údaje o přenosech procesu.</value></data>
+  <data name="Dialogs.IoHint" xml:space="preserve"><value>Přenosy zahrnují soubory, síť a další zařízení. Z těchto čítačů nelze určit konkrétní disk ani soubor.</value></data>
+  <data name="Dialogs.IoRead" xml:space="preserve"><value>Čtení I/O</value></data>
+  <data name="Dialogs.IoWrite" xml:space="preserve"><value>Zápis I/O</value></data>
+  <data name="Dialogs.Language" xml:space="preserve"><value>Jazyk aplikace</value></data>
+  <data name="Dialogs.LastWrite" xml:space="preserve"><value>Poslední zápis</value></data>
+  <data name="Dialogs.Loading" xml:space="preserve"><value>Načítám místní údaje o programu…</value></data>
+  <data name="Dialogs.LocalOnly" xml:space="preserve"><value>Podrobnosti se načítají jen ze souborů na místním pevném disku.</value></data>
+  <data name="Dialogs.Logical" xml:space="preserve"><value>Souborové požadavky</value></data>
+  <data name="Dialogs.LogicalHint" xml:space="preserve"><value>Požadavky na soubory na všech discích bez stránkování Windows. Část dat může pocházet z mezipaměti.</value></data>
+  <data name="Dialogs.MissingPath" xml:space="preserve"><value>Windows neposkytl cestu k programu.</value></data>
+  <data name="Dialogs.NextLaunch" xml:space="preserve"><value>Změna se projeví při příštím spuštění.</value></data>
+  <data name="Dialogs.NoConfirmedPath" xml:space="preserve"><value>Ve výběru chybí potvrzená cesta k souboru.</value></data>
+  <data name="Dialogs.NoEvents" xml:space="preserve"><value>Ve výběru nejsou dostupné události.</value></data>
+  <data name="Dialogs.NoPath" xml:space="preserve"><value>Cesta není dostupná</value></data>
+  <data name="Dialogs.NoPreview" xml:space="preserve"><value>Bez náhledu: {0}</value></data>
+  <data name="Dialogs.NoWrites" xml:space="preserve"><value>V tomto vzorku proces nevykázal žádný zápis. Případný zápis na disku nelze z těchto údajů připsat tomuto procesu.</value></data>
+  <data name="Dialogs.OtherFormat" xml:space="preserve"><value>jiný formát</value></data>
+  <data name="Dialogs.PartOf" xml:space="preserve"><value>Podle údajů souboru je tento proces součástí programu {0}.</value></data>
+  <data name="Dialogs.Partial" xml:space="preserve"><value> · částečné pokrytí</value></data>
+  <data name="Dialogs.Physical" xml:space="preserve"><value>Fyzický disk</value></data>
+  <data name="Dialogs.PhysicalHint" xml:space="preserve"><value>Přenosy na disku vybraném v grafu. Zápis z mezipaměti může provést systém.</value></data>
+  <data name="Dialogs.Pid" xml:space="preserve"><value>PID</value></data>
+  <data name="Dialogs.PlainText" xml:space="preserve"><value>Prostý text</value></data>
+  <data name="Dialogs.Process" xml:space="preserve"><value>Proces</value></data>
+  <data name="Dialogs.ProcessDetails" xml:space="preserve"><value>Detail procesu</value></data>
+  <data name="Dialogs.Product" xml:space="preserve"><value>Produkt</value></data>
+  <data name="Dialogs.ProgramDescription" xml:space="preserve"><value>Popis dodaný s programem uvádí „{0}“.</value></data>
+  <data name="Dialogs.ProgramPath" xml:space="preserve"><value>Cesta k programu</value></data>
+  <data name="Dialogs.Ram" xml:space="preserve"><value>RAM</value></data>
+  <data name="Dialogs.Read" xml:space="preserve"><value>Čtení</value></data>
+  <data name="Dialogs.ReadError" xml:space="preserve"><value>Soubor se nepodařilo přečíst nebo ověřit. Mohl se přesunout nebo být nepřístupný.</value></data>
+  <data name="Dialogs.RecordedFile" xml:space="preserve"><value>Soubor na zaznamenané cestě</value></data>
+  <data name="Dialogs.Refresh" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="Dialogs.RichText" xml:space="preserve"><value>formátovaný text</value></data>
+  <data name="Dialogs.Save" xml:space="preserve"><value>Uložit</value></data>
+  <data name="Dialogs.Saved" xml:space="preserve"><value>Uloženo. Jazyk při příštím spuštění: {0}.</value></data>
+  <data name="Dialogs.Search" xml:space="preserve"><value>Vyhledat na internetu ↗</value></data>
+  <data name="Dialogs.SearchError" xml:space="preserve"><value>Prohlížeč se nepodařilo otevřít. Zkontrolujte výchozí prohlížeč ve Windows.</value></data>
+  <data name="Dialogs.ShowTrace" xml:space="preserve"><value>Zobrazit trasu v Archify</value></data>
+  <data name="Dialogs.Signature" xml:space="preserve"><value>Digitální podpis</value></data>
+  <data name="Dialogs.SignatureError" xml:space="preserve"><value>Ověření se nezdařilo (0x{0:X8})</value></data>
+  <data name="Dialogs.Signer" xml:space="preserve"><value>Podepsal</value></data>
+  <data name="Dialogs.Snapshot" xml:space="preserve"><value>PID {0}    ·    Snímek {1:dd.MM.yyyy HH:mm:ss}</value></data>
+  <data name="Dialogs.Source" xml:space="preserve"><value>Zdroj</value></data>
+  <data name="Dialogs.StartEtw" xml:space="preserve"><value>Spustit ETW</value></data>
+  <data name="Dialogs.StartHint" xml:space="preserve"><value>Pro podrobné měření spusťte ETW v hlavním okně.</value></data>
+  <data name="Dialogs.StopEtw" xml:space="preserve"><value>Zastavit ETW</value></data>
+  <data name="Dialogs.StopEtwLoss" xml:space="preserve"><value>Zastavit ETW · ztráty {0}</value></data>
+  <data name="Dialogs.Summary" xml:space="preserve"><value>{0} · {1} · čtení {2} · zápis {3}</value></data>
+  <data name="Dialogs.TextEmpty" xml:space="preserve"><value>Text je prázdný.</value></data>
+  <data name="Dialogs.TransferLimit" xml:space="preserve"><value>Až 100 největších přenosů podle procesu a cesty. Události mohou dorazit se zpožděním. Obnovit načte stejný interval znovu.</value></data>
+  <data name="Dialogs.Truncated" xml:space="preserve"><value>Zkrácený náhled · limit 4 096 jednotek UTF-16</value></data>
+  <data name="Dialogs.UnknownAuthor" xml:space="preserve"><value>Neuvedeno</value></data>
+  <data name="Dialogs.UnknownPath" xml:space="preserve"><value>Cesta nezjištěna</value></data>
+  <data name="Dialogs.UnknownProcess" xml:space="preserve"><value>Nezjištěno</value></data>
+  <data name="Dialogs.UnknownPurpose" xml:space="preserve"><value>Z místních údajů nelze určit, k čemu tento proces slouží.</value></data>
+  <data name="Dialogs.Unsigned" xml:space="preserve"><value>Vložený podpis nenalezen</value></data>
+  <data name="Dialogs.Unverified" xml:space="preserve"><value>Neověřeno</value></data>
+  <data name="Dialogs.Verified" xml:space="preserve"><value>Podpis ověřen místně</value></data>
+  <data name="Dialogs.Version" xml:space="preserve"><value>Verze</value></data>
+  <data name="Dialogs.Write" xml:space="preserve"><value>Zápis</value></data>
+  <data name="Dialogs.WriteTotal" xml:space="preserve"><value>Zápis ve výběru   {0}</value></data>
+</root>

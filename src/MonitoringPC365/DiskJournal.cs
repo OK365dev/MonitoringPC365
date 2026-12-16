@@ -10,10 +10,10 @@ internal sealed record DiskActivity(string Process, int Pid, int? Disk, string P
 
     private static string FormatTime(long? value) =>
         value is long time ? DateTime.FromFileTime(time).ToString("HH:mm:ss.fff") : "—";
-    public string DiskText => Disk is int number ? $"Disk {number}" : "Souborové I/O";
-    public string Name => string.IsNullOrEmpty(Process) ? "Nezjištěno" : Process;
+    public string DiskText => Disk is int number ? UiText.Format("Dialogs.Disk", number) : UiText.Get("Dialogs.FileIo");
+    public string Name => string.IsNullOrEmpty(Process) ? UiText.Get("Dialogs.UnknownProcess") : Process;
     public string PidText => Pid > 0 ? Pid.ToString() : "—";
-    public string File => string.IsNullOrWhiteSpace(Path) ? "Cesta nezjištěna" : Path;
+    public string File => string.IsNullOrWhiteSpace(Path) ? UiText.Get("Dialogs.UnknownPath") : Path;
     public string ReadText => Display.Bytes(Read);
     public string WrittenText => Display.Bytes(Written);
 }
@@ -32,8 +32,9 @@ internal sealed record DiskReport(string Coverage, DiskActivity[] Physical, Disk
         var item = Physical.FirstOrDefault(e => e.Confirmed && e.Path.Length > 0)
             ?? Logical.FirstOrDefault(e => e.Confirmed && e.Path.Length > 0);
         if (item == null)
-            return "Ve výběru chybí potvrzená cesta k souboru.";
-        return $"{item.DiskText} · {System.IO.Path.GetFileName(item.Path)} · čtení {item.ReadText} · zápis {item.WrittenText}";
+            return UiText.Get("Dialogs.NoConfirmedPath");
+        return UiText.Format("Dialogs.Summary", item.DiskText, System.IO.Path.GetFileName(item.Path),
+            item.ReadText, item.WrittenText);
     }
 }
 
@@ -118,8 +119,11 @@ internal sealed class DiskJournal(TimeProvider? clock = null)
         get
         {
             lock (gate)
-                return !active ? "Spustit ETW" :
-                    $"Zastavit ETW{(lost > 0 ? $" · {lost} ztrát" : "")}";
+            {
+                if (!active)
+                    return UiText.Get("Dialogs.StartEtw");
+                return lost > 0 ? UiText.Format("Dialogs.StopEtwLoss", lost) : UiText.Get("Dialogs.StopEtw");
+            }
         }
     }
 
@@ -132,11 +136,11 @@ internal sealed class DiskJournal(TimeProvider? clock = null)
         lock (gate)
         {
             if (started == 0)
-                return new("Pro podrobné měření spusťte ETW v hlavním okně.", [], []);
+                return new(UiText.Get("Dialogs.StartHint"), [], []);
             long first = Math.Max(started, evictedThrough);
             bool partial = left < first || right > lastBatch + TimeSpan.TicksPerSecond;
-            string detail = partial ? " · částečné pokrytí" : "";
-            coverage = $"Výběr {from:HH:mm:ss} – {to:HH:mm:ss} · ETW od {DateTime.FromFileTime(first):HH:mm:ss} · ztráty {lost}{detail}";
+            string detail = partial ? UiText.Get("Dialogs.Partial") : "";
+            coverage = UiText.Format("Dialogs.Coverage", from, to, DateTime.FromFileTime(first), lost, detail);
             events = transfers.UnorderedItems.Select(pair => pair.Element)
                 .Where(e => e.FileTime > left && e.FileTime <= right &&
                 (process == null || (e.Pid == process.Value.Pid && e.Created > 0 && e.Created == process.Value.Created)))

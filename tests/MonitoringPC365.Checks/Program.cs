@@ -17,10 +17,12 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
+        UiText.Initialize(UiText.ResolveLanguage(args, null));
         if (args is ["--article"])
             return ArticleScreens.Run();
         if (args is ["--clipboard-sandbox"])
             return ClipboardSandbox.Run();
+        LocalizationChecks.Run();
         ClipboardChecks.Run();
         CheckRates();
         CheckMemory();
@@ -129,7 +131,7 @@ internal static class Program
             "Physical disk, range and process isolation");
         Require(report.Logical.Single().Written == 1024 && report.Summary().Contains("test.bin"),
             "Logical operations and file name");
-        Require(report.Coverage.Contains("ztráty 2"), "Lost events");
+        Require(report.Coverage.Contains(UiText.LanguageCode == "en" ? "lost events 2" : "ztráty 2"), "Lost events");
         Require(report.PhysicalWritten == 1024 && report.LogicalWritten == 1024 &&
             report.LargestKnownWrite()?.FirstWrite == write.FileTime, "Write totals and time");
         journal.Append(new TraceBatch(start, 2, [write with { FileTime = start + 40 },
@@ -311,11 +313,12 @@ internal static class Program
         var row = new ProcessRow("AWCC.UCSubAgent", 12, 1000, 0, 312, 0);
         var signature = new FileSignature(true, "Dell Technologies Inc.", "OK");
         var product = "Alienware Command Center";
-        Require(ProcessDetails.Explain(row.Name, product, row.Name, signature).Contains("chlazení"), "AWCC description");
-        Require(!ProcessDetails.Explain(row.Name, product, row.Name, signature with { Verified = false }).Contains("chlazení"),
+        string cooling = UiText.LanguageCode == "en" ? "cooling" : "chlazení";
+        Require(ProcessDetails.Explain(row.Name, product, row.Name, signature).Contains(cooling), "AWCC description");
+        Require(!ProcessDetails.Explain(row.Name, product, row.Name, signature with { Verified = false }).Contains(cooling),
             "Unverified file treated as identified");
         Require(!ProcessDetails.Read(row).Signature.Verified, "Missing path");
-        Require(ProcessDetails.ExplainIo(row).Contains("žádný zápis"), "Interpretation of zero writes");
+        Require(ProcessDetails.ExplainIo(row).Contains(UiText.Get("Dialogs.NoWrites")), "Interpretation of zero writes");
         var query = ProcessDetails.SearchUri(row with { ImagePath = @"C:\Private Folder\test & #1.exe" });
         Require(query.AbsoluteUri == "https://www.google.com/search?q=test%20%26%20%231.exe", "Search escaping or privacy");
         Require(ProcessDetails.SearchName(row) == row.Name, "Search without image path");
@@ -373,7 +376,7 @@ internal static class Program
         Require(window.Live.Visibility == Visibility.Collapsed, "Selection expired");
         window.Pause.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
         window.Present(Empty(old.Tick + 3_660_000));
-        Require(window.Pause.Content.Equals("Pozastavit"), "Expired paused snapshot");
+        Require(window.Pause.Content.Equals(UiText.Get("Main.Pause")), "Expired paused snapshot");
         CheckPause(window);
         window.MaintainHistory(Environment.TickCount64 + 7_200_000, DateTime.UtcNow.AddHours(2).ToFileTimeUtc());
         Require(window.WorkingSets.ItemsSource == null && window.UsedMemory.Text == "—"
@@ -397,7 +400,7 @@ internal static class Program
                     && window.CacheHistory.ActualHeight > 70 && window.ResidentCache.Text != "—"
                     && window.StandbyMemory.Text != "—", "Live cache view");
                 Require(chartPeer != null && chartPeer.IsKeyboardFocusable()
-                    && chartPeer.GetName() == "Vývoj využití fyzické paměti v procentech",
+                    && chartPeer.GetName() == UiText.Get("Main.MemoryChart"),
                     "Accessible memory chart name and focus");
                 Require(window.MemoryHistory.IsVisible && !window.Disk.IsVisible && window.UsedMemory.Text != "—"
                     && window.CommitMemory.Text != "— / —" && window.WorkingSets.Items.Count > 0,
@@ -426,9 +429,12 @@ internal static class Program
         {
             var about = window.OwnedWindows.OfType<AboutWindow>().Single();
             var info = System.Diagnostics.FileVersionInfo.GetVersionInfo(typeof(MainWindow).Assembly.Location);
+            about.LanguageChoice.SelectedValue = Equals(about.LanguageChoice.SelectedValue, "en") ? "cs" : "en";
             verified = about.IsVisible && about.Icon != null && window.Icon != null
+                && about.Title == UiText.Get("Dialogs.About")
+                && about.LanguageStatus.Text == UiText.Get("Dialogs.NextLaunch")
                 && about.AuthorText.Text == "Radek Vlach & Codex"
-                && info.ProductVersion != null && about.VersionText.Text == $"Verze {info.ProductVersion.Split('+')[0]}"
+                && info.ProductVersion != null && about.VersionText.Text == UiText.Format("Dialogs.AppVersion", info.ProductVersion.Split('+')[0])
                 && about.AuthorText.ActualWidth >= about.AuthorText.DesiredSize.Width;
             about.Close();
         });
@@ -452,6 +458,7 @@ internal static class Program
         var report = new DiskReport("test", [physical], [logical]);
         var view = new FileActivityWindow(() => report, null) { Owner = window };
         view.Show();
+        Require(view.Title == UiText.Get("Dialogs.EtwFiles"), "ETW window language");
         view.UpdateLayout();
         Require(view.Files.Items.Count == 1 && physical.Equals(view.Files.Items[0]), "Physical view");
         view.Logical.IsChecked = true;
@@ -479,7 +486,8 @@ internal static class Program
             if (dialog.DataContext is not ProcessDetails && ++attempts < 80)
                 return;
             timer.Stop();
-            loaded = dialog.ProcessTitle.Text == target.Name && dialog.ImagePath.Text == target.ImagePath
+            loaded = dialog.Title == UiText.Get("Dialogs.ProcessDetails")
+                && dialog.ProcessTitle.Text == target.Name && dialog.ImagePath.Text == target.ImagePath
                 && dialog.DataContext is ProcessDetails && dialog.WebSearch.IsEnabled && dialog.ShowTrace.IsEnabled;
             if (loaded)
                 loaded = CheckTraceWindow(dialog, target);
@@ -509,6 +517,8 @@ internal static class Program
                     && text.Contains(target.Pid.ToString());
                 if (rendered)
                 {
+                    string language = await browser.ExecuteScriptAsync("document.documentElement.lang");
+                    Require(language == $"\"{UiText.LanguageCode}\"", "Archify language");
                     Require(browser.Profile.IsInPrivateModeEnabled && !browser.Settings.AreHostObjectsAllowed
                         && !browser.Settings.IsWebMessageEnabled && !browser.Settings.AreDevToolsEnabled,
                         "Unexpected WebView2 profile or host integration");
@@ -568,7 +578,8 @@ internal static class Program
         window.SelectInterval(first, last);
         Require(window.ResidentCache.Text == "—" && window.StandbyMemory.Text == "—", "Cache at interval end");
         Require(window.WorkingSets.Items.Count == 0 && window.UsedMemory.Text == "—", "Memory at interval end");
-        Require(window.DiskTime.Text.Contains("Průměr") && window.Reads.Text == Display.Rate(8192), "Interval display");
+        Require(window.DiskTime.Text.Contains(UiText.LanguageCode == "en" ? "Average" : "Průměr")
+            && window.Reads.Text == Display.Rate(8192), "Interval display");
         window.SelectSample(null);
         window.DiskPicker.SelectedIndex = 0;
     }

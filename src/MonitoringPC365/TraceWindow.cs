@@ -16,6 +16,7 @@ internal sealed class TraceWindow : Window
     public TraceWindow(ProcessTrace trace)
     {
         this.trace = trace;
+        Language = UiText.XamlLanguage;
         Title = $"MonitoringPC365 · Archify · {trace.Row.Name}";
         Width = 1080;
         Height = 720;
@@ -28,8 +29,8 @@ internal sealed class TraceWindow : Window
             var info = new StackPanel { Margin = new Thickness(24, 14, 24, 16) };
             DockPanel.SetDock(info, Dock.Top);
             info.Children.Add(Line(trace.Chain, 17, "#79F4D3"));
-            info.Children.Add(Line($"Největší zobrazený zápis se známou cestou · {file.DiskText} · " +
-                $"{file.FirstWriteText} – {file.LastWriteText} · {file.WrittenText}", 14, "#FFB467"));
+            info.Children.Add(Line(UiText.Format("Trace.Largest", file.DiskText, file.FirstWriteText,
+                file.LastWriteText, file.WrittenText), 14, "#FFB467"));
             info.Children.Add(Line(file.File, 16, "#F1F5FC"));
             layout.Children.Add(info);
         }
@@ -100,7 +101,7 @@ internal sealed class TraceWindow : Window
             if (IsVisible)
                 Content = new TextBlock
                 {
-                    Text = $"Diagram nelze načíst (0x{ex.HResult:X8}). Zkontrolujte dostupnost Microsoft Edge WebView2 Runtime.",
+                    Text = UiText.Format("Trace.LoadError", ex.HResult),
                     Margin = new Thickness(24), TextWrapping = TextWrapping.Wrap
                 };
         }

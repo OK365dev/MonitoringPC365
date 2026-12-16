@@ -114,3 +114,11 @@ Spusť Windows Sandbox s nastavením `<ClipboardRedirection>Disable</ClipboardRe
 6. Ověř, že zavření náhledu odstraní zobrazený text a že opětovné otevření vyžaduje nové čtení na vyžádání. Zkontroluj, že aplikace nemění schránku a neukládá historii jejího obsahu. Do deníku zapiš jen výsledky a omezení ověření.
 
 Automatizovaná zkouška `MonitoringPC365.Checks.exe --clipboard-sandbox` používá skutečnou schránku izolovaného systému a vlastní vzorky. Spouští se uvnitř Sandboxu se vstupní složkou `C:\MpcInput` namapovanou jen ke čtení. Složka obsahuje spouštěcí konfiguraci `clipboard-test.wsb` a soubor `clipboard-sandbox-test.marker` s textem `MonitoringPC365 M5-03 synthetic clipboard test`. Test před přístupem ke schránce ověří účet, marker a výslovně zakázané přesměrování v souboru.
+
+## M5-05 · Ověření jazyka aplikace
+
+1. V čistém izolovaném profilu Windows spusť aplikaci bez parametrů. Ověř češtinu a v distribuční složce soubor `en/MonitoringPC365.resources.dll`.
+2. V dialogu **O aplikaci / About** vyber angličtinu a výslovně ulož. Zavři aplikaci a spusť ji znovu bez parametrů. Ověř angličtinu.
+3. V dialogu ulož češtinu a opět ověř stav po restartu. Spusť samostatně `--language en` a `--language cs`. Každý parametr platí jen pro daný běh. Po každém zavření spusť aplikaci bez parametrů a ověř zachování uložené češtiny. Zopakuj s uloženou angličtinou.
+4. V obou jazycích zkontroluj popisky přehledu, paměti, schránky, detailu procesu, ETW a dialogu Archify. Ověř čísla, jednotky a datum podle jazykové kultury. Pro kontrolu překladu schránky nevyžaduj její obsah a kvůli překladu nespouštěj zvýšená oprávnění ETW.
+5. Zaznamenej výsledky a případné neověřené kroky bez osobních údajů. Pro kontrolu živého UI lze použít `MonitoringPC365.Checks.exe --live --ui --language en`.

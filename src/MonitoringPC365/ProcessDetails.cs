@@ -23,12 +23,12 @@ internal sealed record ProcessDetails(string Purpose, string Product, string Des
     {
         string? path = row.ImagePath;
         if (string.IsNullOrEmpty(path))
-            return Unavailable("Windows neposkytl cestu k programu.");
+            return Unavailable(UiText.Get("Dialogs.MissingPath"));
         try
         {
             if (!Path.IsPathFullyQualified(path) || path.StartsWith(@"\\", StringComparison.Ordinal)
                 || new DriveInfo(path).DriveType != DriveType.Fixed)
-                return Unavailable("Podrobnosti se načítají jen ze souborů na místním pevném disku.");
+                return Unavailable(UiText.Get("Dialogs.LocalOnly"));
 
             using var handle = File.OpenHandle(path, FileMode.Open, FileAccess.Read, FileShare.Read);
             var info = FileVersionInfo.GetVersionInfo(path);
@@ -41,7 +41,7 @@ internal sealed record ProcessDetails(string Purpose, string Product, string Des
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or Win32Exception
             or ArgumentException or NotSupportedException or CryptographicException or EntryPointNotFoundException)
         {
-            return Unavailable("Soubor se nepodařilo přečíst nebo ověřit. Mohl se přesunout nebo být nepřístupný.");
+            return Unavailable(UiText.Get("Dialogs.ReadError"));
         }
     }
 
@@ -54,29 +54,28 @@ internal sealed record ProcessDetails(string Purpose, string Product, string Des
     }
 
     private static ProcessDetails Unavailable(string reason) =>
-        new(reason, "—", "—", "—", new FileSignature(false, null, "Neověřeno"));
+        new(reason, "—", "—", "—", new FileSignature(false, null, UiText.Get("Dialogs.Unverified")));
 
     internal static string Explain(string name, string product, string description, FileSignature signature)
     {
         if (name.Equals("AWCC.UCSubAgent", StringComparison.OrdinalIgnoreCase) &&
             product.Equals("Alienware Command Center", StringComparison.OrdinalIgnoreCase) &&
             signature is { Verified: true, Signer: "Dell Technologies Inc." or "Dell Inc." })
-            return "Pomocný proces aplikace Alienware Command Center od společnosti Dell. " +
-                "Aplikace spravuje například výkonové profily, chlazení a osvětlení počítače a příslušenství.";
+            return UiText.Get("Dialogs.Alienware");
 
         if (product != "—" && !product.Equals(name, StringComparison.OrdinalIgnoreCase))
-            return $"Podle údajů souboru je tento proces součástí programu {product}.";
+            return UiText.Format("Dialogs.PartOf", product);
         if (description != "—" && !description.Equals(name, StringComparison.OrdinalIgnoreCase))
-            return $"Popis dodaný s programem uvádí „{description}“.";
-        return "Z místních údajů nelze určit, k čemu tento proces slouží.";
+            return UiText.Format("Dialogs.ProgramDescription", description);
+        return UiText.Get("Dialogs.UnknownPurpose");
     }
 
     public static string ExplainIo(ProcessRow row)
     {
         if (row.Written == 0)
-            return "V tomto vzorku proces nevykázal žádný zápis. Případný zápis na disku nelze z těchto údajů připsat tomuto procesu.";
+            return UiText.Get("Dialogs.NoWrites");
         if (!row.Written.HasValue || !row.Read.HasValue)
-            return "Pro tento snímek chybí úplné údaje o přenosech procesu.";
-        return "Přenosy zahrnují soubory, síť a další zařízení. Z těchto čítačů nelze určit konkrétní disk ani soubor.";
+            return UiText.Get("Dialogs.IncompleteIo");
+        return UiText.Get("Dialogs.IoHint");
     }
 }

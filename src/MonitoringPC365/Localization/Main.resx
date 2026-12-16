@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Main.Title" xml:space="preserve"><value>MonitoringPC365</value></data>
+  <data name="Main.About" xml:space="preserve"><value>O aplikaci</value></data>
+  <data name="Main.OneMinute" xml:space="preserve"><value>1 min</value></data>
+  <data name="Main.FiveMinutes" xml:space="preserve"><value>5 min</value></data>
+  <data name="Main.Hour" xml:space="preserve"><value>60 min</value></data>
+  <data name="Main.Pause" xml:space="preserve"><value>Pozastavit</value></data>
+  <data name="Main.PauseHint" xml:space="preserve"><value>Zastaví aktualizaci zobrazení. Sběr pokračuje.</value></data>
+  <data name="Main.StartEtw" xml:space="preserve"><value>Spustit ETW</value></data>
+  <data name="Main.StartEtwHint" xml:space="preserve"><value>Spustí podrobné měření souborů a disků přes pomocníka s oprávněním správce.</value></data>
+  <data name="Main.Starting" xml:space="preserve"><value>Spouštím měření…</value></data>
+  <data name="Main.Overview" xml:space="preserve"><value>Přehled</value></data>
+  <data name="Main.Memory" xml:space="preserve"><value>Paměť</value></data>
+  <data name="Main.Clipboard" xml:space="preserve"><value>Schránka</value></data>
+  <data name="Main.LiveButton" xml:space="preserve"><value>Zpět naživo</value></data>
+  <data name="Main.Traffic" xml:space="preserve"><value>Diskový provoz</value></data>
+  <data name="Main.DiskPicker" xml:space="preserve"><value>Fyzický disk</value></data>
+  <data name="Main.Read" xml:space="preserve"><value>Čtení</value></data>
+  <data name="Main.Write" xml:space="preserve"><value>Zápis</value></data>
+  <data name="Main.DiskChart" xml:space="preserve"><value>Časový výběr diskového provozu</value></data>
+  <data name="Main.DiskChartHint" xml:space="preserve"><value>Kliknutím vyberete snímek, tažením interval. Šipkami změníte čas, Esc obnoví živý přehled.</value></data>
+  <data name="Main.Files" xml:space="preserve"><value>Soubory ETW</value></data>
+  <data name="Main.ActivityHint" xml:space="preserve"><value>Podíl času, kdy disk pracoval. U všech disků jde o průměr.</value></data>
+  <data name="Main.OperationsHint" xml:space="preserve"><value>Počet diskových operací za sekundu.</value></data>
+  <data name="Main.LatencyHint" xml:space="preserve"><value>Průměrná doba jedné diskové operace.</value></data>
+  <data name="Main.Processor" xml:space="preserve"><value>Procesor</value></data>
+  <data name="Main.PhysicalMemory" xml:space="preserve"><value>Paměť RAM</value></data>
+  <data name="Main.Search" xml:space="preserve"><value>Název procesu nebo PID</value></data>
+  <data name="Main.SearchHint" xml:space="preserve"><value>Hledat název nebo PID</value></data>
+  <data name="Main.Filter" xml:space="preserve"><value>Aktivita procesu</value></data>
+  <data name="Main.AllProcesses" xml:space="preserve"><value>Všechny procesy</value></data>
+  <data name="Main.ActiveIo" xml:space="preserve"><value>Aktivní I/O</value></data>
+  <data name="Main.Reading" xml:space="preserve"><value>Čtou</value></data>
+  <data name="Main.Writing" xml:space="preserve"><value>Zapisují</value></data>
+  <data name="Main.UsingCpu" xml:space="preserve"><value>Využívají CPU</value></data>
+  <data name="Main.Clear" xml:space="preserve"><value>Vymazat</value></data>
+  <data name="Main.Processes" xml:space="preserve"><value>Procesy celého PC</value></data>
+  <data name="Main.Process" xml:space="preserve"><value>Proces</value></data>
+  <data name="Main.Pid" xml:space="preserve"><value>PID</value></data>
+  <data name="Main.Cpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="Main.Ram" xml:space="preserve"><value>RAM</value></data>
+  <data name="Main.IoRead" xml:space="preserve"><value>Čtení I/O</value></data>
+  <data name="Main.IoWrite" xml:space="preserve"><value>Zápis I/O</value></data>
+  <data name="Main.IoTotal" xml:space="preserve"><value>I/O celkem</value></data>
+  <data name="Main.NoMatches" xml:space="preserve"><value>Žádný proces neodpovídá výběru.</value></data>
+  <data name="Main.ProcessHint" xml:space="preserve"><value>Kliknutím otevřete detail procesu. I/O zahrnuje i síť a zařízení.</value></data>
+  <data name="Main.ClipboardTitle" xml:space="preserve"><value>Aktuální obsah schránky</value></data>
+  <data name="Main.ClipboardHint" xml:space="preserve"><value>Schránku načteme jen po stisknutí tlačítka, i při prohlížení historie. Zobrazíme až 4 096 jednotek UTF-16 prostého textu. U ostatních formátů uvedeme jen jejich typ.</value></data>
+  <data name="Main.ShowClipboard" xml:space="preserve"><value>Zobrazit obsah schránky</value></data>
+  <data name="Main.ClipboardPrivacy" xml:space="preserve"><value>Náhled může obsahovat citlivé údaje. Po zavření ho aplikace zahodí. Obsah schránky zůstane beze změny.</value></data>
+  <data name="Main.MemoryTitle" xml:space="preserve"><value>Využití fyzické paměti</value></data>
+  <data name="Main.UsedRam" xml:space="preserve"><value>Využitá RAM</value></data>
+  <data name="Main.AvailableHint" xml:space="preserve"><value>Windows může tuto paměť ihned využít bez předchozího zápisu na disk.</value></data>
+  <data name="Main.AvailableRam" xml:space="preserve"><value>Dostupná RAM</value></data>
+  <data name="Main.TotalRam" xml:space="preserve"><value>Celková RAM</value></data>
+  <data name="Main.CacheHint" xml:space="preserve"><value>Rezidentní část systémové souborové cache ve využité RAM. Nezahrnuje všechny soubory mapované do paměti.</value></data>
+  <data name="Main.Cache" xml:space="preserve"><value>Souborová cache v RAM</value></data>
+  <data name="Main.StandbyHint" xml:space="preserve"><value>Standby je součást dostupné RAM. Windows může tyto stránky znovu využít bez zápisu na disk. Mohou obsahovat i jiná data než soubory.</value></data>
+  <data name="Main.Standby" xml:space="preserve"><value>Pohotovostní (standby)</value></data>
+  <data name="Main.MemoryHint" xml:space="preserve"><value>Cache je součástí využité RAM. Standby patří do dostupné RAM a systém ji může znovu využít. Hodnoty nesčítejte.</value></data>
+  <data name="Main.MemoryChartHint" xml:space="preserve"><value>Kliknutím vyberete snímek. Při tažení se zobrazí hodnoty na konci intervalu. Šipky změní čas, Esc obnoví živý přehled.</value></data>
+  <data name="Main.MemoryChart" xml:space="preserve"><value>Vývoj využití fyzické paměti v procentech</value></data>
+  <data name="Main.CacheChart" xml:space="preserve"><value>Vývoj rezidentní souborové cache a standby v paměti</value></data>
+  <data name="Main.WorkingSets" xml:space="preserve"><value>Největší pracovní sady procesů</value></data>
+  <data name="Main.WorkingSetsHint" xml:space="preserve"><value>Pracovní sada zahrnuje i sdílené stránky. Stejná stránka se může započítat více procesům.</value></data>
+  <data name="Main.Commit" xml:space="preserve"><value>Potvrzená paměť (commit)</value></data>
+  <data name="Main.CommitLimit" xml:space="preserve"><value>Potvrzeno / aktuální limit</value></data>
+  <data name="Main.CommitHint" xml:space="preserve"><value>Windows pro tuto paměť zaručuje místo v RAM nebo ve stránkovacím souboru. Část zatím nemusí být v RAM.</value></data>
+  <data name="Main.AllDisks" xml:space="preserve"><value>Všechny fyzické disky</value></data>
+  <data name="Main.CollectionFailed" xml:space="preserve"><value>Měření se zastavilo. Ověřte přístup k čítačům Windows.</value></data>
+  <data name="Main.CancelEtw" xml:space="preserve"><value>Zrušit start ETW</value></data>
+  <data name="Main.ActivityEmpty" xml:space="preserve"><value>Aktivní čas  —</value></data>
+  <data name="Main.OperationsEmpty" xml:space="preserve"><value>IOPS  —</value></data>
+  <data name="Main.LatencyEmpty" xml:space="preserve"><value>Latence  —</value></data>
+  <data name="Main.Waiting" xml:space="preserve"><value>Čekám na nový vzorek…</value></data>
+  <data name="Main.EtwCancelled" xml:space="preserve"><value>Spuštění ETW bylo zrušeno. Základní měření pokračuje.</value></data>
+  <data name="Main.EtwFailure" xml:space="preserve"><value>{0} Základní měření pokračuje.</value></data>
+  <data name="Main.EtwUnavailable" xml:space="preserve"><value>Pomocník ETW je nedostupný. Zkontrolujte oprávnění a dostupnost systémové relace. Základní měření pokračuje.</value></data>
+  <data name="Main.Resume" xml:space="preserve"><value>Pokračovat</value></data>
+  <data name="Main.ResumeHint" xml:space="preserve"><value>Přejde k nejnovějšímu měření.</value></data>
+  <data name="Main.Coverage" xml:space="preserve"><value>Zobrazeno {0} z {1}  ·  vynecháno {2}  ·  — nedostupné</value></data>
+  <data name="Main.Disk" xml:space="preserve"><value>Disk {0}</value></data>
+  <data name="Main.Average" xml:space="preserve"><value>Průměr {0:HH:mm:ss} – {1:HH:mm:ss}</value></data>
+  <data name="Main.Activity" xml:space="preserve"><value>Aktivní čas  {0}</value></data>
+  <data name="Main.Operations" xml:space="preserve"><value>IOPS  {0:N1}</value></data>
+  <data name="Main.Latency" xml:space="preserve"><value>Latence  {0:N2} ms</value></data>
+  <data name="Main.Paused" xml:space="preserve"><value>Pozastaveno</value></data>
+  <data name="Main.Live" xml:space="preserve"><value>Živě</value></data>
+  <data name="Main.History" xml:space="preserve"><value>Historie</value></data>
+  <data name="Main.NoDiskData" xml:space="preserve"><value>{0} · data disku nedostupná</value></data>
+  <data name="Main.Status" xml:space="preserve"><value>{0} · {1:HH:mm:ss}</value></data>
+  <data name="Main.ExitTimeout" xml:space="preserve"><value>Ukončení pomocníka ETW se nepodařilo potvrdit.</value></data>
+  <data name="Main.DataTimeout" xml:space="preserve"><value>Pomocník ETW přestal posílat data.</value></data>
+  <data name="Main.ConnectTimeout" xml:space="preserve"><value>Připojení pomocníka ETW překročilo časový limit.</value></data>
+  <data name="Main.PathMismatch" xml:space="preserve"><value>Cesta k monitoru nesouhlasí. Spusťte oba programy ze stejného sestavení.</value></data>
+  <data name="Main.ConnectFailed" xml:space="preserve"><value>Pomocník se nedokázal připojit k monitoru.</value></data>
+  <data name="Main.EtwDenied" xml:space="preserve"><value>Windows nepovolil sběr ETW.</value></data>
+  <data name="Main.AccessDenied" xml:space="preserve"><value>Windows odepřel přístup při připojení pomocníka. Ověřte oprávnění účtu.</value></data>
+  <data name="Main.AccountMismatch" xml:space="preserve"><value>Monitor a pomocník mají různé účty Windows. Vyberte při potvrzení stejný účet.</value></data>
+  <data name="Main.ProcessMismatch" xml:space="preserve"><value>Připojený proces neodpovídá spuštěnému monitoru.</value></data>
+  <data name="Main.ExitCode" xml:space="preserve"><value>Pomocník ETW skončil s kódem 0x{0:X8}.</value></data>
+</root>
