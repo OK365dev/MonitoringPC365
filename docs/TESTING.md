@@ -101,3 +101,16 @@ Po běžném sestavení spusť z kořene projektu následující příkaz. Vytvo
 ```
 
 Ověř 64 MiB ve výběru, 32 MiB u největšího výstupu, pomlčky u čteného manifestu a označení SIMULACE na všech snímcích. Kontrola `--ui` navíc ověřuje malou a velkou ikonu okna přes [WM_GETICON](https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-geticon) a verzi s autorem v dialogu.
+
+## M5-03 · Ruční kontrola náhledu schránky
+
+Spusť Windows Sandbox s nastavením `<ClipboardRedirection>Disable</ClipboardRedirection>`. Aplikaci i testovací vzorky otevři uvnitř izolovaného systému. [Konfigurace Windows Sandbox](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file) · [Rozhraní schránky Windows](https://learn.microsoft.com/en-us/windows/win32/dataxchg/clipboard)
+
+1. Spusť regresní kontroly podle úvodu tohoto dokumentu. Otevři monitor a ověř, že před stisknutím tlačítka pro náhled schránky se obsah nezobrazuje.
+2. V sandboxu zkopíruj z Poznámkového bloku neosobní text „Příliš žluťoučký kůň 🐎“. Vyžádej náhled a ověř diakritiku i znak mimo základní rovinu Unicode. Zopakuj s prázdnou schránkou a ověř odpovídající stav.
+3. Zkopíruj delší syntetický text, například řetězec vytvořený v PowerShellu výrazem `'A' * 5000`. Ověř omezení náhledu na 4 096 jednotek UTF-16 a označení zkrácení. Zkus také znak mimo základní rovinu na hranici zkrácení a zkontroluj čitelnost konce.
+4. V sandboxu zkopíruj obrázek z Malování a poté vlastní testovací soubor v Průzkumníku. U každého vyžádej náhled a ověř stav nepodporovaného formátu bez zobrazení obsahu souboru.
+5. Při dočasně obsazené schránce ověř srozumitelný chybový stav a po uvolnění zopakuj čtení. Zavři náhled během čtení, pokud je to možné, a otevři jej znovu po zkopírování nového vzorku. Ověř, že se zobrazí aktuální vzorek a monitor dál přijímá měření.
+6. Ověř, že zavření náhledu odstraní zobrazený text a že opětovné otevření vyžaduje nové čtení na vyžádání. Zkontroluj, že aplikace nemění schránku a neukládá historii jejího obsahu. Do deníku zapiš jen výsledky a omezení ověření.
+
+Automatizovaná zkouška `MonitoringPC365.Checks.exe --clipboard-sandbox` používá skutečnou schránku izolovaného systému a vlastní vzorky. Spouští se uvnitř Sandboxu se vstupní složkou `C:\MpcInput` namapovanou jen ke čtení. Složka obsahuje spouštěcí konfiguraci `clipboard-test.wsb` a soubor `clipboard-sandbox-test.marker` s textem `MonitoringPC365 M5-03 synthetic clipboard test`. Test před přístupem ke schránce ověří účet, marker a výslovně zakázané přesměrování v souboru.
