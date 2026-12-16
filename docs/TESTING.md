@@ -122,3 +122,18 @@ Automatizovaná zkouška `MonitoringPC365.Checks.exe --clipboard-sandbox` použ�
 3. V dialogu ulož češtinu a opět ověř stav po restartu. Spusť samostatně `--language en` a `--language cs`. Každý parametr platí jen pro daný běh. Po každém zavření spusť aplikaci bez parametrů a ověř zachování uložené češtiny. Zopakuj s uloženou angličtinou.
 4. V obou jazycích zkontroluj popisky přehledu, paměti, schránky, detailu procesu, ETW a dialogu Archify. Ověř čísla, jednotky a datum podle jazykové kultury. Pro kontrolu překladu schránky nevyžaduj její obsah a kvůli překladu nespouštěj zvýšená oprávnění ETW.
 5. Zaznamenej výsledky a případné neověřené kroky bez osobních údajů. Pro kontrolu živého UI lze použít `MonitoringPC365.Checks.exe --live --ui --language en`.
+
+## M5-06 · Jazyk instalátoru
+
+Každý jazyk ověř v samostatném čistém Windows 11 x64 s běžným uživatelským účtem. Použij kandidátní instalátor a přenosný ZIP stejné verze. Postup sestavení je v [příručce instalátoru](../tools/installer/README.md).
+
+| Scénář | Očekávaný výsledek |
+| --- | --- |
+| První spuštění instalátoru | Předvolena čeština. Zkontroluj české potvrzení, průběh a dokončení. |
+| Nová instalace s angličtinou | Vyber angličtinu a ověř anglické potvrzení, průběh a dokončení. |
+| Zrušení a tichá instalace | Zruš instalaci před potvrzením a ověř, že nezůstala registrace ani zástupce. V čistém systému spusť tichou instalaci s /S a ověř výchozí češtinu. |
+| Spuštění aplikace | V každé instalaci spusť skutečného zástupce ze Startu s běžnými právy dvakrát. Ověř jazyk instalace při prvním spuštění a zachování volby při druhém. |
+| Přednost jazyka | Parametr `--language en` nebo `--language cs` platí pro daný běh. Poté má přednost uložená uživatelská volba, jazyk odpovídající instalace a nakonec čeština. S anglickou instalací spusť také přenosnou kopii v čistém profilu a ověř její výchozí češtinu. |
+| Odinstalace | Ověř jazyk odinstalátoru podle zvolené instalace. Zkontroluj odstranění zástupce a registrace. Při zrušení ověř zachování registrace a souborů. Při neúspěšné instalaci ověř úklid nebo obnovení registrace. |
+
+Výzva UAC používá jazyk Windows. Zaznamenej jazyk systému a výsledky jednotlivých scénářů bez osobních údajů. [Příručka NSIS](https://nsis.sourceforge.io/Docs/Chapter4.html)
