@@ -10,7 +10,9 @@ internal partial class FileActivityWindow : Window
     {
         InitializeComponent();
         this.getReport = getReport;
-        Heading.Text = process is { } row ? $"Soubory ETW · {row.Name} · PID {row.Pid}" : "Soubory ETW · všechny procesy";
+        Heading.Text = process is { } row
+            ? UiText.Format("Dialogs.EtwProcess", row.Name, row.Pid)
+            : UiText.Get("Dialogs.EtwAll");
         RefreshReport();
     }
 
@@ -27,10 +29,10 @@ internal partial class FileActivityWindow : Window
         var rows = physical ? report.Physical : report.Logical;
         Coverage.Text = report.Coverage;
         WriteTotal.Text = rows.Length == 0 ? "" :
-            $"Zápis ve výběru   {Display.Bytes(physical ? report.PhysicalWritten : report.LogicalWritten)}";
+            UiText.Format("Dialogs.WriteTotal", Display.Bytes(physical ? report.PhysicalWritten : report.LogicalWritten));
         Explanation.Text = physical
-            ? "Přenosy na disku vybraném v grafu. Zápis z mezipaměti může provést systém."
-            : "Požadavky na soubory na všech discích bez stránkování Windows. Část dat může pocházet z mezipaměti.";
+            ? UiText.Get("Dialogs.PhysicalHint")
+            : UiText.Get("Dialogs.LogicalHint");
         Files.ItemsSource = rows;
         Empty.Visibility = rows.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
     }

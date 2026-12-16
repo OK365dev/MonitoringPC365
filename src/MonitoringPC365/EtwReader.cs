@@ -41,7 +41,7 @@ internal static class EtwReader
         }
         catch (OperationCanceledException) when (timeout.IsCancellationRequested)
         {
-            throw new TimeoutException("Ukončení pomocníka ETW se nepodařilo potvrdit.");
+            throw new TimeoutException(UiText.Get("Main.ExitTimeout"));
         }
         if (collector.ExitCode != 0)
             throw new CollectorException(collector.ExitCode);
@@ -70,8 +70,8 @@ internal static class EtwReader
         catch (OperationCanceledException) when (deadline.IsCancellationRequested)
         {
             throw new TimeoutException(journal.Active
-                ? "Pomocník ETW přestal posílat data."
-                : "Připojení pomocníka ETW překročilo časový limit.");
+                ? UiText.Get("Main.DataTimeout")
+                : UiText.Get("Main.ConnectTimeout"));
         }
         finally
         {
@@ -82,13 +82,13 @@ internal static class EtwReader
 
 internal sealed class CollectorException(int code) : IOException(code switch
 {
-    3 => "Cesta k monitoru nesouhlasí. Spusťte oba programy ze stejného sestavení.",
-    5 => "Pomocník se nedokázal připojit k monitoru.",
-    6 => "Windows nepovolil sběr ETW.",
-    7 => "Windows odepřel přístup při připojení pomocníka. Ověřte oprávnění účtu.",
-    8 => "Monitor a pomocník mají různé účty Windows. Vyberte při potvrzení stejný účet.",
-    9 => "Připojený proces neodpovídá spuštěnému monitoru.",
-    _ => $"Pomocník ETW skončil s kódem 0x{code:X8}."
+    3 => UiText.Get("Main.PathMismatch"),
+    5 => UiText.Get("Main.ConnectFailed"),
+    6 => UiText.Get("Main.EtwDenied"),
+    7 => UiText.Get("Main.AccessDenied"),
+    8 => UiText.Get("Main.AccountMismatch"),
+    9 => UiText.Get("Main.ProcessMismatch"),
+    _ => UiText.Format("Main.ExitCode", code)
 })
 {
     internal int ExitCode => code;

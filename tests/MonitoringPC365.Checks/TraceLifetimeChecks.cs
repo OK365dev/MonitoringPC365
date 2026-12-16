@@ -78,7 +78,7 @@ internal static class TraceLifetimeChecks
         }
         catch (TimeoutException) when (!limit.IsCancellationRequested)
         {
-            Require(!journal.Active && journal.Status == "Spustit ETW", "Stale ETW status");
+            Require(!journal.Active && journal.Status == UiText.Get("Dialogs.StartEtw"), "Stale ETW status");
         }
     }
 }

@@ -1,12 +1,13 @@
 <Window x:Class="MonitoringPC365.FileActivityWindow" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Background="#0C121C" Foreground="#F1F5FC" FontFamily="Segoe UI" FontSize="14" Language="cs-CZ"
-        Title="Soubory ETW" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        xmlns:local="clr-namespace:MonitoringPC365"
+        Background="#0C121C" Foreground="#F1F5FC" FontFamily="Segoe UI" FontSize="14" Language="{x:Static local:UiText.XamlLanguage}"
+        Title="{local:Loc Dialogs.EtwFiles}" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Width="1260" Height="610" MinWidth="830" MinHeight="460">
     <DockPanel Margin="22">
         <DockPanel DockPanel.Dock="Top">
-            <Button DockPanel.Dock="Right" Content="Obnovit" Click="Refresh" Padding="18,6" Background="#70E5CB"
+            <Button DockPanel.Dock="Right" Content="{local:Loc Dialogs.Refresh}" Click="Refresh" Padding="18,6" Background="#70E5CB"
                     Foreground="#10252D" BorderThickness="0" FontWeight="SemiBold" Cursor="Hand"/>
             <TextBlock x:Name="WriteTotal" DockPanel.Dock="Right" FontWeight="SemiBold" FontSize="17"
                        Foreground="#FFB467" VerticalAlignment="Center" Margin="12,0,20,0"/>
@@ -14,12 +15,12 @@
         </DockPanel>
         <TextBlock DockPanel.Dock="Top" x:Name="Coverage" Foreground="#A8B8CF" Margin="0,6,0,14" TextWrapping="Wrap"/>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
-            <RadioButton x:Name="Physical" Content="Fyzický disk" Foreground="White" IsChecked="True" Checked="Refresh"/>
-            <RadioButton x:Name="Logical" Content="Souborové požadavky" Foreground="White" Margin="24,0" Checked="Refresh"/>
+            <RadioButton x:Name="Physical" Content="{local:Loc Dialogs.Physical}" Foreground="White" IsChecked="True" Checked="Refresh"/>
+            <RadioButton x:Name="Logical" Content="{local:Loc Dialogs.Logical}" Foreground="White" Margin="24,0" Checked="Refresh"/>
         </StackPanel>
         <TextBlock DockPanel.Dock="Top" x:Name="Explanation" Margin="0,0,0,10" Foreground="#A8B8CF" TextWrapping="Wrap"/>
         <TextBlock DockPanel.Dock="Bottom" Margin="0,10,0,0" FontSize="13" Foreground="#A8B8CF" TextWrapping="Wrap"
-                   Text="Až 100 největších přenosů podle procesu a cesty. Události mohou dorazit se zpožděním. Obnovit načte stejný interval znovu."/>
+                   Text="{local:Loc Dialogs.TransferLimit}"/>
         <Grid>
             <DataGrid x:Name="Files" Background="#141E2D" Foreground="White" RowBackground="#141E2D"
                       AlternatingRowBackground="#1B283B" HeadersVisibility="Column" AutoGenerateColumns="False"
@@ -50,18 +51,18 @@
                     </Style>
                 </DataGrid.Resources>
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Proces" Binding="{Binding Name}" Width="126"/>
-                    <DataGridTextColumn Header="PID" Binding="{Binding PidText}" Width="64"/>
-                    <DataGridTextColumn Header="Zdroj" Binding="{Binding DiskText}" Width="114"/>
-                    <DataGridTextColumn Header="Cesta k souboru" Binding="{Binding File}" Width="*" MinWidth="270"/>
-                    <DataGridTextColumn Header="První zápis" Binding="{Binding FirstWriteText}" SortMemberPath="FirstWrite" Width="114"/>
-                    <DataGridTextColumn Header="Poslední zápis" Binding="{Binding LastWriteText}" SortMemberPath="LastWrite" Width="120"/>
-                    <DataGridTextColumn Header="Čtení" Binding="{Binding ReadText}" SortMemberPath="Read" Width="108"/>
-                    <DataGridTextColumn Header="Zápis" Binding="{Binding WrittenText}" SortMemberPath="Written" Width="108" Foreground="#FFB467"/>
-                    <DataGridTextColumn Header="Počet" Binding="{Binding Count}" Width="63"/>
+                    <DataGridTextColumn Header="{local:Loc Dialogs.Process}" Binding="{Binding Name}" Width="126"/>
+                    <DataGridTextColumn Header="{local:Loc Dialogs.Pid}" Binding="{Binding PidText}" Width="64"/>
+                    <DataGridTextColumn Header="{local:Loc Dialogs.Source}" Binding="{Binding DiskText}" Width="114"/>
+                    <DataGridTextColumn Header="{local:Loc Dialogs.FilePath}" Binding="{Binding File}" Width="*" MinWidth="270"/>
+                    <DataGridTextColumn Header="{local:Loc Dialogs.FirstWrite}" Binding="{Binding FirstWriteText}" SortMemberPath="FirstWrite" Width="114"/>
+                    <DataGridTextColumn Header="{local:Loc Dialogs.LastWrite}" Binding="{Binding LastWriteText}" SortMemberPath="LastWrite" Width="120"/>
+                    <DataGridTextColumn Header="{local:Loc Dialogs.Read}" Binding="{Binding ReadText}" SortMemberPath="Read" Width="108"/>
+                    <DataGridTextColumn Header="{local:Loc Dialogs.Write}" Binding="{Binding WrittenText}" SortMemberPath="Written" Width="108" Foreground="#FFB467"/>
+                    <DataGridTextColumn Header="{local:Loc Dialogs.Count}" Binding="{Binding Count}" Width="63"/>
                 </DataGrid.Columns>
             </DataGrid>
-            <TextBlock x:Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Ve výběru nejsou dostupné události."/>
+            <TextBlock x:Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{local:Loc Dialogs.NoEvents}"/>
         </Grid>
     </DockPanel>
 </Window>

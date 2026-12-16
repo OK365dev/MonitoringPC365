@@ -2,10 +2,10 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:MonitoringPC365"
-    Title="MonitoringPC365" Width="1140" Height="790" MinWidth="970" MinHeight="650"
+    Title="{local:Loc Main.Title}" Width="1140" Height="790" MinWidth="970" MinHeight="650"
     Icon="/MonitoringPC365;component/Assets/MonitoringPC365.ico"
     WindowStartupLocation="CenterScreen" Background="#0C121C" Foreground="#F1F5FC"
-    FontFamily="Segoe UI" FontSize="14" Language="cs-CZ" UseLayoutRounding="True">
+    FontFamily="Segoe UI" FontSize="14" Language="{x:Static local:UiText.XamlLanguage}" UseLayoutRounding="True">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="VisibleWhenChecked"/>
         <SolidColorBrush x:Key="Muted" Color="#A8B8CF"/>
@@ -77,8 +77,8 @@
         </Grid.RowDefinitions>
         <DockPanel Margin="0,0,0,8">
             <Button x:Name="About" DockPanel.Dock="Right" Click="ShowAbout" Margin="10,0,0,0"
-                    Width="36" Height="36" Cursor="Hand" ToolTip="O aplikaci"
-                    AutomationProperties.Name="O aplikaci">
+                    Width="36" Height="36" Cursor="Hand" ToolTip="{local:Loc Main.About}"
+                    AutomationProperties.Name="{local:Loc Main.About}">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="InfoBox" CornerRadius="8" Background="#141E2D">
@@ -98,31 +98,31 @@
             </Button>
             <Border DockPanel.Dock="Right" Background="#141E2D" CornerRadius="8" Padding="3">
                 <StackPanel Orientation="Horizontal" RadioButton.Checked="RangeChanged">
-                    <RadioButton Content="1 min" Tag="1" IsChecked="True"/>
-                    <RadioButton Content="5 min" Tag="5"/>
-                    <RadioButton Content="60 min" Tag="60"/>
+                    <RadioButton Content="{local:Loc Main.OneMinute}" Tag="1" IsChecked="True"/>
+                    <RadioButton Content="{local:Loc Main.FiveMinutes}" Tag="5"/>
+                    <RadioButton Content="{local:Loc Main.Hour}" Tag="60"/>
                 </StackPanel>
             </Border>
             <Button x:Name="Pause" DockPanel.Dock="Right" Click="TogglePause" IsEnabled="False"
                     Width="135" Margin="0,2,14,2" Background="#70E5CB" Foreground="#10252D"
                     BorderThickness="0" FontWeight="SemiBold" Cursor="Hand"
-                    Content="Pozastavit" ToolTip="Zastaví aktualizaci zobrazení. Sběr pokračuje."/>
+                    Content="{local:Loc Main.Pause}" ToolTip="{local:Loc Main.PauseHint}"/>
             <Button x:Name="Etw" DockPanel.Dock="Right" Click="ToggleEtw" Margin="0,2,10,2" Padding="12,0"
                     Background="#254B58" Foreground="#A1F4DC" BorderThickness="0" Cursor="Hand"
-                    Content="Spustit ETW" ToolTip="Spustí podrobné měření souborů a disků přes pomocníka s oprávněním správce."/>
+                    Content="{local:Loc Main.StartEtw}" ToolTip="{local:Loc Main.StartEtwHint}"/>
             <Image DockPanel.Dock="Left" Width="40" Height="40" RenderOptions.BitmapScalingMode="HighQuality"
                    Source="/MonitoringPC365;component/Assets/Logo.png"/>
-            <TextBlock DockPanel.Dock="Left" Text="MonitoringPC365" Margin="12,0,18,0" FontSize="23" FontWeight="SemiBold"/>
-            <TextBlock x:Name="Status" Foreground="{StaticResource Muted}" Text="Spouštím měření…" TextTrimming="CharacterEllipsis"/>
+            <TextBlock DockPanel.Dock="Left" Text="{local:Loc Main.Title}" Margin="12,0,18,0" FontSize="23" FontWeight="SemiBold"/>
+            <TextBlock x:Name="Status" Foreground="{StaticResource Muted}" Text="{local:Loc Main.Starting}" TextTrimming="CharacterEllipsis"/>
         </DockPanel>
         <DockPanel Grid.Row="1" Margin="0,0,0,10">
             <StackPanel Orientation="Horizontal">
-                <RadioButton x:Name="OverviewTab" Content="Přehled" IsChecked="True"/>
-                <RadioButton x:Name="MemoryTab" Content="Paměť"/>
-                <RadioButton x:Name="ClipboardTab" Content="Schránka"/>
+                <RadioButton x:Name="OverviewTab" Content="{local:Loc Main.Overview}" IsChecked="True"/>
+                <RadioButton x:Name="MemoryTab" Content="{local:Loc Main.Memory}"/>
+                <RadioButton x:Name="ClipboardTab" Content="{local:Loc Main.Clipboard}"/>
             </StackPanel>
             <Button x:Name="Live" Click="BackToLive" Visibility="Collapsed" HorizontalAlignment="Left"
-                    Padding="10,4" Margin="16,0,0,0" Content="Zpět naživo" Foreground="#10252D" Background="#70E5CB" BorderThickness="0"/>
+                    Padding="10,4" Margin="16,0,0,0" Content="{local:Loc Main.LiveButton}" Foreground="#10252D" Background="#70E5CB" BorderThickness="0"/>
         </DockPanel>
         <Grid Grid.Row="2" Margin="0,0,0,16"
               Visibility="{Binding IsChecked, ElementName=OverviewTab, Converter={StaticResource VisibleWhenChecked}}">
@@ -139,30 +139,30 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <DockPanel>
-                        <TextBlock Text="Diskový provoz" FontSize="19" FontWeight="SemiBold"/>
+                        <TextBlock Text="{local:Loc Main.Traffic}" FontSize="19" FontWeight="SemiBold"/>
                         <ComboBox x:Name="DiskPicker" Margin="14,0,0,0" Width="186" Padding="6,3"
-                                  AutomationProperties.Name="Fyzický disk" SelectionChanged="DiskChanged"
+                                  AutomationProperties.Name="{local:Loc Main.DiskPicker}" SelectionChanged="DiskChanged"
                                   DisplayMemberPath="Label" SelectedValuePath="Name"/>
                         <TextBlock x:Name="DiskTime" HorizontalAlignment="Right" Foreground="{StaticResource Muted}"/>
                     </DockPanel>
                     <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,6">
                         <Ellipse Width="9" Height="9" Fill="#5EE7C6"/>
-                        <TextBlock Text="Čtení" Margin="7,0,10,0"/>
+                        <TextBlock Text="{local:Loc Main.Read}" Margin="7,0,10,0"/>
                         <TextBlock x:Name="Reads" Text="—" FontSize="20" FontWeight="SemiBold" Foreground="#5EE7C6" MinWidth="158"/>
                         <Ellipse Width="9" Height="9" Fill="#FFB467"/>
-                        <TextBlock Text="Zápis" Margin="7,0,10,0"/>
+                        <TextBlock Text="{local:Loc Main.Write}" Margin="7,0,10,0"/>
                         <TextBlock x:Name="Writes" Text="—" FontSize="20" FontWeight="SemiBold" Foreground="#FFB467"/>
                     </StackPanel>
                     <local:TrendChart x:Name="Disk" Grid.Row="2" Cursor="Cross" Focusable="True"
-                        AutomationProperties.Name="Časový výběr diskového provozu"
-                        ToolTip="Kliknutím vyberete snímek, tažením interval. Šipkami změníte čas, Esc obnoví živý přehled."/>
+                        AutomationProperties.Name="{local:Loc Main.DiskChart}"
+                        ToolTip="{local:Loc Main.DiskChartHint}"/>
                     <DockPanel Grid.Row="3" Margin="0,6,0,0">
-                    <Button DockPanel.Dock="Right" x:Name="OpenFiles" Content="Soubory ETW" Click="ShowFiles" IsEnabled="False"
+                    <Button DockPanel.Dock="Right" x:Name="OpenFiles" Content="{local:Loc Main.Files}" Click="ShowFiles" IsEnabled="False"
                             Background="#254B58" Foreground="White" BorderThickness="0" Padding="10,4" Cursor="Hand"/>
                     <UniformGrid Rows="1" TextElement.FontSize="13">
-                        <TextBlock x:Name="Activity" ToolTip="Podíl času, kdy disk pracoval. U všech disků jde o průměr."/>
-                        <TextBlock x:Name="Operations" ToolTip="Počet diskových operací za sekundu."/>
-                        <TextBlock x:Name="Latency" ToolTip="Průměrná doba jedné diskové operace."/>
+                        <TextBlock x:Name="Activity" ToolTip="{local:Loc Main.ActivityHint}"/>
+                        <TextBlock x:Name="Operations" ToolTip="{local:Loc Main.OperationsHint}"/>
+                        <TextBlock x:Name="Latency" ToolTip="{local:Loc Main.LatencyHint}"/>
                     </UniformGrid>
                     </DockPanel>
                 </Grid>
@@ -171,7 +171,7 @@
                 <Border Style="{StaticResource Panel}" Margin="0,0,0,7">
                     <DockPanel>
                         <DockPanel DockPanel.Dock="Top">
-                            <TextBlock Text="Procesor" FontWeight="SemiBold" FontSize="16"/>
+                            <TextBlock Text="{local:Loc Main.Processor}" FontWeight="SemiBold" FontSize="16"/>
                             <TextBlock x:Name="CpuText" Text="—" FontSize="22" HorizontalAlignment="Right" Foreground="#83BBFF"/>
                         </DockPanel>
                         <local:TrendChart x:Name="Cpu" Margin="0,9,0,0"/>
@@ -180,7 +180,7 @@
                 <Border Style="{StaticResource Panel}" Margin="0,7,0,0">
                     <DockPanel>
                         <DockPanel DockPanel.Dock="Top">
-                            <TextBlock Text="Paměť RAM" FontWeight="SemiBold" FontSize="16"/>
+                            <TextBlock Text="{local:Loc Main.PhysicalMemory}" FontWeight="SemiBold" FontSize="16"/>
                             <TextBlock x:Name="RamText" Text="—" FontSize="22" HorizontalAlignment="Right" Foreground="#C3A6FF"/>
                         </DockPanel>
                         <local:TrendChart x:Name="Ram" Margin="0,9,0,0"/>
@@ -196,8 +196,8 @@
                         <Grid Width="193">
                             <TextBox x:Name="Search" Padding="8,4" TextChanged="FiltersChanged" MaxLength="260"
                                      Background="#0C121C" BorderBrush="#425875" Foreground="#F1F5FC"
-                                     VerticalContentAlignment="Center" AutomationProperties.Name="Název procesu nebo PID"/>
-                            <TextBlock Text="Hledat název nebo PID" Foreground="{StaticResource Muted}" Margin="10,0" IsHitTestVisible="False">
+                                     VerticalContentAlignment="Center" AutomationProperties.Name="{local:Loc Main.Search}"/>
+                            <TextBlock Text="{local:Loc Main.SearchHint}" Foreground="{StaticResource Muted}" Margin="10,0" IsHitTestVisible="False">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="Visibility" Value="Collapsed"/>
@@ -212,17 +212,17 @@
                             </TextBlock>
                         </Grid>
                         <ComboBox x:Name="Filter" Width="145" Margin="8,0" SelectedIndex="0"
-                                  AutomationProperties.Name="Aktivita procesu" SelectionChanged="FiltersChanged">
-                            <ComboBoxItem Content="Všechny procesy" Tag="All"/>
-                            <ComboBoxItem Content="Aktivní I/O" Tag="Io"/>
-                            <ComboBoxItem Content="Čtou" Tag="Reading"/>
-                            <ComboBoxItem Content="Zapisují" Tag="Writing"/>
-                            <ComboBoxItem Content="Využívají CPU" Tag="Cpu"/>
+                                  AutomationProperties.Name="{local:Loc Main.Filter}" SelectionChanged="FiltersChanged">
+                            <ComboBoxItem Content="{local:Loc Main.AllProcesses}" Tag="All"/>
+                            <ComboBoxItem Content="{local:Loc Main.ActiveIo}" Tag="Io"/>
+                            <ComboBoxItem Content="{local:Loc Main.Reading}" Tag="Reading"/>
+                            <ComboBoxItem Content="{local:Loc Main.Writing}" Tag="Writing"/>
+                            <ComboBoxItem Content="{local:Loc Main.UsingCpu}" Tag="Cpu"/>
                         </ComboBox>
-                        <Button Content="Vymazat" Click="ClearFilters" Padding="9,4" Background="#26394F"
+                        <Button Content="{local:Loc Main.Clear}" Click="ClearFilters" Padding="9,4" Background="#26394F"
                                 Foreground="White" BorderThickness="0" Cursor="Hand"/>
                     </StackPanel>
-                    <TextBlock DockPanel.Dock="Left" Text="Procesy celého PC" FontSize="19" FontWeight="SemiBold"/>
+                    <TextBlock DockPanel.Dock="Left" Text="{local:Loc Main.Processes}" FontSize="19" FontWeight="SemiBold"/>
                     <TextBlock DockPanel.Dock="Left" x:Name="ProcessTime" Margin="12,0,0,0" Foreground="{StaticResource Muted}"/>
                 </DockPanel>
                 <Grid DockPanel.Dock="Top" x:Name="Headers" Margin="0,0,17,0" Height="32" Button.Click="SortChanged" TextElement.FontSize="13">
@@ -233,13 +233,13 @@
                         <ColumnDefinition Width="*"/><ColumnDefinition Width="76"/><ColumnDefinition Width="83"/>
                         <ColumnDefinition Width="117"/><ColumnDefinition Width="123"/><ColumnDefinition Width="123"/><ColumnDefinition Width="123"/>
                     </Grid.ColumnDefinitions>
-                    <Button Tag="Name" Content="Proces" HorizontalContentAlignment="Left"/>
-                    <Button Tag="Pid" Content="PID" Grid.Column="1"/>
-                    <Button Tag="Cpu" Content="CPU" Grid.Column="2"/>
-                    <Button Tag="Ram" Content="RAM" Grid.Column="3"/>
-                    <Button Tag="Read" Content="Čtení I/O" Grid.Column="4"/>
-                    <Button Tag="Write" Content="Zápis I/O" Grid.Column="5"/>
-                    <Button Tag="Io" Content="I/O celkem" Grid.Column="6"/>
+                    <Button Tag="Name" Content="{local:Loc Main.Process}" HorizontalContentAlignment="Left"/>
+                    <Button Tag="Pid" Content="{local:Loc Main.Pid}" Grid.Column="1"/>
+                    <Button Tag="Cpu" Content="{local:Loc Main.Cpu}" Grid.Column="2"/>
+                    <Button Tag="Ram" Content="{local:Loc Main.Ram}" Grid.Column="3"/>
+                    <Button Tag="Read" Content="{local:Loc Main.IoRead}" Grid.Column="4"/>
+                    <Button Tag="Write" Content="{local:Loc Main.IoWrite}" Grid.Column="5"/>
+                    <Button Tag="Io" Content="{local:Loc Main.IoTotal}" Grid.Column="6"/>
                 </Grid>
                 <Grid>
                     <ListBox x:Name="Rows" Background="Transparent" Foreground="#F1F5FC" BorderThickness="0"
@@ -287,7 +287,7 @@
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
-                    <TextBlock x:Name="NoMatches" Text="Žádný proces neodpovídá výběru." HorizontalAlignment="Center"
+                    <TextBlock x:Name="NoMatches" Text="{local:Loc Main.NoMatches}" HorizontalAlignment="Center"
                                Foreground="{StaticResource Muted}" Visibility="Collapsed"/>
                 </Grid>
             </DockPanel>
@@ -295,19 +295,19 @@
         <DockPanel Grid.Row="4" Margin="0,10,0,0" TextElement.FontSize="13" TextElement.Foreground="{StaticResource Muted}"
                    Visibility="{Binding IsChecked, ElementName=OverviewTab, Converter={StaticResource VisibleWhenChecked}}">
             <TextBlock DockPanel.Dock="Right" x:Name="Coverage"/>
-            <TextBlock Text="Kliknutím otevřete detail procesu. I/O zahrnuje i síť a zařízení."/>
+            <TextBlock Text="{local:Loc Main.ProcessHint}"/>
         </DockPanel>
         <Border Grid.Row="2" Grid.RowSpan="3" Style="{StaticResource Panel}"
                 Visibility="{Binding IsChecked, ElementName=ClipboardTab, Converter={StaticResource VisibleWhenChecked}}">
             <StackPanel MaxWidth="580" HorizontalAlignment="Left">
-                <TextBlock Text="Aktuální obsah schránky" FontSize="19" FontWeight="SemiBold"/>
+                <TextBlock Text="{local:Loc Main.ClipboardTitle}" FontSize="19" FontWeight="SemiBold"/>
                 <TextBlock Margin="0,10,0,18" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
-                           Text="Schránku načteme jen po stisknutí tlačítka, i při prohlížení historie. Zobrazíme až 4 096 jednotek UTF-16 prostého textu. U ostatních formátů uvedeme jen jejich typ."/>
-                <Button x:Name="ShowClipboardButton" Click="ShowClipboard" Content="Zobrazit obsah schránky"
+                           Text="{local:Loc Main.ClipboardHint}"/>
+                <Button x:Name="ShowClipboardButton" Click="ShowClipboard" Content="{local:Loc Main.ShowClipboard}"
                         HorizontalAlignment="Left" Padding="16,9" Background="#70E5CB" Foreground="#10252D"
                         BorderThickness="0" FontWeight="SemiBold" Cursor="Hand"/>
                 <TextBlock Margin="0,18,0,0" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
-                           Text="Náhled může obsahovat citlivé údaje. Po zavření ho aplikace zahodí. Obsah schránky zůstane beze změny."/>
+                           Text="{local:Loc Main.ClipboardPrivacy}"/>
             </StackPanel>
         </Border>
         <Grid Grid.Row="2" Grid.RowSpan="3"
@@ -319,39 +319,39 @@
             <Border Style="{StaticResource Panel}" Margin="0,0,0,16">
                 <DockPanel>
                     <DockPanel DockPanel.Dock="Top">
-                        <TextBlock Text="Využití fyzické paměti" FontSize="19" FontWeight="SemiBold"/>
+                        <TextBlock Text="{local:Loc Main.MemoryTitle}" FontSize="19" FontWeight="SemiBold"/>
                         <TextBlock Margin="12,0" Text="{Binding Text, ElementName=RamText}" Foreground="#C3A6FF" FontSize="20"/>
                         <TextBlock HorizontalAlignment="Right" Text="{Binding Text, ElementName=ProcessTime}" Foreground="{StaticResource Muted}"/>
                     </DockPanel>
                     <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="0,10,0,4">
                         <StackPanel>
-                            <TextBlock Text="Využitá RAM" Foreground="{StaticResource Muted}"/>
+                            <TextBlock Text="{local:Loc Main.UsedRam}" Foreground="{StaticResource Muted}"/>
                             <TextBlock x:Name="UsedMemory" Text="—" FontSize="19" Foreground="#C3A6FF"/>
                         </StackPanel>
-                        <StackPanel ToolTip="Windows může tuto paměť ihned využít bez předchozího zápisu na disk.">
-                            <TextBlock Text="Dostupná RAM" Foreground="{StaticResource Muted}"/>
+                        <StackPanel ToolTip="{local:Loc Main.AvailableHint}">
+                            <TextBlock Text="{local:Loc Main.AvailableRam}" Foreground="{StaticResource Muted}"/>
                             <TextBlock x:Name="AvailableMemory" Text="—" FontSize="19"/>
                         </StackPanel>
                         <StackPanel>
-                            <TextBlock Text="Celková RAM" Foreground="{StaticResource Muted}"/>
+                            <TextBlock Text="{local:Loc Main.TotalRam}" Foreground="{StaticResource Muted}"/>
                             <TextBlock x:Name="TotalMemory" Text="—" FontSize="19"/>
                         </StackPanel>
-                        <StackPanel ToolTip="Rezidentní část systémové souborové cache ve využité RAM. Nezahrnuje všechny soubory mapované do paměti.">
-                            <TextBlock Text="Souborová cache v RAM" Foreground="{StaticResource Muted}"/>
+                        <StackPanel ToolTip="{local:Loc Main.CacheHint}">
+                            <TextBlock Text="{local:Loc Main.Cache}" Foreground="{StaticResource Muted}"/>
                             <TextBlock x:Name="ResidentCache" Text="—" FontSize="19" Foreground="#5EE7C6"/>
                         </StackPanel>
-                        <StackPanel ToolTip="Standby je součást dostupné RAM. Windows může tyto stránky znovu využít bez zápisu na disk. Mohou obsahovat i jiná data než soubory.">
-                            <TextBlock Text="Pohotovostní (standby)" Foreground="{StaticResource Muted}"/>
+                        <StackPanel ToolTip="{local:Loc Main.StandbyHint}">
+                            <TextBlock Text="{local:Loc Main.Standby}" Foreground="{StaticResource Muted}"/>
                             <TextBlock x:Name="StandbyMemory" Text="—" FontSize="19" Foreground="#FFB467"/>
                         </StackPanel>
                     </UniformGrid>
                     <TextBlock DockPanel.Dock="Bottom" Foreground="{StaticResource Muted}" TextWrapping="Wrap"
-                        Text="Cache je součástí využité RAM. Standby patří do dostupné RAM a systém ji může znovu využít. Hodnoty nesčítejte."/>
-                    <UniformGrid Rows="1" ToolTip="Kliknutím vyberete snímek. Při tažení se zobrazí hodnoty na konci intervalu. Šipky změní čas, Esc obnoví živý přehled.">
+                        Text="{local:Loc Main.MemoryHint}"/>
+                    <UniformGrid Rows="1" ToolTip="{local:Loc Main.MemoryChartHint}">
                         <local:TrendChart x:Name="MemoryHistory" Cursor="Cross" Focusable="True"
-                            AutomationProperties.Name="Vývoj využití fyzické paměti v procentech"/>
+                            AutomationProperties.Name="{local:Loc Main.MemoryChart}"/>
                         <local:TrendChart x:Name="CacheHistory" Cursor="Cross" Focusable="True" Margin="12,0,0,0"
-                            AutomationProperties.Name="Vývoj rezidentní souborové cache a standby v paměti"/>
+                            AutomationProperties.Name="{local:Loc Main.CacheChart}"/>
                     </UniformGrid>
                 </DockPanel>
             </Border>
@@ -362,9 +362,9 @@
                 </Grid.ColumnDefinitions>
                 <Border Style="{StaticResource Panel}" Margin="0,0,14,0">
                     <DockPanel>
-                        <TextBlock DockPanel.Dock="Top" Text="Největší pracovní sady procesů" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock DockPanel.Dock="Top" Text="{local:Loc Main.WorkingSets}" FontSize="18" FontWeight="SemiBold"/>
                         <TextBlock DockPanel.Dock="Bottom" Margin="0,6,0,0" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
-                                   Text="Pracovní sada zahrnuje i sdílené stránky. Stejná stránka se může započítat více procesům."/>
+                                   Text="{local:Loc Main.WorkingSetsHint}"/>
                         <TextBlock DockPanel.Dock="Top" x:Name="MemoryCoverage" Margin="0,4,0,8" Foreground="{StaticResource Muted}"/>
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <ItemsControl x:Name="WorkingSets">
@@ -383,11 +383,11 @@
                 </Border>
                 <Border Grid.Column="1" Style="{StaticResource Panel}">
                     <StackPanel>
-                        <TextBlock Text="Potvrzená paměť (commit)" FontSize="18" FontWeight="SemiBold"/>
-                        <TextBlock Text="Potvrzeno / aktuální limit" Margin="0,12,0,2" Foreground="{StaticResource Muted}"/>
+                        <TextBlock Text="{local:Loc Main.Commit}" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock Text="{local:Loc Main.CommitLimit}" Margin="0,12,0,2" Foreground="{StaticResource Muted}"/>
                         <TextBlock x:Name="CommitMemory" Text="— / —" FontSize="19" Foreground="#83BBFF" TextWrapping="Wrap"/>
                         <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
-                                   Text="Windows pro tuto paměť zaručuje místo v RAM nebo ve stránkovacím souboru. Část zatím nemusí být v RAM."/>
+                                   Text="{local:Loc Main.CommitHint}"/>
                     </StackPanel>
                 </Border>
             </Grid>

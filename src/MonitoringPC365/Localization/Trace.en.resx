@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Trace.viewer.kind.frontend" xml:space="preserve"><value>Frontend</value></data>
+  <data name="Trace.viewer.kind.backend" xml:space="preserve"><value>Backend</value></data>
+  <data name="Trace.viewer.kind.database" xml:space="preserve"><value>Database</value></data>
+  <data name="Trace.viewer.kind.cloud" xml:space="preserve"><value>Cloud</value></data>
+  <data name="Trace.viewer.kind.security" xml:space="preserve"><value>Security</value></data>
+  <data name="Trace.viewer.kind.messagebus" xml:space="preserve"><value>Message bus</value></data>
+  <data name="Trace.viewer.kind.external" xml:space="preserve"><value>External</value></data>
+  <data name="Trace.viewer.kind.neutral" xml:space="preserve"><value>Neutral</value></data>
+  <data name="Trace.viewer.kind.node" xml:space="preserve"><value>Node</value></data>
+  <data name="Trace.viewer.kind.start" xml:space="preserve"><value>Start</value></data>
+  <data name="Trace.viewer.kind.active" xml:space="preserve"><value>Active</value></data>
+  <data name="Trace.viewer.kind.waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Trace.viewer.kind.decision" xml:space="preserve"><value>Decision</value></data>
+  <data name="Trace.viewer.kind.success" xml:space="preserve"><value>Success</value></data>
+  <data name="Trace.viewer.kind.failure" xml:space="preserve"><value>Failure</value></data>
+  <data name="Trace.viewer.toolbar.actions" xml:space="preserve"><value>Diagram actions</value></data>
+  <data name="Trace.viewer.diagnosis.button" xml:space="preserve"><value>Code Analysis</value></data>
+  <data name="Trace.viewer.diagnosis.title" xml:space="preserve"><value>Architecture Diagnosis</value></data>
+  <data name="Trace.viewer.diagnosis.local" xml:space="preserve"><value>Built into Archify, runs locally</value></data>
+  <data name="Trace.viewer.diagnosis.starMapTitle" xml:space="preserve"><value>Radial star map</value></data>
+  <data name="Trace.viewer.diagnosis.starMap" xml:space="preserve"><value>Explore dependencies across files and functions in a radial star map.</value></data>
+  <data name="Trace.viewer.diagnosis.modelTitle" xml:space="preserve"><value>Rotatable 3D model</value></data>
+  <data name="Trace.viewer.diagnosis.model" xml:space="preserve"><value>Rotate a 3D model to see how modules connect.</value></data>
+  <data name="Trace.viewer.diagnosis.countsTitle" xml:space="preserve"><value>Issues per component</value></data>
+  <data name="Trace.viewer.diagnosis.counts" xml:space="preserve"><value>See issue counts on each component in this diagram, including the most crowded areas, dependency cycles, and dependencies the diagram doesn’t show.</value></data>
+  <data name="Trace.viewer.diagnosis.findingsTitle" xml:space="preserve"><value>Source and AI fixes</value></data>
+  <data name="Trace.viewer.diagnosis.findings" xml:space="preserve"><value>Open the source behind each finding and hand it to an AI as a fix task.</value></data>
+  <data name="Trace.viewer.diagnosis.ask" xml:space="preserve"><value>Ask your AI assistant:</value></data>
+  <data name="Trace.viewer.diagnosis.prompt" xml:space="preserve"><value>Use Archify to create an architecture diagram for this project and start Architecture Diagnosis.</value></data>
+  <data name="Trace.viewer.diagnosis.copy" xml:space="preserve"><value>Copy prompt</value></data>
+  <data name="Trace.viewer.theme.toggle.title" xml:space="preserve"><value>Toggle theme (T)</value></data>
+  <data name="Trace.viewer.theme.toggle" xml:space="preserve"><value>Toggle color theme</value></data>
+  <data name="Trace.viewer.theme.dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Trace.viewer.theme.light" xml:space="preserve"><value>Light</value></data>
+  <data name="Trace.viewer.preset.choose.title" xml:space="preserve"><value>Choose visual style (S cycles)</value></data>
+  <data name="Trace.viewer.preset.choose" xml:space="preserve"><value>Choose visual style</value></data>
+  <data name="Trace.viewer.preset.style" xml:space="preserve"><value>Style</value></data>
+  <data name="Trace.viewer.preset.menu" xml:space="preserve"><value>Visual style</value></data>
+  <data name="Trace.viewer.preset.identity" xml:space="preserve"><value>Visual identity</value></data>
+  <data name="Trace.viewer.preset.cycles" xml:space="preserve"><value>to cycle</value></data>
+  <data name="Trace.viewer.preset.classic" xml:space="preserve"><value>Classic</value></data>
+  <data name="Trace.viewer.preset.classic.short" xml:space="preserve"><value>Classic</value></data>
+  <data name="Trace.viewer.preset.classic.hint" xml:space="preserve"><value>Stable technical default</value></data>
+  <data name="Trace.viewer.preset.flow" xml:space="preserve"><value>Signal Flow</value></data>
+  <data name="Trace.viewer.preset.flow.short" xml:space="preserve"><value>Flow</value></data>
+  <data name="Trace.viewer.preset.flow.hint" xml:space="preserve"><value>Motion-forward presentation</value></data>
+  <data name="Trace.viewer.preset.blueprint" xml:space="preserve"><value>Blueprint</value></data>
+  <data name="Trace.viewer.preset.blueprint.hint" xml:space="preserve"><value>Engineering review</value></data>
+  <data name="Trace.viewer.preset.editorial" xml:space="preserve"><value>Editorial</value></data>
+  <data name="Trace.viewer.preset.editorial.hint" xml:space="preserve"><value>Publication and launch notes</value></data>
+  <data name="Trace.viewer.preset.badge.signalFlow" xml:space="preserve"><value>SIGNAL FLOW</value></data>
+  <data name="Trace.viewer.preset.badge.blueprint" xml:space="preserve"><value>BLUEPRINT / REV 01</value></data>
+  <data name="Trace.viewer.preset.badge.editorial" xml:space="preserve"><value>EDITORIAL / FIELD NOTE</value></data>
+  <data name="Trace.viewer.preset.badge.editorialPlate" xml:space="preserve"><value>ARCHIFY / PLATE 04</value></data>
+  <data name="Trace.viewer.preset.current" xml:space="preserve"><value>Visual style: {style}. Choose visual style</value></data>
+  <data name="Trace.viewer.motion.live" xml:space="preserve"><value>Live</value></data>
+  <data name="Trace.viewer.motion.still" xml:space="preserve"><value>Still</value></data>
+  <data name="Trace.viewer.motion.pause" xml:space="preserve"><value>Pause motion</value></data>
+  <data name="Trace.viewer.motion.resume" xml:space="preserve"><value>Resume motion</value></data>
+  <data name="Trace.viewer.motion.reduced" xml:space="preserve"><value>Motion paused by reduced-motion preference</value></data>
+  <data name="Trace.viewer.motion.hidden" xml:space="preserve"><value>Motion paused while this page is hidden</value></data>
+  <data name="Trace.viewer.motion.yielding" xml:space="preserve"><value>Pause motion; currently yielding to {owner}</value></data>
+  <data name="Trace.viewer.motion.yielding.title" xml:space="preserve"><value>Live preview enabled · yielding to {owner}</value></data>
+  <data name="Trace.viewer.owner.route" xml:space="preserve"><value>Route Probe</value></data>
+  <data name="Trace.viewer.owner.lens" xml:space="preserve"><value>Semantic Lens</value></data>
+  <data name="Trace.viewer.owner.relationship" xml:space="preserve"><value>Relationship Preview</value></data>
+  <data name="Trace.viewer.owner.intent" xml:space="preserve"><value>Intent Trace</value></data>
+  <data name="Trace.viewer.owner.focus" xml:space="preserve"><value>semantic focus</value></data>
+  <data name="Trace.viewer.owner.legend" xml:space="preserve"><value>legend preview</value></data>
+  <data name="Trace.viewer.owner.reader" xml:space="preserve"><value>reader interaction</value></data>
+  <data name="Trace.viewer.present.enter" xml:space="preserve"><value>Enter presentation stage</value></data>
+  <data name="Trace.viewer.present.enter.title" xml:space="preserve"><value>Presentation stage (F)</value></data>
+  <data name="Trace.viewer.present.exit" xml:space="preserve"><value>Exit presentation stage</value></data>
+  <data name="Trace.viewer.present.exit.title" xml:space="preserve"><value>Exit presentation stage (F or Escape)</value></data>
+  <data name="Trace.viewer.present.present" xml:space="preserve"><value>Present</value></data>
+  <data name="Trace.viewer.present.exit.label" xml:space="preserve"><value>Exit</value></data>
+  <data name="Trace.viewer.export.button" xml:space="preserve"><value>Export</value></data>
+  <data name="Trace.viewer.export.button.title" xml:space="preserve"><value>Export diagram (E)</value></data>
+  <data name="Trace.viewer.export.diagram" xml:space="preserve"><value>Export diagram</value></data>
+  <data name="Trace.viewer.export.menu" xml:space="preserve"><value>Export</value></data>
+  <data name="Trace.viewer.export.subtitle" xml:space="preserve"><value>Portable, clean outputs</value></data>
+  <data name="Trace.viewer.export.share" xml:space="preserve"><value>Share</value></data>
+  <data name="Trace.viewer.export.shareCard" xml:space="preserve"><value>Share Card</value></data>
+  <data name="Trace.viewer.export.routeShareCard" xml:space="preserve"><value>Route Share Card</value></data>
+  <data name="Trace.viewer.export.reachShareCard" xml:space="preserve"><value>Reach Share Card</value></data>
+  <data name="Trace.viewer.export.copyDiagram" xml:space="preserve"><value>Copy diagram</value></data>
+  <data name="Trace.viewer.export.clipboardPng" xml:space="preserve"><value>PNG to clipboard</value></data>
+  <data name="Trace.viewer.export.raster" xml:space="preserve"><value>Raster images</value></data>
+  <data name="Trace.viewer.export.image" xml:space="preserve"><value>Image</value></data>
+  <data name="Trace.viewer.export.lossless" xml:space="preserve"><value>Lossless image</value></data>
+  <data name="Trace.viewer.export.compact" xml:space="preserve"><value>Compact image</value></data>
+  <data name="Trace.viewer.export.modern" xml:space="preserve"><value>Modern image</value></data>
+  <data name="Trace.viewer.export.vectorMotion" xml:space="preserve"><value>Vector and motion</value></data>
+  <data name="Trace.viewer.export.vectorMotion.heading" xml:space="preserve"><value>Vector &amp; motion</value></data>
+  <data name="Trace.viewer.export.editable" xml:space="preserve"><value>Editable vector</value></data>
+  <data name="Trace.viewer.export.svg.auto" xml:space="preserve"><value>SVG · Auto</value></data>
+  <data name="Trace.viewer.export.svg.auto.hint" xml:space="preserve"><value>Matches host theme</value></data>
+  <data name="Trace.viewer.export.svg.light" xml:space="preserve"><value>SVG · Light</value></data>
+  <data name="Trace.viewer.export.svg.light.hint" xml:space="preserve"><value>Always light</value></data>
+  <data name="Trace.viewer.export.svg.dark" xml:space="preserve"><value>SVG · Dark</value></data>
+  <data name="Trace.viewer.export.svg.dark.hint" xml:space="preserve"><value>Always dark</value></data>
+  <data name="Trace.viewer.export.motion6s" xml:space="preserve"><value>6s motion</value></data>
+  <data name="Trace.viewer.export.unsupported" xml:space="preserve"><value>Not supported by this browser</value></data>
+  <data name="Trace.viewer.export.clipboardUnsupported" xml:space="preserve"><value>Clipboard image write not supported by this browser</value></data>
+  <data name="Trace.viewer.export.clipboardUnsupported.short" xml:space="preserve"><value>Clipboard image write not supported in this browser.</value></data>
+  <data name="Trace.viewer.export.motionUnavailable" xml:space="preserve"><value>Motion capture unavailable in this browser</value></data>
+  <data name="Trace.viewer.export.webmUnavailable" xml:space="preserve"><value>WebM unavailable in this browser</value></data>
+  <data name="Trace.viewer.export.failed" xml:space="preserve"><value>Export failed: {message}</value></data>
+  <data name="Trace.viewer.export.unknownVariant" xml:space="preserve"><value>Unknown Share Card variant: {variant}</value></data>
+  <data name="Trace.viewer.export.routeRequired" xml:space="preserve"><value>Trace a route before exporting a Route Share Card</value></data>
+  <data name="Trace.viewer.export.reachRequired" xml:space="preserve"><value>Trace authored reach before exporting a Reach Share Card</value></data>
+  <data name="Trace.viewer.export.unknown" xml:space="preserve"><value>unknown</value></data>
+  <data name="Trace.viewer.export.routeFailed" xml:space="preserve"><value>Route Share Card export failed: {message}</value></data>
+  <data name="Trace.viewer.export.reachFailed" xml:space="preserve"><value>Reach Share Card export failed: {message}</value></data>
+  <data name="Trace.viewer.export.copyFailed" xml:space="preserve"><value>Copy failed: {message}</value></data>
+  <data name="Trace.viewer.export.copiedPng" xml:space="preserve"><value>Copied PNG to clipboard</value></data>
+  <data name="Trace.viewer.export.downloadedRoute" xml:space="preserve"><value>Downloaded Route Share Card</value></data>
+  <data name="Trace.viewer.export.downloadedReach" xml:space="preserve"><value>Downloaded Reach Share Card</value></data>
+  <data name="Trace.viewer.export.downloadedWebm" xml:space="preserve"><value>Downloaded WebM</value></data>
+  <data name="Trace.viewer.export.recording" xml:space="preserve"><value>Recording 6 seconds of motion…</value></data>
+  <data name="Trace.viewer.export.card.routeSummary.one" xml:space="preserve"><value>Path: {source} → {target} · {count} step</value></data>
+  <data name="Trace.viewer.export.card.routeSummary.other" xml:space="preserve"><value>Path: {source} → {target} · {count} steps</value></data>
+  <data name="Trace.viewer.export.card.reachSummary" xml:space="preserve"><value>Authored {direction} from {origin} · {nodes} · {links} · max {hops}</value></data>
+  <data name="Trace.viewer.export.card.node.one" xml:space="preserve"><value>{count} node</value></data>
+  <data name="Trace.viewer.export.card.node.other" xml:space="preserve"><value>{count} nodes</value></data>
+  <data name="Trace.viewer.export.card.link.one" xml:space="preserve"><value>{count} link</value></data>
+  <data name="Trace.viewer.export.card.link.other" xml:space="preserve"><value>{count} links</value></data>
+  <data name="Trace.viewer.export.card.hop.one" xml:space="preserve"><value>{count} hop</value></data>
+  <data name="Trace.viewer.export.card.hop.other" xml:space="preserve"><value>{count} hops</value></data>
+  <data name="Trace.viewer.export.card.routeBadge" xml:space="preserve"><value>ARCHIFY · ROUTE · {hops}</value></data>
+  <data name="Trace.viewer.export.card.reachBadge" xml:space="preserve"><value>ARCHIFY · {direction} REACH</value></data>
+  <data name="Trace.viewer.export.direction.upstream" xml:space="preserve"><value>Upstream</value></data>
+  <data name="Trace.viewer.export.direction.downstream" xml:space="preserve"><value>Downstream</value></data>
+  <data name="Trace.viewer.export.error.canvasUnavailable" xml:space="preserve"><value>Canvas unavailable for {label}</value></data>
+  <data name="Trace.viewer.export.error.contextUnavailable" xml:space="preserve"><value>2D canvas context unavailable for {label}</value></data>
+  <data name="Trace.viewer.export.error.toBlobUnavailable" xml:space="preserve"><value>canvas.toBlob unavailable for {label}</value></data>
+  <data name="Trace.viewer.export.error.toBlobNull" xml:space="preserve"><value>canvas.toBlob returned no data for {label}</value></data>
+  <data name="Trace.viewer.export.error.variantsCombined" xml:space="preserve"><value>Share Card variants cannot be combined</value></data>
+  <data name="Trace.viewer.export.error.viewerState" xml:space="preserve"><value>Share Card export could not remove temporary viewer state</value></data>
+  <data name="Trace.viewer.export.error.routeState" xml:space="preserve"><value>Route Card export could not preserve the resolved route safely</value></data>
+  <data name="Trace.viewer.export.error.reachState" xml:space="preserve"><value>Reach Card export could not preserve authored reach safely</value></data>
+  <data name="Trace.viewer.export.error.webmRequirements" xml:space="preserve"><value>WebM motion export requires a trace animation and browser MediaRecorder support</value></data>
+  <data name="Trace.viewer.export.error.mediaRecorder" xml:space="preserve"><value>MediaRecorder failed</value></data>
+  <data name="Trace.viewer.export.error.emptyWebm" xml:space="preserve"><value>MediaRecorder produced an empty WebM</value></data>
+  <data name="Trace.viewer.export.error.webmBackground" xml:space="preserve"><value>SVG background could not be loaded for WebM export</value></data>
+  <data name="Trace.viewer.guide.title" xml:space="preserve"><value>Explore this system</value></data>
+  <data name="Trace.viewer.focus.selectedNodes" xml:space="preserve"><value>{count} selected nodes</value></data>
+  <data name="Trace.viewer.guide.eyebrow" xml:space="preserve"><value>Diagram guide</value></data>
+  <data name="Trace.viewer.guide.close" xml:space="preserve"><value>Close diagram guide</value></data>
+  <data name="Trace.viewer.guide.inspecting" xml:space="preserve"><value>Inspecting compiled semantics</value></data>
+  <data name="Trace.viewer.guide.actions" xml:space="preserve"><value>Diagram exploration actions</value></data>
+  <data name="Trace.viewer.guide.find" xml:space="preserve"><value>Find any node</value></data>
+  <data name="Trace.viewer.guide.find.hint" xml:space="preserve"><value>Search labels, responsibilities, kinds, and stable IDs.</value></data>
+  <data name="Trace.viewer.guide.route" xml:space="preserve"><value>Trace a route</value></data>
+  <data name="Trace.viewer.guide.route.aria" xml:space="preserve"><value>Trace a directed route</value></data>
+  <data name="Trace.viewer.guide.route.hint" xml:space="preserve"><value>Ask how two semantic nodes connect in authored direction.</value></data>
+  <data name="Trace.viewer.guide.map" xml:space="preserve"><value>See the whole system</value></data>
+  <data name="Trace.viewer.guide.map.hint" xml:space="preserve"><value>Open Semantic Radar with a live viewport and stable nodes.</value></data>
+  <data name="Trace.viewer.guide.lens" xml:space="preserve"><value>Compare semantic kinds</value></data>
+  <data name="Trace.viewer.guide.lens.hint" xml:space="preserve"><value>Count roles, reveal their traffic, and compare direct authored links.</value></data>
+  <data name="Trace.viewer.guide.present" xml:space="preserve"><value>Enter Presentation Stage</value></data>
+  <data name="Trace.viewer.guide.present.hint" xml:space="preserve"><value>Give the live diagram the viewport without changing export.</value></data>
+  <data name="Trace.viewer.guide.shortcuts" xml:space="preserve"><value>Additional keyboard shortcuts</value></data>
+  <data name="Trace.viewer.guide.shortcut.export" xml:space="preserve"><value>Export</value></data>
+  <data name="Trace.viewer.guide.shortcut.theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Trace.viewer.guide.shortcut.style" xml:space="preserve"><value>Style</value></data>
+  <data name="Trace.viewer.guide.shortcut.reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Trace.viewer.guide.shortcut.zoomIn" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="Trace.viewer.guide.shortcut.zoomOut" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="Trace.viewer.guide.shortcut.close" xml:space="preserve"><value>Close</value></data>
+  <data name="Trace.viewer.guide.credit" xml:space="preserve"><value>Find Archify useful? A star on GitHub helps</value></data>
+  <data name="Trace.viewer.guide.star" xml:space="preserve"><value>Star</value></data>
+  <data name="Trace.viewer.feedback.label" xml:space="preserve"><value>Feedback and support</value></data>
+  <data name="Trace.viewer.feedback.tagline" xml:space="preserve"><value>Turn anything you want to understand, plan, or share into an interactive visual.</value></data>
+  <data name="Trace.viewer.feedback.trigger" xml:space="preserve"><value>Feedback</value></data>
+  <data name="Trace.viewer.feedback.issue" xml:space="preserve"><value>Open an issue</value></data>
+  <data name="Trace.viewer.feedback.issueHint" xml:space="preserve"><value>Bug report or suggestion</value></data>
+  <data name="Trace.viewer.feedback.email" xml:space="preserve"><value>Send email</value></data>
+  <data name="Trace.viewer.feedback.copyEmail" xml:space="preserve"><value>Copy email address</value></data>
+  <data name="Trace.viewer.feedback.starPrompt" xml:space="preserve"><value>If Archify helped you</value></data>
+  <data name="Trace.viewer.feedback.star" xml:space="preserve"><value>Star</value></data>
+  <data name="Trace.viewer.feedback.starLabel" xml:space="preserve"><value>Star Archify on GitHub</value></data>
+  <data name="Trace.viewer.feedback.starTitle" xml:space="preserve"><value>Support Archify on GitHub</value></data>
+  <data name="Trace.viewer.feedback.starBody" xml:space="preserve"><value>Every star helps us keep building and sharing it openly.</value></data>
+  <data name="Trace.viewer.guide.facts" xml:space="preserve"><value>{nodes} · {relationships}</value></data>
+  <data name="Trace.viewer.guide.fact.node.one" xml:space="preserve"><value>{count} semantic node</value></data>
+  <data name="Trace.viewer.guide.fact.node.other" xml:space="preserve"><value>{count} semantic nodes</value></data>
+  <data name="Trace.viewer.guide.fact.relationship.one" xml:space="preserve"><value>{count} relationship</value></data>
+  <data name="Trace.viewer.guide.fact.relationship.other" xml:space="preserve"><value>{count} relationships</value></data>
+  <data name="Trace.viewer.guide.open" xml:space="preserve"><value>Open diagram guide</value></data>
+  <data name="Trace.viewer.finder.title" xml:space="preserve"><value>Find a node</value></data>
+  <data name="Trace.viewer.finder.close" xml:space="preserve"><value>Close node finder</value></data>
+  <data name="Trace.viewer.finder.placeholder" xml:space="preserve"><value>Search labels or IDs</value></data>
+  <data name="Trace.viewer.finder.search" xml:space="preserve"><value>Search diagram nodes</value></data>
+  <data name="Trace.viewer.finder.results" xml:space="preserve"><value>Diagram nodes</value></data>
+  <data name="Trace.viewer.finder.empty" xml:space="preserve"><value>No matching nodes</value></data>
+  <data name="Trace.viewer.finder.result.focus" xml:space="preserve"><value>Focus {label}</value></data>
+  <data name="Trace.viewer.finder.result.routeStart" xml:space="preserve"><value>Choose {label} as route start</value></data>
+  <data name="Trace.viewer.finder.result.routeTarget" xml:space="preserve"><value>Choose {label} as route destination, {links}</value></data>
+  <data name="Trace.viewer.finder.status.empty" xml:space="preserve"><value>No matching nodes</value></data>
+  <data name="Trace.viewer.finder.status.count.one" xml:space="preserve"><value>{count} matching node</value></data>
+  <data name="Trace.viewer.finder.status.count.other" xml:space="preserve"><value>{count} matching nodes</value></data>
+  <data name="Trace.viewer.finder.noun.nodes" xml:space="preserve"><value>nodes</value></data>
+  <data name="Trace.viewer.finder.link.one" xml:space="preserve"><value>{count} link</value></data>
+  <data name="Trace.viewer.finder.link.other" xml:space="preserve"><value>{count} links</value></data>
+  <data name="Trace.viewer.finder.result.focus.one" xml:space="preserve"><value>Focus {label}, {count} related connection</value></data>
+  <data name="Trace.viewer.finder.result.focus.other" xml:space="preserve"><value>Focus {label}, {count} related connections</value></data>
+  <data name="Trace.viewer.finder.status.filtered" xml:space="preserve"><value>{visible} of {available} {noun}</value></data>
+  <data name="Trace.viewer.finder.status.all" xml:space="preserve"><value>{available} {noun}</value></data>
+  <data name="Trace.viewer.passport.eyebrow" xml:space="preserve"><value>Semantic passport</value></data>
+  <data name="Trace.viewer.passport.metadata" xml:space="preserve"><value>Node metadata</value></data>
+  <data name="Trace.viewer.passport.evidence" xml:space="preserve"><value>Verified source evidence</value></data>
+  <data name="Trace.viewer.passport.verified" xml:space="preserve"><value>Verified source</value></data>
+  <data name="Trace.viewer.passport.verificationScope" xml:space="preserve"><value>Verified against local Git at the pinned revision. Remote access has not been checked.</value></data>
+  <data name="Trace.viewer.passport.payload" xml:space="preserve"><value>Payload</value></data>
+  <data name="Trace.viewer.passport.payload.role.request" xml:space="preserve"><value>Request</value></data>
+  <data name="Trace.viewer.passport.payload.role.response" xml:space="preserve"><value>Response</value></data>
+  <data name="Trace.viewer.passport.payload.role.flow" xml:space="preserve"><value>Flow</value></data>
+  <data name="Trace.viewer.passport.payload.diff" xml:space="preserve"><value>{added} added · {removed} removed · {modified} changed · {unchanged} unchanged</value></data>
+  <data name="Trace.viewer.passport.payload.unchanged" xml:space="preserve"><value>{count} unchanged fields</value></data>
+  <data name="Trace.viewer.passport.payload.sample" xml:space="preserve"><value>Sample payload (read-only)</value></data>
+  <data name="Trace.viewer.passport.payload.after" xml:space="preserve"><value>Payload after this change (read-only)</value></data>
+  <data name="Trace.viewer.passport.payload.before" xml:space="preserve"><value>Payload before this change (read-only)</value></data>
+  <data name="Trace.viewer.passport.payload.field.added" xml:space="preserve"><value>Added {path}: {after}</value></data>
+  <data name="Trace.viewer.passport.payload.field.removed" xml:space="preserve"><value>Removed {path}: {before}</value></data>
+  <data name="Trace.viewer.passport.payload.field.modified" xml:space="preserve"><value>Changed {path}: {before} → {after}</value></data>
+  <data name="Trace.viewer.passport.payload.field.unchanged" xml:space="preserve"><value>{path}: {after}</value></data>
+  <data name="Trace.viewer.passport.reach" xml:space="preserve"><value>Authored reach</value></data>
+  <data name="Trace.viewer.passport.reach.trace" xml:space="preserve"><value>Trace authored reachability</value></data>
+  <data name="Trace.viewer.passport.upstream" xml:space="preserve"><value>Upstream</value></data>
+  <data name="Trace.viewer.passport.downstream" xml:space="preserve"><value>Downstream</value></data>
+  <data name="Trace.viewer.passport.upstream.trace" xml:space="preserve"><value>Trace upstream authored reachability</value></data>
+  <data name="Trace.viewer.passport.downstream.trace" xml:space="preserve"><value>Trace downstream authored reachability</value></data>
+  <data name="Trace.viewer.passport.close" xml:space="preserve"><value>Close semantic passport</value></data>
+  <data name="Trace.viewer.passport.move" xml:space="preserve"><value>Move semantic passport. Drag, use arrow keys, or press Home to reset.</value></data>
+  <data name="Trace.viewer.passport.copy" xml:space="preserve"><value>Copy link</value></data>
+  <data name="Trace.viewer.passport.copy.focus" xml:space="preserve"><value>Copy link to focused node</value></data>
+  <data name="Trace.viewer.passport.relations" xml:space="preserve"><value>Relations</value></data>
+  <data name="Trace.viewer.passport.relations.show" xml:space="preserve"><value>Show connected relationships</value></data>
+  <data name="Trace.viewer.passport.relations.hide" xml:space="preserve"><value>Hide connected relationships</value></data>
+  <data name="Trace.viewer.passport.relations.list" xml:space="preserve"><value>Connected relationships</value></data>
+  <data name="Trace.viewer.passport.copyRelation" xml:space="preserve"><value>Copy relation</value></data>
+  <data name="Trace.viewer.passport.copyNode" xml:space="preserve"><value>Copy node</value></data>
+  <data name="Trace.viewer.passport.copyPinned" xml:space="preserve"><value>Copy link to pinned relationship</value></data>
+  <data name="Trace.viewer.passport.copySource" xml:space="preserve"><value>Copy link to source node</value></data>
+  <data name="Trace.viewer.passport.copy.focused.success" xml:space="preserve"><value>Focused node link copied</value></data>
+  <data name="Trace.viewer.passport.copy.pinned.success" xml:space="preserve"><value>Pinned relationship link copied</value></data>
+  <data name="Trace.viewer.passport.copy.focused.failed" xml:space="preserve"><value>Could not copy focused node link</value></data>
+  <data name="Trace.viewer.passport.copy.pinned.failed" xml:space="preserve"><value>Could not copy pinned relationship link</value></data>
+  <data name="Trace.viewer.passport.relationship.none" xml:space="preserve"><value>No connected relationships</value></data>
+  <data name="Trace.viewer.passport.relationship.count.one" xml:space="preserve"><value>{count} relation</value></data>
+  <data name="Trace.viewer.passport.relationship.count.other" xml:space="preserve"><value>{count} relations</value></data>
+  <data name="Trace.viewer.passport.relationship.show.one" xml:space="preserve"><value>Show {count} connected relationship</value></data>
+  <data name="Trace.viewer.passport.relationship.show.other" xml:space="preserve"><value>Show {count} connected relationships</value></data>
+  <data name="Trace.viewer.passport.relationship.summary" xml:space="preserve"><value>{out} outgoing · {in} incoming{loops}</value></data>
+  <data name="Trace.viewer.passport.relationship.loops" xml:space="preserve"><value> · {count} loop</value></data>
+  <data name="Trace.viewer.passport.relationship.explorer" xml:space="preserve"><value>Direct relationship explorer</value></data>
+  <data name="Trace.viewer.passport.relationship.help" xml:space="preserve"><value>Use arrow keys to explore relationships. Press Enter or Space to pin details; Escape clears.</value></data>
+  <data name="Trace.viewer.passport.relationship.loopsBack" xml:space="preserve"><value>loops back</value></data>
+  <data name="Trace.viewer.passport.relationship.connectsTo" xml:space="preserve"><value>connects to</value></data>
+  <data name="Trace.viewer.passport.relationship.connectsFrom" xml:space="preserve"><value>connects from</value></data>
+  <data name="Trace.viewer.passport.relationship.pinned" xml:space="preserve"><value>Pinned relationship · {from} → {to} · {label}</value></data>
+  <data name="Trace.viewer.passport.relationship.inspect" xml:space="preserve"><value>Inspect relationship {index} of {total}: {from} to {to}, {label}. Press Enter for details.</value></data>
+  <data name="Trace.viewer.passport.relationship.group.out" xml:space="preserve"><value>Outgoing</value></data>
+  <data name="Trace.viewer.passport.relationship.group.in" xml:space="preserve"><value>Incoming</value></data>
+  <data name="Trace.viewer.passport.relationship.group.loop" xml:space="preserve"><value>Self loops</value></data>
+  <data name="Trace.viewer.passport.relationship.row" xml:space="preserve"><value>{group}: {relationship}, {neighbor}</value></data>
+  <data name="Trace.viewer.passport.relationship.direction.out" xml:space="preserve"><value>OUT →</value></data>
+  <data name="Trace.viewer.passport.relationship.direction.in" xml:space="preserve"><value>← IN</value></data>
+  <data name="Trace.viewer.passport.relationship.direction.loop" xml:space="preserve"><value>LOOP</value></data>
+  <data name="Trace.viewer.passport.sourceCount.one" xml:space="preserve"><value>{count} verified source reference</value></data>
+  <data name="Trace.viewer.passport.sourceCount.other" xml:space="preserve"><value>{count} verified source references</value></data>
+  <data name="Trace.viewer.passport.repository.open" xml:space="preserve"><value>Open verified repository revision {revision}</value></data>
+  <data name="Trace.viewer.passport.source.open" xml:space="preserve"><value>Open verified source {path} at revision {revision}</value></data>
+  <data name="Trace.viewer.passport.source.openLink" xml:space="preserve"><value>Open ↗</value></data>
+  <data name="Trace.viewer.passport.reach.upstream.one" xml:space="preserve"><value>Trace {count} upstream authored node</value></data>
+  <data name="Trace.viewer.passport.reach.upstream.other" xml:space="preserve"><value>Trace {count} upstream authored nodes</value></data>
+  <data name="Trace.viewer.passport.reach.downstream.one" xml:space="preserve"><value>Trace {count} downstream authored node</value></data>
+  <data name="Trace.viewer.passport.reach.downstream.other" xml:space="preserve"><value>Trace {count} downstream authored nodes</value></data>
+  <data name="Trace.viewer.passport.reach.noUpstream" xml:space="preserve"><value>No upstream authored nodes</value></data>
+  <data name="Trace.viewer.passport.reach.noDownstream" xml:space="preserve"><value>No downstream authored nodes</value></data>
+  <data name="Trace.viewer.passport.reach.status" xml:space="preserve"><value>{direction} · {nodes} nodes · {links} links · max {hops} hops</value></data>
+  <data name="Trace.viewer.route.eyebrow" xml:space="preserve"><value>Path</value></data>
+  <data name="Trace.viewer.route.start" xml:space="preserve"><value>Click where the path starts</value></data>
+  <data name="Trace.viewer.route.start.find" xml:space="preserve"><value>Find start</value></data>
+  <data name="Trace.viewer.route.start.find.aria" xml:space="preserve"><value>Find a route start</value></data>
+  <data name="Trace.viewer.route.copy" xml:space="preserve"><value>Copy link</value></data>
+  <data name="Trace.viewer.route.copy.aria" xml:space="preserve"><value>Copy link to traced route</value></data>
+  <data name="Trace.viewer.route.clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Trace.viewer.route.clear.aria" xml:space="preserve"><value>Clear route probe</value></data>
+  <data name="Trace.viewer.route.traced" xml:space="preserve"><value>Path</value></data>
+  <data name="Trace.viewer.route.pickTwo" xml:space="preserve"><value>Click two nodes on the diagram</value></data>
+  <data name="Trace.viewer.route.pickOne" xml:space="preserve"><value>Click a node on the diagram</value></data>
+  <data name="Trace.viewer.route.controls" xml:space="preserve"><value>Route journey controls</value></data>
+  <data name="Trace.viewer.route.previous" xml:space="preserve"><value>Previous route position</value></data>
+  <data name="Trace.viewer.route.play" xml:space="preserve"><value>Play route journey</value></data>
+  <data name="Trace.viewer.route.pause" xml:space="preserve"><value>Pause route journey</value></data>
+  <data name="Trace.viewer.route.replay" xml:space="preserve"><value>Replay route journey</value></data>
+  <data name="Trace.viewer.route.next" xml:space="preserve"><value>Next route position</value></data>
+  <data name="Trace.viewer.route.journey" xml:space="preserve"><value>Journey</value></data>
+  <data name="Trace.viewer.route.pause.label" xml:space="preserve"><value>Pause</value></data>
+  <data name="Trace.viewer.route.replay.label" xml:space="preserve"><value>Replay</value></data>
+  <data name="Trace.viewer.route.overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Trace.viewer.route.overview.aria" xml:space="preserve"><value>Show complete route overview</value></data>
+  <data name="Trace.viewer.route.instructions" xml:space="preserve"><value>Click a start, then an end. Paths follow the arrows.</value></data>
+  <data name="Trace.viewer.route.destination" xml:space="preserve"><value>Where does the path from {label} end?</value></data>
+  <data name="Trace.viewer.route.destination.find" xml:space="preserve"><value>Find target</value></data>
+  <data name="Trace.viewer.route.destination.find.aria" xml:space="preserve"><value>Find a reachable route destination</value></data>
+  <data name="Trace.viewer.route.differentDestination" xml:space="preserve"><value>Choose a different destination</value></data>
+  <data name="Trace.viewer.route.distinct" xml:space="preserve"><value>Pick two different nodes.</value></data>
+  <data name="Trace.viewer.route.unreachable" xml:space="preserve"><value>Cannot reach {label} from here</value></data>
+  <data name="Trace.viewer.route.unreachable.detail" xml:space="preserve"><value>{target} cannot be reached from {source} along the arrows. Pick a highlighted node.</value></data>
+  <data name="Trace.viewer.route.start.instructions" xml:space="preserve"><value>Next, pick the end. Only nodes you can reach will light up.</value></data>
+  <data name="Trace.viewer.route.copy.success" xml:space="preserve"><value>Traced route link copied</value></data>
+  <data name="Trace.viewer.route.copy.failed" xml:space="preserve"><value>Could not copy traced route link</value></data>
+  <data name="Trace.viewer.route.position" xml:space="preserve"><value>Route position {index} of {total}: {label}</value></data>
+  <data name="Trace.viewer.route.step" xml:space="preserve"><value>Step {index} of {total} · {phase} · {label}</value></data>
+  <data name="Trace.viewer.route.motionRequired" xml:space="preserve"><value>Automatic journey requires Live motion</value></data>
+  <data name="Trace.viewer.route.trigger.clear" xml:space="preserve"><value>Clear traced route</value></data>
+  <data name="Trace.viewer.route.overview.status" xml:space="preserve"><value>{nodes} · {hops} · shortest path</value></data>
+  <data name="Trace.viewer.route.overview.node.one" xml:space="preserve"><value>{count} node</value></data>
+  <data name="Trace.viewer.route.overview.node.other" xml:space="preserve"><value>{count} nodes</value></data>
+  <data name="Trace.viewer.route.overview.hop.one" xml:space="preserve"><value>{count} step</value></data>
+  <data name="Trace.viewer.route.overview.hop.other" xml:space="preserve"><value>{count} steps</value></data>
+  <data name="Trace.viewer.route.phase.playing" xml:space="preserve"><value>Playing</value></data>
+  <data name="Trace.viewer.route.phase.complete" xml:space="preserve"><value>Complete</value></data>
+  <data name="Trace.viewer.route.phase.inspecting" xml:space="preserve"><value>Inspecting</value></data>
+  <data name="Trace.viewer.route.destination.count.one" xml:space="preserve"><value>{count} reachable node is highlighted. Click it.</value></data>
+  <data name="Trace.viewer.route.destination.count.other" xml:space="preserve"><value>{count} reachable nodes are highlighted. Click one.</value></data>
+  <data name="Trace.viewer.route.noOutgoing" xml:space="preserve"><value>No arrows lead out of this node. Clear it and pick another start.</value></data>
+  <data name="Trace.viewer.route.result.title" xml:space="preserve"><value>{source} to {target}</value></data>
+  <data name="Trace.viewer.route.finder.source.title" xml:space="preserve"><value>Choose route start</value></data>
+  <data name="Trace.viewer.route.finder.source.placeholder" xml:space="preserve"><value>Search route sources</value></data>
+  <data name="Trace.viewer.route.finder.source.empty" xml:space="preserve"><value>No matching route sources</value></data>
+  <data name="Trace.viewer.route.finder.source.results" xml:space="preserve"><value>Nodes that can start a route</value></data>
+  <data name="Trace.viewer.route.finder.source.noun" xml:space="preserve"><value>route sources</value></data>
+  <data name="Trace.viewer.route.finder.source.badge" xml:space="preserve"><value>start</value></data>
+  <data name="Trace.viewer.route.finder.target.title" xml:space="preserve"><value>Destination from {label}</value></data>
+  <data name="Trace.viewer.route.finder.target.placeholder" xml:space="preserve"><value>Search reachable destinations</value></data>
+  <data name="Trace.viewer.route.finder.target.empty" xml:space="preserve"><value>No matching reachable destinations</value></data>
+  <data name="Trace.viewer.route.finder.target.results" xml:space="preserve"><value>Reachable route destinations</value></data>
+  <data name="Trace.viewer.route.finder.target.noun" xml:space="preserve"><value>reachable destinations</value></data>
+  <data name="Trace.viewer.route.hop.one" xml:space="preserve"><value>{count} hop</value></data>
+  <data name="Trace.viewer.route.hop.other" xml:space="preserve"><value>{count} hops</value></data>
+  <data name="Trace.viewer.lens.eyebrow" xml:space="preserve"><value>Semantic lens</value></data>
+  <data name="Trace.viewer.lens.title" xml:space="preserve"><value>Compare system roles</value></data>
+  <data name="Trace.viewer.lens.close" xml:space="preserve"><value>Close semantic lens</value></data>
+  <data name="Trace.viewer.lens.instruction" xml:space="preserve"><value>Choose up to two semantic kinds. One reveals its real traffic; two compare only direct authored relationships.</value></data>
+  <data name="Trace.viewer.lens.kinds" xml:space="preserve"><value>Semantic kinds</value></data>
+  <data name="Trace.viewer.lens.choose" xml:space="preserve"><value>Choose a kind to inspect its nodes and touching relationships.</value></data>
+  <data name="Trace.viewer.lens.copy" xml:space="preserve"><value>Copy link to semantic lens</value></data>
+  <data name="Trace.viewer.lens.clear" xml:space="preserve"><value>Clear semantic lens</value></data>
+  <data name="Trace.viewer.lens.open" xml:space="preserve"><value>Open semantic lens</value></data>
+  <data name="Trace.viewer.lens.openActive" xml:space="preserve"><value>Open active semantic lens</value></data>
+  <data name="Trace.viewer.lens.legend" xml:space="preserve"><value>Semantic legend</value></data>
+  <data name="Trace.viewer.lens.legend.inspect.one" xml:space="preserve"><value>Inspect {label}, {count} node</value></data>
+  <data name="Trace.viewer.lens.legend.inspect.other" xml:space="preserve"><value>Inspect {label}, {count} nodes</value></data>
+  <data name="Trace.viewer.lens.kind.count.one" xml:space="preserve"><value>{label}, {count} node</value></data>
+  <data name="Trace.viewer.lens.kind.count.other" xml:space="preserve"><value>{label}, {count} nodes</value></data>
+  <data name="Trace.viewer.lens.compare.one" xml:space="preserve"><value>{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationship</value></data>
+  <data name="Trace.viewer.lens.compare.other" xml:space="preserve"><value>{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationships</value></data>
+  <data name="Trace.viewer.lens.single" xml:space="preserve"><value>{nodes} · {relationships} · connected peers remain visible</value></data>
+  <data name="Trace.viewer.lens.node.one" xml:space="preserve"><value>{count} {label} node</value></data>
+  <data name="Trace.viewer.lens.node.other" xml:space="preserve"><value>{count} {label} nodes</value></data>
+  <data name="Trace.viewer.lens.relationship.one" xml:space="preserve"><value>{count} touching relationship</value></data>
+  <data name="Trace.viewer.lens.relationship.other" xml:space="preserve"><value>{count} touching relationships</value></data>
+  <data name="Trace.viewer.radar.title" xml:space="preserve"><value>Semantic radar</value></data>
+  <data name="Trace.viewer.radar.building" xml:space="preserve"><value>Building overview</value></data>
+  <data name="Trace.viewer.radar.openFull" xml:space="preserve"><value>Open full semantic radar</value></data>
+  <data name="Trace.viewer.radar.open" xml:space="preserve"><value>Open radar</value></data>
+  <data name="Trace.viewer.radar.close" xml:space="preserve"><value>Close semantic radar</value></data>
+  <data name="Trace.viewer.radar.surface" xml:space="preserve"><value>Diagram overview. Click a node to focus it, or use arrow keys to pan.</value></data>
+  <data name="Trace.viewer.radar.click" xml:space="preserve"><value>Click node</value></data>
+  <data name="Trace.viewer.radar.drag" xml:space="preserve"><value>Drag to pan</value></data>
+  <data name="Trace.viewer.radar.space" xml:space="preserve"><value>Semantic radar needs more MAP space.</value></data>
+  <data name="Trace.viewer.radar.nodes" xml:space="preserve"><value>Semantic diagram radar nodes</value></data>
+  <data name="Trace.viewer.radar.focus" xml:space="preserve"><value>Focus {label} from Semantic Radar</value></data>
+  <data name="Trace.viewer.radar.status" xml:space="preserve"><value>{count} nodes · {viewport}</value></data>
+  <data name="Trace.viewer.radar.fullMap" xml:space="preserve"><value>{count} nodes · full map</value></data>
+  <data name="Trace.viewer.radar.compacted" xml:space="preserve"><value>Radar compacted to avoid covering the Semantic Passport or MAP controls.</value></data>
+  <data name="Trace.viewer.radar.cancelWaiting" xml:space="preserve"><value>Cancel semantic radar waiting for more MAP space</value></data>
+  <data name="Trace.viewer.radar.needsSpace" xml:space="preserve"><value>Semantic radar needs more visible MAP space</value></data>
+  <data name="Trace.viewer.radar.viewport.full" xml:space="preserve"><value>full map</value></data>
+  <data name="Trace.viewer.radar.viewport.width" xml:space="preserve"><value>{percent}% width</value></data>
+  <data name="Trace.viewer.radar.viewport.scale" xml:space="preserve"><value>{percent}% viewport</value></data>
+  <data name="Trace.viewer.nav.controls" xml:space="preserve"><value>Diagram view controls</value></data>
+  <data name="Trace.viewer.nav.route" xml:space="preserve"><value>Trace a directed route</value></data>
+  <data name="Trace.viewer.nav.route.title" xml:space="preserve"><value>Trace route (R)</value></data>
+  <data name="Trace.viewer.nav.route.short" xml:space="preserve"><value>ROUTE</value></data>
+  <data name="Trace.viewer.nav.radar" xml:space="preserve"><value>Open semantic radar</value></data>
+  <data name="Trace.viewer.nav.radar.title" xml:space="preserve"><value>Semantic radar (M)</value></data>
+  <data name="Trace.viewer.nav.radar.short" xml:space="preserve"><value>MAP</value></data>
+  <data name="Trace.viewer.nav.lens" xml:space="preserve"><value>Open semantic lens</value></data>
+  <data name="Trace.viewer.nav.lens.title" xml:space="preserve"><value>Semantic lens (L)</value></data>
+  <data name="Trace.viewer.nav.lens.short" xml:space="preserve"><value>LENS</value></data>
+  <data name="Trace.viewer.nav.find" xml:space="preserve"><value>Find a node</value></data>
+  <data name="Trace.viewer.nav.find.title" xml:space="preserve"><value>Find a node (/)</value></data>
+  <data name="Trace.viewer.outline.title" xml:space="preserve"><value>Node index</value></data>
+  <data name="Trace.viewer.rail.show" xml:space="preserve"><value>Notes &amp; index</value></data>
+  <data name="Trace.viewer.rail.controls" xml:space="preserve"><value>Side panel</value></data>
+  <data name="Trace.viewer.rail.collapse" xml:space="preserve"><value>Collapse side panel</value></data>
+  <data name="Trace.viewer.rail.bottom" xml:space="preserve"><value>Move panel below the diagram</value></data>
+  <data name="Trace.viewer.rail.right" xml:space="preserve"><value>Move panel beside the diagram</value></data>
+  <data name="Trace.viewer.nav.guide" xml:space="preserve"><value>Open diagram guide</value></data>
+  <data name="Trace.viewer.nav.guide.title" xml:space="preserve"><value>Diagram guide (?)</value></data>
+  <data name="Trace.viewer.nav.zoomOut" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="Trace.viewer.nav.zoomOut.title" xml:space="preserve"><value>Zoom out (-)</value></data>
+  <data name="Trace.viewer.nav.reset" xml:space="preserve"><value>Reset diagram view</value></data>
+  <data name="Trace.viewer.nav.reset.title" xml:space="preserve"><value>Reset view (0)</value></data>
+  <data name="Trace.viewer.nav.read" xml:space="preserve"><value>READ</value></data>
+  <data name="Trace.viewer.nav.zoomIn" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="Trace.viewer.nav.zoomIn.title" xml:space="preserve"><value>Zoom in (+)</value></data>
+  <data name="Trace.viewer.nav.camera" xml:space="preserve"><value>{hint}. Reset diagram view</value></data>
+  <data name="Trace.viewer.nav.camera.title" xml:space="preserve"><value>{semantic}{hint} · reset view (0)</value></data>
+  <data name="Trace.viewer.nav.camera.semantic" xml:space="preserve"><value>Semantic camera active · </value></data>
+  <data name="Trace.viewer.nav.level.map" xml:space="preserve"><value>MAP</value></data>
+  <data name="Trace.viewer.nav.level.read" xml:space="preserve"><value>READ</value></data>
+  <data name="Trace.viewer.nav.level.full" xml:space="preserve"><value>FULL</value></data>
+  <data name="Trace.viewer.nav.level.auto" xml:space="preserve"><value>AUTO</value></data>
+  <data name="Trace.viewer.nav.detail.map" xml:space="preserve"><value>Zoom in to reveal relationship labels and node context</value></data>
+  <data name="Trace.viewer.nav.detail.read" xml:space="preserve"><value>Zoom in again to reveal tags and annotations</value></data>
+  <data name="Trace.viewer.nav.detail.full" xml:space="preserve"><value>Full diagram detail</value></data>
+  <data name="Trace.viewer.intent.summary" xml:space="preserve"><value>{label}. {out} outgoing, {in} incoming{loops}. {total} connections. Press Enter for details.</value></data>
+  <data name="Trace.viewer.intent.loops" xml:space="preserve"><value>, {count} self loop</value></data>
+  <data name="Trace.viewer.common.copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="Trace.viewer.common.copyFailed" xml:space="preserve"><value>Copy failed</value></data>
+  <data name="Trace.viewer.common.copyLink" xml:space="preserve"><value>Copy link</value></data>
+  <data name="Trace.viewer.common.clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Trace.viewer.common.close" xml:space="preserve"><value>Close</value></data>
+  <data name="Trace.viewer.passport.explain" xml:space="preserve"><value>Explain</value></data>
+  <data name="Trace.viewer.passport.explain.show" xml:space="preserve"><value>Show the explanation for this node</value></data>
+  <data name="Trace.viewer.passport.explanation" xml:space="preserve"><value>Explanation</value></data>
+  <data name="Trace.viewer.passport.explanation.back" xml:space="preserve"><value>{label} explanation. Activate to return to the passport</value></data>
+  <data name="Trace.viewer.passport.explanation.backLink" xml:space="preserve"><value>Back to passport</value></data>
+  <data name="Trace.viewer.passport.drilldowns" xml:space="preserve"><value>Child diagrams</value></data>
+  <data name="Trace.viewer.passport.drilldowns.list" xml:space="preserve"><value>Open a child diagram</value></data>
+  <data name="Trace.viewer.passport.drilldowns.hint" xml:space="preserve"><value>Ctrl+click or double-click opens the first entry</value></data>
+  <data name="Trace.viewer.passport.drilldowns.open" xml:space="preserve"><value>Open {label}</value></data>
+  <data name="Trace.viewer.passport.back" xml:space="preserve"><value>Back to parent</value></data>
+  <data name="Trace.viewer.passport.back.aria" xml:space="preserve"><value>Return to the parent diagram</value></data>
+  <data name="Trace.viewer.nav.back" xml:space="preserve"><value>Back</value></data>
+  <data name="Trace.viewer.nav.back.title" xml:space="preserve"><value>Return to the parent diagram</value></data>
+  <data name="Trace.Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Trace.NoParent" xml:space="preserve"><value>The parent process could not be verified.</value></data>
+  <data name="Trace.Missing" xml:space="preserve"><value>The Archify template is missing.</value></data>
+  <data name="Trace.Largest" xml:space="preserve"><value>Largest displayed write with a known path · {0} · {1} – {2} · {3}</value></data>
+  <data name="Trace.LoadError" xml:space="preserve"><value>Cannot load the diagram (0x{0:X8}). Check that Microsoft Edge WebView2 Runtime is available.</value></data>
+  <data name="Trace.ReadHelp" xml:space="preserve"><value>Includes reads from files, the network and other devices.</value></data>
+  <data name="Trace.WriteHelp" xml:space="preserve"><value>Transfers also include the network and devices. The physical disk is identified separately.</value></data>
+  <data name="Trace.Title" xml:space="preserve"><value>Process trace</value></data>
+  <data name="Trace.Description" xml:space="preserve"><value>Archify diagram of process launch and I/O transfers.</value></data>
+  <data name="Trace.Origin" xml:space="preserve"><value>Launch origin</value></data>
+  <data name="Trace.Read" xml:space="preserve"><value>I/O reads</value></data>
+  <data name="Trace.Write" xml:space="preserve"><value>I/O writes</value></data>
+  <data name="Trace.ParentEdge" xml:space="preserve"><value>parent</value></data>
+  <data name="Trace.ReadEdge" xml:space="preserve"><value>read</value></data>
+  <data name="Trace.WriteEdge" xml:space="preserve"><value>write</value></data>
+  <data name="Trace.Legend" xml:space="preserve"><value>Legend</value></data>
+  <data name="Trace.Process" xml:space="preserve"><value>Process</value></data>
+  <data name="Trace.Io" xml:space="preserve"><value>I/O transfers</value></data>
+  <data name="Trace.Parent" xml:space="preserve"><value>Parent</value></data>
+  <data name="Trace.Chain" xml:space="preserve"><value>Known launch chain</value></data>
+  <data name="Trace.Snapshot" xml:space="preserve"><value>Selected snapshot</value></data>
+  <data name="Trace.Source" xml:space="preserve"><value>Transfer source</value></data>
+  <data name="Trace.Focus" xml:space="preserve"><value>Focus</value></data>
+  <data name="Trace.Component" xml:space="preserve"><value>Diagram component</value></data>
+</root>

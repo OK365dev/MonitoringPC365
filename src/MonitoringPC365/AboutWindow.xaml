@@ -1,10 +1,11 @@
 <Window x:Class="MonitoringPC365.AboutWindow" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="O aplikaci" Width="404" SizeToContent="Height" ResizeMode="NoResize"
+        xmlns:local="clr-namespace:MonitoringPC365"
+        Title="{local:Loc Dialogs.About}" Width="404" SizeToContent="Height" ResizeMode="NoResize"
         Icon="/MonitoringPC365;component/Assets/MonitoringPC365.ico"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False" UseLayoutRounding="True"
-        Background="#0C121C" Foreground="#F1F5FC" FontFamily="Segoe UI" FontSize="14" Language="cs-CZ">
+        Background="#0C121C" Foreground="#F1F5FC" FontFamily="Segoe UI" FontSize="14" Language="{x:Static local:UiText.XamlLanguage}">
     <StackPanel Margin="28,26,28,22" TextBlock.TextAlignment="Center">
         <Image Source="/MonitoringPC365;component/Assets/Logo.png" Width="84" Height="84"
                RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -13,15 +14,28 @@
             <TextBlock x:Name="VersionText" FontSize="13" Foreground="#79F4D3" FontWeight="SemiBold"/>
         </Border>
         <TextBlock Margin="0,16,0,20" Foreground="#B6C7DB" TextWrapping="Wrap" LineHeight="21"
-                   Text="Sleduje využití disku, procesoru a paměti. Pomůže zjistit, které procesy čtou a zapisují soubory."/>
+                   Text="{local:Loc Dialogs.AboutDescription}"/>
         <Border BorderBrush="#27374A" BorderThickness="0,1,0,0" Padding="0,15,0,20">
             <StackPanel>
-                <TextBlock Text="Autor" Foreground="#A8B8CF" FontSize="13"/>
+                <TextBlock Text="{local:Loc Dialogs.Author}" Foreground="#A8B8CF" FontSize="13"/>
                 <TextBlock x:Name="AuthorText" Margin="0,3,0,0" FontSize="17" FontWeight="SemiBold"/>
             </StackPanel>
         </Border>
+        <TextBlock Text="{local:Loc Dialogs.Language}" Foreground="#A8B8CF" FontSize="13"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,6">
+            <ComboBox x:Name="LanguageChoice" SelectedValuePath="Tag" Width="140" Padding="8,5"
+                      AutomationProperties.Name="{local:Loc Dialogs.Language}">
+                <ComboBoxItem Tag="cs" Content="Čeština" Language="cs-CZ"/>
+                <ComboBoxItem Tag="en" Content="English" Language="en-US"/>
+            </ComboBox>
+            <Button x:Name="SaveLanguage" Content="{local:Loc Dialogs.Save}" Click="SaveLanguageClick"
+                    Margin="8,0,0,0" Padding="16,5" Background="#26394F" Foreground="White"
+                    BorderThickness="0" Cursor="Hand"/>
+        </StackPanel>
+        <TextBlock x:Name="LanguageStatus" Text="{local:Loc Dialogs.NextLaunch}" TextWrapping="Wrap"
+                   AutomationProperties.LiveSetting="Polite" Foreground="#B6C7DB" FontSize="13" Margin="0,0,0,16"/>
         <Button Width="124" Height="36" IsCancel="True" IsDefault="True" Cursor="Hand"
                 Background="#70E5CB" Foreground="#10252D" BorderThickness="0"
-                FontWeight="SemiBold" Content="Zavřít"/>
+                FontWeight="SemiBold" Content="{local:Loc Dialogs.Close}"/>
     </StackPanel>
 </Window>

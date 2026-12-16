@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Windows;
 
 namespace MonitoringPC365;
@@ -7,7 +6,7 @@ public partial class App : Application
 {
     protected override void OnStartup(StartupEventArgs e)
     {
-        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("cs-CZ");
+        UiText.Initialize(UiText.ResolveLanguage(e.Args, UiText.ReadPreference()));
         base.OnStartup(e);
     }
 }

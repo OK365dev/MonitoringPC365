@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Dialogs.About" xml:space="preserve"><value>About</value></data>
+  <data name="Dialogs.AboutDescription" xml:space="preserve"><value>Monitors disk, CPU and memory usage. Helps identify which processes are reading and writing files.</value></data>
+  <data name="Dialogs.Alienware" xml:space="preserve"><value>Helper process for Dell’s Alienware Command Center. The app manages performance profiles, cooling and lighting for your computer and accessories.</value></data>
+  <data name="Dialogs.AppVersion" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Dialogs.Author" xml:space="preserve"><value>Author</value></data>
+  <data name="Dialogs.Chain" xml:space="preserve"><value>Available process chain</value></data>
+  <data name="Dialogs.ClipboardBusy" xml:space="preserve"><value>The clipboard is currently unavailable. Try again later.</value></data>
+  <data name="Dialogs.ClipboardEmpty" xml:space="preserve"><value>The clipboard is empty.</value></data>
+  <data name="Dialogs.ClipboardError" xml:space="preserve"><value>Could not read the clipboard.</value></data>
+  <data name="Dialogs.ClipboardTitle" xml:space="preserve"><value>Clipboard preview</value></data>
+  <data name="Dialogs.ClipboardUnsupported" xml:space="preserve"><value>No preview is available for these formats.</value></data>
+  <data name="Dialogs.ClipboardWaiting" xml:space="preserve"><value>Waiting for clipboard contents…</value></data>
+  <data name="Dialogs.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Dialogs.Count" xml:space="preserve"><value>Count</value></data>
+  <data name="Dialogs.Coverage" xml:space="preserve"><value>Selection {0:HH:mm:ss} – {1:HH:mm:ss} · ETW since {2:HH:mm:ss} · lost events {3}{4}</value></data>
+  <data name="Dialogs.Cpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="Dialogs.Description" xml:space="preserve"><value>File description</value></data>
+  <data name="Dialogs.Disk" xml:space="preserve"><value>Disk {0}</value></data>
+  <data name="Dialogs.EtwAll" xml:space="preserve"><value>ETW files · all processes</value></data>
+  <data name="Dialogs.EtwFiles" xml:space="preserve"><value>ETW files</value></data>
+  <data name="Dialogs.EtwProcess" xml:space="preserve"><value>ETW files · {0} · PID {1}</value></data>
+  <data name="Dialogs.Failed" xml:space="preserve"><value>Could not save your language preference.</value></data>
+  <data name="Dialogs.FileHint" xml:space="preserve"><value>File version and signature reflect the file available when you opened these details. It may have changed since the snapshot.</value></data>
+  <data name="Dialogs.FileIo" xml:space="preserve"><value>File I/O</value></data>
+  <data name="Dialogs.FilePath" xml:space="preserve"><value>File path</value></data>
+  <data name="Dialogs.Files" xml:space="preserve"><value>files</value></data>
+  <data name="Dialogs.FirstWrite" xml:space="preserve"><value>First write</value></data>
+  <data name="Dialogs.Google" xml:space="preserve"><value>Search Google for “{0}”</value></data>
+  <data name="Dialogs.Image" xml:space="preserve"><value>image</value></data>
+  <data name="Dialogs.IncompleteIo" xml:space="preserve"><value>Process transfer data is incomplete for this snapshot.</value></data>
+  <data name="Dialogs.IoHint" xml:space="preserve"><value>Transfers include files, network traffic and other devices. These counters cannot identify a specific disk or file.</value></data>
+  <data name="Dialogs.IoRead" xml:space="preserve"><value>I/O read</value></data>
+  <data name="Dialogs.IoWrite" xml:space="preserve"><value>I/O write</value></data>
+  <data name="Dialogs.Language" xml:space="preserve"><value>Application language</value></data>
+  <data name="Dialogs.LastWrite" xml:space="preserve"><value>Last write</value></data>
+  <data name="Dialogs.Loading" xml:space="preserve"><value>Loading local program information…</value></data>
+  <data name="Dialogs.LocalOnly" xml:space="preserve"><value>Details are available only for files on a local fixed drive.</value></data>
+  <data name="Dialogs.Logical" xml:space="preserve"><value>File requests</value></data>
+  <data name="Dialogs.LogicalHint" xml:space="preserve"><value>File requests across all disks, excluding Windows paging. Some data may come from the cache.</value></data>
+  <data name="Dialogs.MissingPath" xml:space="preserve"><value>Windows did not provide the program path.</value></data>
+  <data name="Dialogs.NextLaunch" xml:space="preserve"><value>Changes take effect the next time you start the app.</value></data>
+  <data name="Dialogs.NoConfirmedPath" xml:space="preserve"><value>No confirmed file path in the selected range.</value></data>
+  <data name="Dialogs.NoEvents" xml:space="preserve"><value>No events available for the selected range.</value></data>
+  <data name="Dialogs.NoPath" xml:space="preserve"><value>Path unavailable</value></data>
+  <data name="Dialogs.NoPreview" xml:space="preserve"><value>No preview: {0}</value></data>
+  <data name="Dialogs.NoWrites" xml:space="preserve"><value>The process reported no writes in this sample. These data cannot attribute any disk writes to this process.</value></data>
+  <data name="Dialogs.OtherFormat" xml:space="preserve"><value>other format</value></data>
+  <data name="Dialogs.PartOf" xml:space="preserve"><value>According to the file information, this process is part of {0}.</value></data>
+  <data name="Dialogs.Partial" xml:space="preserve"><value> · partial coverage</value></data>
+  <data name="Dialogs.Physical" xml:space="preserve"><value>Physical disk</value></data>
+  <data name="Dialogs.PhysicalHint" xml:space="preserve"><value>Transfers on the disk selected in the chart. The system may write cached data to disk.</value></data>
+  <data name="Dialogs.Pid" xml:space="preserve"><value>PID</value></data>
+  <data name="Dialogs.PlainText" xml:space="preserve"><value>Plain text</value></data>
+  <data name="Dialogs.Process" xml:space="preserve"><value>Process</value></data>
+  <data name="Dialogs.ProcessDetails" xml:space="preserve"><value>Process details</value></data>
+  <data name="Dialogs.Product" xml:space="preserve"><value>Product</value></data>
+  <data name="Dialogs.ProgramDescription" xml:space="preserve"><value>The program description reads “{0}”.</value></data>
+  <data name="Dialogs.ProgramPath" xml:space="preserve"><value>Program path</value></data>
+  <data name="Dialogs.Ram" xml:space="preserve"><value>RAM</value></data>
+  <data name="Dialogs.Read" xml:space="preserve"><value>Read</value></data>
+  <data name="Dialogs.ReadError" xml:space="preserve"><value>Could not read or verify the file. It may have moved or access may be restricted.</value></data>
+  <data name="Dialogs.RecordedFile" xml:space="preserve"><value>File at the recorded path</value></data>
+  <data name="Dialogs.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Dialogs.RichText" xml:space="preserve"><value>formatted text</value></data>
+  <data name="Dialogs.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Dialogs.Saved" xml:space="preserve"><value>Saved. Language at next launch: {0}.</value></data>
+  <data name="Dialogs.Search" xml:space="preserve"><value>Search the web ↗</value></data>
+  <data name="Dialogs.SearchError" xml:space="preserve"><value>Could not open your browser. Check the default browser in Windows.</value></data>
+  <data name="Dialogs.ShowTrace" xml:space="preserve"><value>Show trace in Archify</value></data>
+  <data name="Dialogs.Signature" xml:space="preserve"><value>Digital signature</value></data>
+  <data name="Dialogs.SignatureError" xml:space="preserve"><value>Verification failed (0x{0:X8})</value></data>
+  <data name="Dialogs.Signer" xml:space="preserve"><value>Signed by</value></data>
+  <data name="Dialogs.Snapshot" xml:space="preserve"><value>PID {0}    ·    Snapshot {1:MMM d, yyyy HH:mm:ss}</value></data>
+  <data name="Dialogs.Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Dialogs.StartEtw" xml:space="preserve"><value>Start ETW</value></data>
+  <data name="Dialogs.StartHint" xml:space="preserve"><value>Start ETW in the main window for detailed measurements.</value></data>
+  <data name="Dialogs.StopEtw" xml:space="preserve"><value>Stop ETW</value></data>
+  <data name="Dialogs.StopEtwLoss" xml:space="preserve"><value>Stop ETW · lost events {0}</value></data>
+  <data name="Dialogs.Summary" xml:space="preserve"><value>{0} · {1} · read {2} · written {3}</value></data>
+  <data name="Dialogs.TextEmpty" xml:space="preserve"><value>The text is empty.</value></data>
+  <data name="Dialogs.TransferLimit" xml:space="preserve"><value>Up to 100 largest transfers grouped by process and path. Events may arrive late. Refresh reloads the same time range.</value></data>
+  <data name="Dialogs.Truncated" xml:space="preserve"><value>Preview truncated · limit of 4,096 UTF-16 code units</value></data>
+  <data name="Dialogs.UnknownAuthor" xml:space="preserve"><value>Not specified</value></data>
+  <data name="Dialogs.UnknownPath" xml:space="preserve"><value>Unknown path</value></data>
+  <data name="Dialogs.UnknownProcess" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Dialogs.UnknownPurpose" xml:space="preserve"><value>Local information does not indicate what this process does.</value></data>
+  <data name="Dialogs.Unsigned" xml:space="preserve"><value>No embedded signature found</value></data>
+  <data name="Dialogs.Unverified" xml:space="preserve"><value>Not verified</value></data>
+  <data name="Dialogs.Verified" xml:space="preserve"><value>Signature verified locally</value></data>
+  <data name="Dialogs.Version" xml:space="preserve"><value>Version</value></data>
+  <data name="Dialogs.Write" xml:space="preserve"><value>Write</value></data>
+  <data name="Dialogs.WriteTotal" xml:space="preserve"><value>Written in selection   {0}</value></data>
+</root>
