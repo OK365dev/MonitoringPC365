@@ -135,6 +135,9 @@ public partial class MainWindow : Window
     private void ShowAbout(object sender, RoutedEventArgs e) =>
         new AboutWindow { Owner = this }.ShowDialog();
 
+    private void ShowClipboard(object sender, RoutedEventArgs e) =>
+        new ClipboardPreviewWindow { Owner = this }.ShowDialog();
+
     private async void ToggleEtw(object sender, RoutedEventArgs e)
     {
         if (tracing != null)
