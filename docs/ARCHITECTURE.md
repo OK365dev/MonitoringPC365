@@ -36,17 +36,15 @@ Pomocník otevře vlastní náhodně pojmenovanou relaci Microsoft TraceEvent s 
 
 **Soukromí.** Cesty k souborům a účty mohou být osobní. Do projektových záznamů ukládat souhrny a anonymizované příklady. Při zavření uvolnit prostředky a zahodit historii.
 
-## Navrženo pro M5 · Paměť a schránka
-
-**Schránka.** Číst při výslovném místním požadavku v běžném uživatelském kontextu. Zobrazit omezený náhled bez vykonávání obsahu a aktivních odkazů. Obsah držet pouze po dobu zobrazení náhledu, mimo historické snímky, ETW, WebView2, výpisy i export. Připravit chování pro dočasně nedostupnou schránku a velikostní limity podle formátu.
-
-Rozsah a pořadí ověření popisuje [roadmapa M5](../ROADMAP.md#m5--verze-11--schránka-a-paměť).
-
 ## Přijatá rozhodnutí · 15. 12. 2026
 
 **ADR-14 · Přehled RAM.** Běžný sběr čte systémové počty stránek jedním voláním `K32GetPerformanceInfo`. Násobení velikostí stránky dává počet bajtů. Využití fyzické paměti vychází z rozdílu celkové a dostupné fyzické paměti. Hodnoty commit a jeho limit popisují samostatnou systémovou veličinu. Živý přehled, graf a detail paměti používají stejnou historii a volbu času. Seznam největších pracovních sad využívá údaje z již pořízeného snímku procesů. Pracovní sady mohou zahrnovat sdílené stránky. [GetPerformanceInfo](https://learn.microsoft.com/en-us/windows/win32/api/psapi/nf-psapi-getperformanceinfo) · [Význam počtů stránek](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-performance_information) · [Pracovní sada procesu](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.workingset64)
 
 **ADR-15 · Souborová cache a standby.** Běžný vzorkovací cyklus čte velikost rezidentní části systémové souborové cache z anglického čítače PDH `Memory\System Cache Resident Bytes`. Celková standby je součet čítačů `Standby Cache Reserve Bytes`, `Standby Cache Normal Priority Bytes` a `Standby Cache Core Bytes`. Je součástí dostupné RAM a systém ji může znovu využít. Zobrazujeme ji vedle rezidentní cache jako samostatnou veličinu. Chybí-li některý čítač standby, celý její součet je nedostupný. Historie zachovává stávající časový a paměťový limit. Sběr funguje s běžnými uživatelskými právy. [Čítače paměti Windows](https://learn.microsoft.com/en-us/windows/win32/memory/memory-performance-information) · [Systémová souborová cache](https://learn.microsoft.com/en-us/windows-server/administration/performance-tuning/subsystem/cache-memory-management/troubleshoot)
+
+## Přijatá rozhodnutí · 16. 12. 2026
+
+**ADR-16 · Náhled schránky.** Tlačítko na kartě **Schránka** spustí jednorázové čtení v běžném uživatelském kontextu. Používáme Win32 a prostý Unicode text. Běžící čtení může čekat na aplikaci, která obsah poskytne až na vyžádání, proto pracuje mimo vlákno UI a celý monitor povoluje nejvýše jedno probíhající čtení. Kopie respektuje velikost přiděleného bloku a obsahuje nejvýše 4 096 jednotek UTF-16. U obrázků, souborů a dalších formátů se zjišťuje pouze jejich typ. Při zavření se text v nativním okně zahodí a výsledek opožděného čtení se už nezobrazí. Náhled má životní cyklus oddělený od měření a jeho historie. [Operace schránky Windows](https://learn.microsoft.com/en-us/windows/win32/dataxchg/clipboard-operations) · [GetClipboardData](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getclipboarddata) · [Roadmapa M5](../ROADMAP.md#m5--verze-11--schránka-a-paměť)
 
 ## Distribuční balíčky
 

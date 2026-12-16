@@ -119,6 +119,7 @@
             <StackPanel Orientation="Horizontal">
                 <RadioButton x:Name="OverviewTab" Content="Přehled" IsChecked="True"/>
                 <RadioButton x:Name="MemoryTab" Content="Paměť"/>
+                <RadioButton x:Name="ClipboardTab" Content="Schránka"/>
             </StackPanel>
             <Button x:Name="Live" Click="BackToLive" Visibility="Collapsed" HorizontalAlignment="Left"
                     Padding="10,4" Margin="16,0,0,0" Content="Zpět naživo" Foreground="#10252D" Background="#70E5CB" BorderThickness="0"/>
@@ -296,6 +297,19 @@
             <TextBlock DockPanel.Dock="Right" x:Name="Coverage"/>
             <TextBlock Text="Kliknutím otevřete detail procesu. I/O zahrnuje i síť a zařízení."/>
         </DockPanel>
+        <Border Grid.Row="2" Grid.RowSpan="3" Style="{StaticResource Panel}"
+                Visibility="{Binding IsChecked, ElementName=ClipboardTab, Converter={StaticResource VisibleWhenChecked}}">
+            <StackPanel MaxWidth="580" HorizontalAlignment="Left">
+                <TextBlock Text="Aktuální obsah schránky" FontSize="19" FontWeight="SemiBold"/>
+                <TextBlock Margin="0,10,0,18" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
+                           Text="Schránku načteme jen po stisknutí tlačítka, i při prohlížení historie. Zobrazíme až 4 096 jednotek UTF-16 prostého textu. U ostatních formátů uvedeme jen jejich typ."/>
+                <Button x:Name="ShowClipboardButton" Click="ShowClipboard" Content="Zobrazit obsah schránky"
+                        HorizontalAlignment="Left" Padding="16,9" Background="#70E5CB" Foreground="#10252D"
+                        BorderThickness="0" FontWeight="SemiBold" Cursor="Hand"/>
+                <TextBlock Margin="0,18,0,0" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
+                           Text="Náhled může obsahovat citlivé údaje. Po zavření ho aplikace zahodí. Obsah schránky zůstane beze změny."/>
+            </StackPanel>
+        </Border>
         <Grid Grid.Row="2" Grid.RowSpan="3"
               Visibility="{Binding IsChecked, ElementName=MemoryTab, Converter={StaticResource VisibleWhenChecked}}">
             <Grid.RowDefinitions>

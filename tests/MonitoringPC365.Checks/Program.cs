@@ -19,6 +19,9 @@ internal static class Program
     {
         if (args is ["--article"])
             return ArticleScreens.Run();
+        if (args is ["--clipboard-sandbox"])
+            return ClipboardSandbox.Run();
+        ClipboardChecks.Run();
         CheckRates();
         CheckMemory();
         CheckCache();
@@ -402,6 +405,7 @@ internal static class Program
                 window.OverviewTab.IsChecked = true;
                 window.UpdateLayout();
                 CheckAboutWindow(window);
+                ClipboardChecks.CheckWindow(window);
                 CheckDetailWindow(window);
                 CheckFileWindow(window);
             }

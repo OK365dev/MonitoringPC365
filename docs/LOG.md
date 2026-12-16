@@ -115,3 +115,9 @@ Složka byla následně přejmenována na `releases`. Místní balíček se pře
 
 - Test třikrát přečetl vlastní 64MiB soubor, celkem 192 MiB. V kartě **File Summary** měl soubor v obou snímcích 64 MiB ve standby. Mezi snímky s časovým odstupem se promítla také běžná správa paměti systému.
 - Rezidentní souborová cache má vlastní čítač. V obou fázích se její vzorek v aplikaci shodoval na bajt s následným odečtem `SystemCacheResidentBytes` přes CIM. RAMMap poskytl souhrn standby a kontrolu konkrétního souboru. [Popis RAMMap](https://learn.microsoft.com/en-us/sysinternals/downloads/rammap) · [Význam rezidentní cache](https://learn.microsoft.com/en-us/windows-server/administration/performance-tuning/subsystem/cache-memory-management/troubleshoot)
+
+## 16. 12. 2026 · M5-03, náhled schránky
+
+- Tlačítko na kartě **Schránka** otevře nativní náhled prostého textu s limitem 4 096 jednotek UTF-16. U obrázků, souborů a formátovaného textu zobrazí zjištěný typ. Náhled se při zavření vyčistí. [Pravidla čtení a životního cyklu](ARCHITECTURE.md#přijatá-rozhodnutí--16-12-2026)
+- Release s varováními jako chybami, regresní kontroly a `--live --ui` prošly. Syntetické scénáře ověřily neplatné Unicode, zkrácení na hranici páru UTF-16, ukončení čekání a nejvýše jedno běžící čtení. Revize ověřila oddělení od historie měření a datových výstupů.
+- V čistém Windows Sandboxu s vypnutou sítí a přesměrováním schránky prošly prázdný stav, Unicode, obsazená schránka a čtení po uvolnění, přesný limit, zkrácení i rozpoznání obrázku, souboru a formátovaného textu. Zkouška otevřela náhled dvakrát přes tlačítko a ověřila vyčištění i načtení čerstvého vzorku. Při chybějící nebo povolené deklaraci přesměrování test skončil před operací se schránkou. [Testovací postup](TESTING.md#m5-03--ruční-kontrola-náhledu-schránky)
