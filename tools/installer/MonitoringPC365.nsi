@@ -1,16 +1,17 @@
 ﻿Unicode true
 RequestExecutionLevel admin
 ManifestSupportedOS all
-Name "MonitoringPC365 1.0.0"
+Name "MonitoringPC365 ${AppVersion}"
 OutFile "${Output}"
 SetCompressor zlib
-VIProductVersion "1.0.0.0"
+VIProductVersion "${AppVersion}.0"
 VIAddVersionKey "ProductName" "MonitoringPC365"
 VIAddVersionKey "FileDescription" "Instalace MonitoringPC365"
-VIAddVersionKey "FileVersion" "1.0.0"
+VIAddVersionKey "FileVersion" "${AppVersion}"
 VIAddVersionKey "LegalCopyright" "Copyright © 2026 Radek Vlach"
 
 !include "LogicLib.nsh"
+!include "nsDialogs.nsh"
 !include "WinVer.nsh"
 !include "x64.nsh"
 !include "${Stage}\manifest.nsh"
@@ -20,10 +21,26 @@ VIAddVersionKey "LegalCopyright" "Copyright © 2026 Radek Vlach"
 Var ShortcutAttempted
 Var RegistrationAttempted
 
+Page custom ConfirmInstallation
 Page instfiles
 UninstPage uninstConfirm
 UninstPage instfiles
 LoadLanguageFile "${NSISDIR}\Contrib\Language files\Czech.nlf"
+LoadLanguageFile "${NSISDIR}\Contrib\Language files\English.nlf"
+LangString Unsupported ${LANG_CZECH} "Instalace vyžaduje Windows 11 x64."
+LangString Unsupported ${LANG_ENGLISH} "Setup requires Windows 11 x64."
+LangString ConfirmInstall ${LANG_CZECH} "Nainstalovat MonitoringPC365 ${AppVersion} pro všechny uživatele do $INSTDIR?"
+LangString ConfirmInstall ${LANG_ENGLISH} "Install MonitoringPC365 ${AppVersion} for all users in $INSTDIR?"
+LangString Redirected ${LANG_CZECH} "Cesta obsahuje přesměrovanou složku. Operace byla zastavena."
+LangString Redirected ${LANG_ENGLISH} "The path contains a redirected folder. The operation has been stopped."
+LangString Occupied ${LANG_CZECH} "Instalační složku nelze vytvořit nebo již existuje zástupce či registrace. Nejprve odinstalujte předchozí verzi."
+LangString Occupied ${LANG_ENGLISH} "Setup cannot create the installation folder, or a shortcut or registration already exists. Uninstall the previous version first."
+LangString RolledBack ${LANG_CZECH} "Instalace se nezdařila. Instalační soubory byly odstraněny."
+LangString RolledBack ${LANG_ENGLISH} "Installation failed. The installation files have been removed."
+LangString Incomplete ${LANG_CZECH} "Instalace se nezdařila. Ověřte, zda ve složce $INSTDIR, nabídce Start nebo seznamu nainstalovaných aplikací nezůstaly položky MonitoringPC365."
+LangString Incomplete ${LANG_ENGLISH} "Installation failed. Check $INSTDIR, the Start menu and the list of installed apps for remaining MonitoringPC365 items."
+LangString un.Failed ${LANG_CZECH} "Odinstalaci nelze dokončit. Zavřete aplikaci a zkontrolujte registraci instalace."
+LangString un.Failed ${LANG_ENGLISH} "Uninstallation could not finish. Close the app and check its installation registration."
 
 ; Ignore /D and the uninstaller's internal _?= directory override.
 !macro FixedTarget
@@ -40,7 +57,7 @@ LoadLanguageFile "${NSISDIR}\Contrib\Language files\Czech.nlf"
   ${If} $0 != -1
     IntOp $0 $0 & 0x400
     ${If} $0 != 0
-      MessageBox MB_ICONSTOP "Cesta obsahuje přesměrovanou složku. Operace byla zastavena." /SD IDOK
+      MessageBox MB_ICONSTOP "$(Redirected)" /SD IDOK
       Abort
     ${EndIf}
   ${EndIf}
@@ -51,6 +68,7 @@ LoadLanguageFile "${NSISDIR}\Contrib\Language files\Czech.nlf"
   DeleteRegValue HKLM "${AppKey}" "DisplayName"
   DeleteRegValue HKLM "${AppKey}" "DisplayVersion"
   DeleteRegValue HKLM "${AppKey}" "InstallLocation"
+  DeleteRegValue HKLM "${AppKey}" "InstallerLanguage"
   DeleteRegValue HKLM "${AppKey}" "DisplayIcon"
   DeleteRegValue HKLM "${AppKey}" "UninstallString"
   DeleteRegValue HKLM "${AppKey}" "NoModify"
@@ -58,18 +76,59 @@ LoadLanguageFile "${NSISDIR}\Contrib\Language files\Czech.nlf"
 !macroend
 
 Function .onInit
-  !insertmacro FixedTarget
+  ; LangDLL preselects $LANGUAGE even when Windows uses another language.
+  StrCpy $LANGUAGE ${LANG_CZECH}
+  ${IfNot} ${Silent}
+    Push ""
+    Push ${LANG_CZECH}
+    Push "Czech"
+    Push ${LANG_ENGLISH}
+    Push "English"
+    Push A
+    LangDLL::LangDialog "MonitoringPC365" "Vyberte jazyk / Select language"
+    Pop $0
+    ${If} $0 == ${LANG_ENGLISH}
+      StrCpy $LANGUAGE ${LANG_ENGLISH}
+    ${ElseIf} $0 != ${LANG_CZECH}
+      Abort
+    ${EndIf}
+  ${EndIf}
+FunctionEnd
+
+Function ValidatePlatform
+  ; NSIS activates the selected language table after .onInit returns.
   ${IfNot} ${IsNativeAMD64}
   ${OrIfNot} ${AtLeastWin11}
   ${OrIf} ${IsServerOS}
-    MessageBox MB_ICONSTOP "Instalace vyžaduje Windows 11 x64." /SD IDOK
-    Abort
+    MessageBox MB_ICONSTOP "$(Unsupported)" /SD IDOK
+    SetErrorLevel 2
+    Quit
   ${EndIf}
-  MessageBox MB_YESNO|MB_ICONQUESTION "Nainstalovat MonitoringPC365 1.0.0 pro všechny uživatele do $INSTDIR?" /SD IDYES IDYES +2
-    Abort
+FunctionEnd
+
+Function ConfirmInstallation
+  Call ValidatePlatform
+  !insertmacro FixedTarget
+  nsDialogs::Create 1018
+  Pop $0
+  ; Abort would skip this page and continue straight to installation.
+  ${If} $0 == "error"
+    SetErrorLevel 2
+    Quit
+  ${EndIf}
+  ${NSD_CreateLabel} 0 8u 100% 80u "$(ConfirmInstall)"
+  Pop $0
+  ${If} $0 == "error"
+  ${OrIf} $0 == 0
+    SetErrorLevel 2
+    Quit
+  ${EndIf}
+  nsDialogs::Show
 FunctionEnd
 
 Section
+  ; Silent setup skips custom pages.
+  Call ValidatePlatform
   !insertmacro FixedTarget
   !insertmacro CheckDirectory "$PROGRAMFILES64"
   !insertmacro CheckDirectory "$SMPROGRAMS"
@@ -96,9 +155,14 @@ Section
   CreateShortcut "${Link}" "$INSTDIR\MonitoringPC365.exe"
   IfErrors failed
   StrCpy $RegistrationAttempted 1
-  WriteRegStr HKLM "${AppKey}" "DisplayName" "MonitoringPC365 1.0.0"
-  WriteRegStr HKLM "${AppKey}" "DisplayVersion" "1.0.0"
+  WriteRegStr HKLM "${AppKey}" "DisplayName" "MonitoringPC365 ${AppVersion}"
+  WriteRegStr HKLM "${AppKey}" "DisplayVersion" "${AppVersion}"
   WriteRegStr HKLM "${AppKey}" "InstallLocation" "$INSTDIR"
+  ${If} $LANGUAGE == ${LANG_ENGLISH}
+    WriteRegStr HKLM "${AppKey}" "InstallerLanguage" "en"
+  ${Else}
+    WriteRegStr HKLM "${AppKey}" "InstallerLanguage" "cs"
+  ${EndIf}
   WriteRegStr HKLM "${AppKey}" "DisplayIcon" "$INSTDIR\MonitoringPC365.exe"
   WriteRegStr HKLM "${AppKey}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegDWORD HKLM "${AppKey}" "NoModify" 1
@@ -106,7 +170,7 @@ Section
   IfErrors failed
   Goto done
 occupied:
-  MessageBox MB_ICONSTOP "Instalační složku nelze vytvořit nebo již existuje zástupce či registrace. Nejprve odinstalujte předchozí verzi." /SD IDOK
+  MessageBox MB_ICONSTOP "$(Occupied)" /SD IDOK
   Abort
 failed:
   SetErrorLevel 2
@@ -133,16 +197,20 @@ failed:
   !insertmacro RemoveEmptyDirectories
   RMDir "$INSTDIR"
   IfErrors incomplete
-  MessageBox MB_ICONSTOP "Instalace se nezdařila. Instalační soubory byly odstraněny." /SD IDOK
+  MessageBox MB_ICONSTOP "$(RolledBack)" /SD IDOK
   Abort
 incomplete:
-  MessageBox MB_ICONSTOP "Instalace se nezdařila. Ověřte, zda ve složce $INSTDIR, nabídce Start nebo seznamu nainstalovaných aplikací nezůstaly položky MonitoringPC365." /SD IDOK
+  MessageBox MB_ICONSTOP "$(Incomplete)" /SD IDOK
   Abort
 done:
 SectionEnd
 
 Function un.onInit
   !insertmacro FixedTarget
+  StrCpy $LANGUAGE ${LANG_CZECH}
+  ReadRegStr $0 HKLM "${AppKey}" "InstallerLanguage"
+  StrCmpS $0 "en" 0 +2
+    StrCpy $LANGUAGE ${LANG_ENGLISH}
 FunctionEnd
 
 Section "Uninstall"
@@ -174,7 +242,7 @@ Section "Uninstall"
   Goto done
 failed:
   SetErrorLevel 2
-  MessageBox MB_ICONSTOP "Odinstalaci nelze dokončit. Zavřete aplikaci a zkontrolujte registraci instalace." /SD IDOK
+  MessageBox MB_ICONSTOP "$(un.Failed)" /SD IDOK
   Abort
 done:
 SectionEnd

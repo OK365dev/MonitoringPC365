@@ -16,6 +16,19 @@ internal static class LocalizationChecks
             && UiText.ResolveLanguage(["--language", "cs"], "en") == "cs"
             && UiText.ResolveLanguage(["--language", "unknown"], "en") == "en"
             && UiText.ResolveLanguage(["--language"], "unknown") == "cs", "Language precedence");
+        Require(UiText.ResolveLanguage([], null, "en") == "en"
+            && UiText.ResolveLanguage([], "cs", "en") == "cs"
+            && UiText.ResolveLanguage(["--language", "en"], "cs", "cs") == "en"
+            && UiText.ResolveLanguage(["--language", "bad"], "bad", "en") == "en"
+            && UiText.ResolveLanguage([], null, "bad") == "cs", "Installer language precedence");
+
+        const string app = @"C:\Program Files\MonitoringPC365\";
+        Require(UiText.MatchesInstallation(@"c:\Program Files\.\monitoringpc365", app)
+            && !UiText.MatchesInstallation(null, app)
+            && !UiText.MatchesInstallation(@"C:Program Files\MonitoringPC365", app)
+            && !UiText.MatchesInstallation(@"C:\Program Files\MonitoringPC365" + '\0', app)
+            && !UiText.MatchesInstallation(app, app + @"Portable\")
+            && !UiText.MatchesInstallation(app, @"D:\MonitoringPC365\"), "Installer directory isolation");
 
         foreach (string group in new[] { "Main", "Dialogs", "Trace" })
         {
