@@ -1,5 +1,7 @@
 # MonitoringPC365
 
+**Čeština** · [English](README.en.md)
+
 **Co právě vytěžuje můj počítač?** MonitoringPC365 je aplikace pro Windows 11, která pomáhá zjistit, proč disk pracuje, co zatěžuje procesor a které programy zabírají paměť. Když aktivita vyskočí jen na okamžik, můžeš se k ní vrátit v grafu.
 
 ## Stáhnout pro Windows 11 x64
@@ -43,6 +45,7 @@ Porovnej SHA-256 staženého ZIPu s otiskem na stránce vydání, rozbal celý Z
 - **Podrobnější přehled RAM.** Využitá a dostupná paměť, vývoj v čase a procesy s nejvyšší spotřebou.
 - **Souborová cache Windows.** Kolik paměti zabírá mezipaměť a kterou její část může systém podle potřeby využít znovu.
 - **Náhled schránky na vyžádání.** Po kliknutí se zobrazí aktuální text. Obsah zůstane místní a nebude v historii měření.
+- **Čeština a angličtina.** Instalátor nabídne **Czech** jako výchozí volbu a **English** jako druhou možnost. Aplikace se po instalaci otevře ve zvoleném jazyce.
 
 Pořadí práce a plán ověření najdeš v [roadmapě verze 1.1](ROADMAP.md#m5--verze-11--schránka-a-paměť).
 
