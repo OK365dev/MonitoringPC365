@@ -6,15 +6,15 @@
 
 ## Download for Windows 11 x64
 
-### MonitoringPC365 1.0.0
+### MonitoringPC365 1.1.0
 
-**[Download installer · EXE, about 63 MiB](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.0.0-portable/MonitoringPC365-1.0.0-setup-win-x64.exe)** · [SHA-256 checksum file](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.0.0-portable/MonitoringPC365-1.0.0-setup-win-x64.exe.sha256)
+**[Download installer · EXE](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.1.0/MonitoringPC365-1.1.0-setup-win-x64.exe)** · [SHA-256 checksum file](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.1.0/MonitoringPC365-1.1.0-setup-win-x64.exe.sha256)
 
-Before running the installer, compare the downloaded EXE's SHA-256 hash with the one on the release page. The installer requires administrator privileges and has no Authenticode digital signature. Windows may show an unknown publisher. After installation, open **MonitoringPC365** from the Start menu. To uninstall it, go to **Installed apps** in Windows Settings. [Release 1.0.0 and checksums](https://github.com/OK365dev/MonitoringPC365/releases/tag/v1.0.0-portable)
+Before running the installer, compare the downloaded EXE's SHA-256 hash with the one on the release page. The installer requires administrator privileges and has no Authenticode digital signature. Windows may show an unknown publisher. After installation, open **MonitoringPC365** from the Start menu. To uninstall it, go to **Installed apps** in Windows Settings. [Release 1.1.0 and checksums](https://github.com/OK365dev/MonitoringPC365/releases/tag/v1.1.0)
 
-### MonitoringPC365 1.0.0 (Portable)
+### MonitoringPC365 1.1.0 (Portable)
 
-**[Download portable version · ZIP, about 66 MiB](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.0.0-portable/MonitoringPC365-1.0.0-portable-win-x64.zip)** · [SHA-256 checksum file](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.0.0-portable/MonitoringPC365-1.0.0-portable-win-x64.zip.sha256)
+**[Download portable version · ZIP](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.1.0/MonitoringPC365-1.1.0-portable-win-x64.zip)** · [SHA-256 checksum file](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.1.0/MonitoringPC365-1.1.0-portable-win-x64.zip.sha256)
 
 Compare the ZIP's SHA-256 hash with the one on the release page, extract the entire ZIP and run `MonitoringPC365.exe`. The portable version runs without installation. Both versions include .NET. Archify diagrams require Microsoft Edge WebView2 Runtime. [Release overview](releases/README.md)
 
@@ -40,14 +40,14 @@ Compare the ZIP's SHA-256 hash with the one on the release page, extract the ent
 
 *Example of writes to disk D: with simulated values.* [More screenshots, including the Archify diagram](docs/clanek/Popisky.md)
 
-## Planned for version 1.1
+## What’s new in version 1.1
 
-- **Detailed RAM overview.** Used and available memory, changes over time and the processes using the most memory.
-- **Windows file cache.** How much memory the cache occupies and how much the system can reuse as needed.
+- **Detailed RAM overview.** View used and available memory, changes over time and the processes using the most memory.
+- **Windows file cache.** See how much memory the cache occupies and how much the system can reuse as needed.
 - **On-demand clipboard preview.** Click to display the current text. It stays local and is excluded from monitoring history.
-- **Czech and English.** The installer offers **Czech** by default and **English** as the second option. The installed app opens in the language you choose.
+- **Czech and English.** The interface is available in Czech and English. The installer offers **Czech** by default and **English** as the second option. The installed app opens in the language you choose.
 
-See the [version 1.1 roadmap](ROADMAP.md#m5--verze-11--schránka-a-paměť) for the planned work and verification.
+[Version 1.1 roadmap](ROADMAP.md#m5--verze-11--schránka-a-paměť)
 
 ## User guide
 

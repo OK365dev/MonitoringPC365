@@ -153,3 +153,9 @@ Složka byla následně přejmenována na `releases`. Místní balíček se pře
 Dne 17. 12. prošla také kontrola přesné shody obou názvů grafů s českými a anglickými jazykovými prostředky. Při dalším pokusu na hostiteli zabránil ovládání Správce úloh rozdíl úrovní oprávnění. Připojení k oknu Předčítání skončilo chybou při identifikaci procesu okna.
 
 Radek Vlach schválil uzavření M5-04 v rozsahu provedených zkoušek. Před vydáním 1.1 se přeskočily přímé porovnání se Správcem úloh, ověření slovního výstupu čtečky a hodinový zátěžový test.
+
+## 17. 12. 2026 · Vydání 1.1.0
+
+- Radek Vlach schválil zveřejnění. Portable ZIP a instalátor Windows 11 x64 vznikly ze stejné revize `941e08f11afbce2aa05629a776929d9a27d120c7`. Tag `v1.1.0` ukazuje na tuto revizi. [Vydání 1.1.0](https://github.com/OK365dev/MonitoringPC365/releases/tag/v1.1.0)
+- V čistých Windows 11 Sandbox prošlo spuštění Portable v obou jazycích, česká i anglická instalace a odinstalace a opakované spuštění ze Startu s vybraným jazykem. Kontrola ověřila shodu 439 souborů v Portable ZIP a v obou instalacích. Instalátor je bez digitálního podpisu. Požadavek na oprávnění správce je v manifestu a zobrazení výzvy UAC se u finálního kandidáta samostatně neopakovalo.
+- Po zveřejnění proběhlo úplné stažení obou balíčků i obou souborů SHA-256 bez přihlášení. Velikosti a otisky všech čtyř souborů se shodují se schválenými kopiemi. V GitHub Releases i v místní složce jsou k dispozici verze 1.1.0 a 1.0.0. [Přehled vydání](../releases/README.md)
