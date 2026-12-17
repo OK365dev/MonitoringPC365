@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,7 +11,7 @@ using MonitoringPC365.Collector;
 internal static class ArticleScreens
 {
     private const int MiB = 1 << 20;
-    private const string Output = "docs/clanek";
+    private static string outputDirectory = "docs/clanek";
     private const string Disk = "0 D:";
     private static readonly DateTimeOffset Minute = new(2026, 12, 14, 14, 32, 0, TimeSpan.FromHours(1));
     private static readonly int[] Writes = [2, 4, 8, 12, 4, 2, 8, 24];
@@ -25,20 +24,31 @@ internal static class ArticleScreens
         public override DateTimeOffset GetUtcNow() => Minute.AddMinutes(1).ToUniversalTime();
     }
 
-    public static int Run()
+    public static int Run(bool m5 = false)
     {
-        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("cs-CZ");
-        Directory.CreateDirectory(Output);
+        if (m5)
+            outputDirectory = ".artifacts/article-m5";
+        else
+            UiText.Initialize("cs");
+        Directory.CreateDirectory(outputDirectory);
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         app.Startup += async (_, _) =>
         {
             try
             {
-                var report = CreateReport();
-                Dashboard();
-                Details(report);
-                Tables(report);
-                await Diagram(report);
+                if (m5)
+                {
+                    Dashboard(memory: true);
+                    ClipboardExample();
+                }
+                else
+                {
+                    var report = CreateReport();
+                    Dashboard();
+                    Details(report);
+                    Tables(report);
+                    await Diagram(report);
+                }
                 app.Shutdown(0);
             }
             catch (Exception ex)
@@ -84,7 +94,18 @@ internal static class ArticleScreens
         return result;
     }
 
-    private static void Dashboard()
+    private static void ClipboardExample()
+    {
+        var dialog = new ClipboardPreviewWindow(new ClipboardReader(_ => throw new InvalidOperationException()));
+        dialog.PreviewStatus.Text = UiText.Get("Dialogs.PlainText");
+        dialog.PreviewText.Text = UiText.LanguageCode == "en"
+            ? "Test report\n\nInterval: 14:32:20 – 14:32:28\nMeasurement complete."
+            : "Zkušební protokol\n\nInterval: 14:32:20 – 14:32:28\nMěření dokončeno.";
+        Save(dialog, 680, 410, $"clipboard-{UiText.LanguageCode}", dialog.Title);
+        dialog.Close();
+    }
+
+    private static void Dashboard(bool memory = false)
     {
         var window = new MainWindow();
         var samples = new List<Sample>();
@@ -109,11 +130,28 @@ internal static class ArticleScreens
             var sample = new Sample(Minute.AddSeconds(t), (t + 1) * 1000, new Dictionary<string, DiskStats>
                 { [Disk] = disk, [DiskStats.All] = disk }, cpu,
                 MemoryStats.FromPages(4096, 4_000_000, (ulong)(2_480_000 - 800 * t), 2_000_000, 6_000_000), rows, 0);
+            if (memory)
+            {
+                int peak = Math.Max(0, 8 - Math.Abs(t - 28));
+                sample = sample with
+                {
+                    Memory = MemoryStats.FromPages(4096, 4_194_304, (ulong)(2_480_000 - peak * 80_000),
+                        (ulong)(2_000_000 + peak * 80_000), 6_000_000),
+                    Cache = new CacheStats((320 + peak * 16L) * MiB, (1600 - peak * 80L) * MiB)
+                };
+            }
             window.Present(sample);
             samples.Add(sample);
         }
         window.DiskPicker.SelectedValue = Disk;
         window.Pause.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        if (memory)
+        {
+            window.MemoryTab.IsChecked = true;
+            window.SelectInterval(samples[20], samples[28]);
+            Save(window, 1170, 755, $"memory-{UiText.LanguageCode}", UiText.Get("Main.Memory") + "  ·  14:32:20 – 14:32:28");
+            return;
+        }
         window.SelectSample(samples[28]);
         window.Etw.Content = "Zastavit ETW";
         window.Rows.SelectedIndex = 0;
@@ -194,13 +232,13 @@ internal static class ArticleScreens
     private static void SaveElement(FrameworkElement content, int width, int height, string name, string title)
     {
         var panel = new DockPanel { Background = Brush("#0C121C"), UseLayoutRounding = true,
-            Language = System.Windows.Markup.XmlLanguage.GetLanguage("cs-CZ") };
+            Language = UiText.XamlLanguage };
         TextElement.SetFontFamily(panel, new FontFamily("Segoe UI"));
         TextElement.SetForeground(panel, Brushes.White);
         TextElement.SetFontSize(panel, 14);
         var bar = new DockPanel { Background = Brush("#18283C"), Height = 46 };
         DockPanel.SetDock(bar, Dock.Bottom);
-        var label = new TextBlock { Text = "SIMULACE", Foreground = Brush("#70E5CB"),
+        var label = new TextBlock { Text = UiText.LanguageCode == "en" ? "SIMULATION" : "SIMULACE", Foreground = Brush("#70E5CB"),
             FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(18,0,22,0) };
         DockPanel.SetDock(label, Dock.Right);
         bar.Children.Add(label);
@@ -216,7 +254,7 @@ internal static class ArticleScreens
         bitmap.Render(panel);
         var png = new PngBitmapEncoder();
         png.Frames.Add(BitmapFrame.Create(bitmap));
-        using var output = File.Create(Path.Combine(Output, name + ".png"));
+        using var output = File.Create(Path.Combine(outputDirectory, name + ".png"));
         png.Save(output);
         panel.Children.Remove(content);
         Console.WriteLine($"{name}: {bitmap.PixelWidth} x {bitmap.PixelHeight}");

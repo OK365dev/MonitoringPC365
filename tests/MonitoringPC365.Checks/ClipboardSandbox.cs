@@ -141,8 +141,31 @@ internal static class ClipboardSandbox
         {
             main.Show();
             main.ClipboardTab.IsChecked = true;
-            CheckDialog(main, "První vzorek 🐎");
-            CheckDialog(main, "Druhý vzorek");
+            Clipboard.Clear();
+            CheckDialog(main, "Dialogs.ClipboardEmpty");
+            foreach (string sample in new[] { "První vzorek 🐎", "Druhý vzorek" })
+            {
+                Clipboard.SetText(sample);
+                CheckDialog(main, "Dialogs.PlainText", sample);
+            }
+
+            if (!OpenClipboard(new WindowInteropHelper(main).Handle))
+                throw new InvalidOperationException();
+            try
+            {
+                CheckDialog(main, "Dialogs.ClipboardBusy");
+            }
+            finally
+            {
+                if (!CloseClipboard())
+                    throw new InvalidOperationException();
+            }
+
+            string prefix = new('A', 4096);
+            Clipboard.SetText(prefix + "B");
+            CheckDialog(main, "Dialogs.Truncated", prefix);
+            Clipboard.SetFileDropList(new System.Collections.Specialized.StringCollection { Marker });
+            CheckDialog(main, "Dialogs.ClipboardUnsupported", expectedFormat: UiText.Get("Dialogs.Files"));
         }
         finally
         {
@@ -151,9 +174,10 @@ internal static class ClipboardSandbox
         }
     }
 
-    private static void CheckDialog(MainWindow main, string sample)
+    private static void CheckDialog(MainWindow main, string statusKey, string sample = "", string? expectedFormat = null)
     {
-        Clipboard.SetText(sample);
+        string title = UiText.LanguageCode == "en" ? "Clipboard preview" : "Náhled schránky";
+        string status = UiText.Get(statusKey);
         ClipboardPreviewWindow? preview = null;
         bool matched = false;
         long deadline = Environment.TickCount64 + 10000;
@@ -162,7 +186,9 @@ internal static class ClipboardSandbox
         timer.Tick += (_, _) =>
         {
             preview = main.OwnedWindows.OfType<ClipboardPreviewWindow>().FirstOrDefault();
-            matched = preview?.PreviewText.Text == sample;
+            matched = preview?.Title == title && preview.PreviewStatus.Text == status
+                && preview.PreviewText.Text == sample
+                && (expectedFormat is null || preview.PreviewFormats.Text.Contains(expectedFormat, StringComparison.Ordinal));
             if (!matched && Environment.TickCount64 < deadline)
                 return;
             timer.Stop();
@@ -180,8 +206,12 @@ internal static class ClipboardSandbox
         {
             timer.Stop();
         }
-        if (!matched || preview?.PreviewText.Text != "")
+        if (!matched || preview?.PreviewText.Text != "" || preview.PreviewStatus.Text != "" ||
+            preview.PreviewFormats.Text != "")
+        {
+            Console.Error.WriteLine($"FAIL dialog {statusKey} ({UiText.LanguageCode})");
             throw new InvalidOperationException();
+        }
     }
 
     private static void Check(ClipboardStatus status, string? text = null,
