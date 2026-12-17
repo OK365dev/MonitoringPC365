@@ -20,8 +20,12 @@ internal static class Program
         UiText.Initialize(UiText.ResolveLanguage(args, null));
         if (args is ["--article"])
             return ArticleScreens.Run();
-        if (args is ["--clipboard-sandbox"])
+        if (args is ["--article-m5", "--language", "cs" or "en"])
+            return ArticleScreens.Run(m5: true);
+        if (args is ["--clipboard-sandbox"] or ["--clipboard-sandbox", "--language", "cs" or "en"])
             return ClipboardSandbox.Run();
+        if (args.Contains("--article-m5") || args.Contains("--clipboard-sandbox"))
+            return 2;
         LocalizationChecks.Run();
         ClipboardChecks.Run();
         CheckRates();
@@ -396,7 +400,8 @@ internal static class Program
                 window.UpdateLayout();
                 var chartPeer = UIElementAutomationPeer.CreatePeerForElement(window.MemoryHistory);
                 var cachePeer = UIElementAutomationPeer.CreatePeerForElement(window.CacheHistory);
-                Require(cachePeer != null && cachePeer.IsKeyboardFocusable() && cachePeer.GetName().Contains("standby")
+                Require(cachePeer != null && cachePeer.IsKeyboardFocusable()
+                    && cachePeer.GetName() == UiText.Get("Main.CacheChart")
                     && window.CacheHistory.ActualHeight > 70 && window.ResidentCache.Text != "—"
                     && window.StandbyMemory.Text != "—", "Live cache view");
                 Require(chartPeer != null && chartPeer.IsKeyboardFocusable()
