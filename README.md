@@ -6,15 +6,15 @@
 
 ## Stáhnout pro Windows 11 x64
 
-### MonitoringPC365 1.0.0
+### MonitoringPC365 1.1.0
 
-**[Stáhnout instalátor · EXE, přibližně 63 MiB](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.0.0-portable/MonitoringPC365-1.0.0-setup-win-x64.exe)** · [Kontrolní soubor SHA-256](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.0.0-portable/MonitoringPC365-1.0.0-setup-win-x64.exe.sha256)
+**[Stáhnout instalátor · EXE](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.1.0/MonitoringPC365-1.1.0-setup-win-x64.exe)** · [Kontrolní soubor SHA-256](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.1.0/MonitoringPC365-1.1.0-setup-win-x64.exe.sha256)
 
-Před spuštěním porovnej SHA-256 staženého EXE s otiskem na stránce vydání. Instalátor vyžaduje oprávnění správce a je bez digitálního podpisu Authenticode. Windows může zobrazit neznámého vydavatele. Po instalaci otevři **MonitoringPC365** z nabídky Start. Aplikaci odebereš v nastavení Windows v části **Nainstalované aplikace**. [Vydání 1.0.0 a kontrolní otisky](https://github.com/OK365dev/MonitoringPC365/releases/tag/v1.0.0-portable)
+Před spuštěním porovnej SHA-256 staženého EXE s otiskem na stránce vydání. Instalátor vyžaduje oprávnění správce a je bez digitálního podpisu Authenticode. Windows může zobrazit neznámého vydavatele. Po instalaci otevři **MonitoringPC365** z nabídky Start. Aplikaci odebereš v nastavení Windows v části **Nainstalované aplikace**. [Vydání 1.1.0 a kontrolní otisky](https://github.com/OK365dev/MonitoringPC365/releases/tag/v1.1.0)
 
-### MonitoringPC365 1.0.0 (Portable)
+### MonitoringPC365 1.1.0 (Portable)
 
-**[Stáhnout přenosnou verzi · ZIP, přibližně 66 MiB](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.0.0-portable/MonitoringPC365-1.0.0-portable-win-x64.zip)** · [Kontrolní soubor SHA-256](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.0.0-portable/MonitoringPC365-1.0.0-portable-win-x64.zip.sha256)
+**[Stáhnout přenosnou verzi · ZIP](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.1.0/MonitoringPC365-1.1.0-portable-win-x64.zip)** · [Kontrolní soubor SHA-256](https://github.com/OK365dev/MonitoringPC365/releases/download/v1.1.0/MonitoringPC365-1.1.0-portable-win-x64.zip.sha256)
 
 Porovnej SHA-256 staženého ZIPu s otiskem na stránce vydání, rozbal celý ZIP a spusť `MonitoringPC365.exe`. Přenosná verze funguje bez instalace aplikace. Obě varianty obsahují vlastní .NET. Pro diagram Archify potřebují Microsoft Edge WebView2 Runtime. [Přehled vydání](releases/README.md)
 
@@ -40,14 +40,14 @@ Porovnej SHA-256 staženého ZIPu s otiskem na stránce vydání, rozbal celý Z
 
 *Ukázka zápisů na disk D: se simulovanými hodnotami.* [Další snímky včetně diagramu Archify](docs/clanek/Popisky.md)
 
-## Co chystáme ve verzi 1.1
+## Novinky ve verzi 1.1
 
-- **Podrobnější přehled RAM.** Využitá a dostupná paměť, vývoj v čase a procesy s nejvyšší spotřebou.
-- **Souborová cache Windows.** Kolik paměti zabírá mezipaměť a kterou její část může systém podle potřeby využít znovu.
-- **Náhled schránky na vyžádání.** Po kliknutí se zobrazí aktuální text. Obsah zůstane místní a nebude v historii měření.
-- **Čeština a angličtina.** Instalátor nabídne **Czech** jako výchozí volbu a **English** jako druhou možnost. Aplikace se po instalaci otevře ve zvoleném jazyce.
+- **Podrobnější přehled RAM.** Sleduj využitou a dostupnou paměť, vývoj v čase a procesy s nejvyšší spotřebou.
+- **Souborová cache Windows.** Zjisti, kolik paměti zabírá mezipaměť a jakou část může systém podle potřeby využít znovu.
+- **Náhled schránky na vyžádání.** Po kliknutí se zobrazí aktuální text. Obsah zůstává místní a neukládá se do historie měření.
+- **Čeština a angličtina.** Rozhraní je dostupné česky a anglicky. Instalátor nabídne **Czech** jako výchozí volbu a **English** jako druhou možnost. Aplikace se po instalaci otevře ve zvoleném jazyce.
 
-Pořadí práce a plán ověření najdeš v [roadmapě verze 1.1](ROADMAP.md#m5--verze-11--schránka-a-paměť).
+[Roadmapa verze 1.1](ROADMAP.md#m5--verze-11--schránka-a-paměť)
 
 ## Podrobná příručka
 

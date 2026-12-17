@@ -2,7 +2,7 @@
 
 Lokální monitor pro Windows 11 x64. Zobrazuje souhrn i jednotlivé fyzické disky, vytížení CPU, obsazení RAM a dostupné procesy. Aplikace běží při otevřeném okně s právy uživatele.
 
-Tato příručka popisuje verzi 1.1. Aktuální zveřejněné vydání 1.0.0 má vlastní balíčky v [přehledu vydání](../releases/README.md).
+Tato příručka popisuje verzi 1.1. Instalační i přenosnou variantu najdeš v [přehledu vydání](../releases/README.md).
 
 [Zpět na úvod projektu](../README.md)
 
