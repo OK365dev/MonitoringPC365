@@ -102,6 +102,8 @@ Po běžném sestavení spusť z kořene projektu následující příkaz. Vytvo
 
 Ověř 64 MiB ve výběru, 32 MiB u největšího výstupu, pomlčky u čteného manifestu a označení SIMULACE na všech snímcích. Kontrola `--ui` navíc ověřuje malou a velkou ikonu okna přes [WM_GETICON](https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-geticon) a verzi s autorem v dialogu.
 
+Pro ukázky verze 1.1 spusť nástroj s `--article-m5 --language cs` a poté s `--article-m5 --language en`. Zobrazí simulovaný interval měření RAM a cache a náhled předem připraveného textu. Čtyři soubory PNG vzniknou v `.artifacts/article-m5`. Obrazové ukázky nepoužívají systémovou schránku.
+
 ## M5-03 · Ruční kontrola náhledu schránky
 
 Spusť Windows Sandbox s nastavením `<ClipboardRedirection>Disable</ClipboardRedirection>`. Aplikaci i testovací vzorky otevři uvnitř izolovaného systému. [Konfigurace Windows Sandbox](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file) · [Rozhraní schránky Windows](https://learn.microsoft.com/en-us/windows/win32/dataxchg/clipboard)
@@ -114,6 +116,8 @@ Spusť Windows Sandbox s nastavením `<ClipboardRedirection>Disable</ClipboardRe
 6. Ověř, že zavření náhledu odstraní zobrazený text a že opětovné otevření vyžaduje nové čtení na vyžádání. Zkontroluj, že aplikace nemění schránku a neukládá historii jejího obsahu. Do deníku zapiš jen výsledky a omezení ověření.
 
 Automatizovaná zkouška `MonitoringPC365.Checks.exe --clipboard-sandbox` používá skutečnou schránku izolovaného systému a vlastní vzorky. Spouští se uvnitř Sandboxu se vstupní složkou `C:\MpcInput` namapovanou jen ke čtení. Složka obsahuje spouštěcí konfiguraci `clipboard-test.wsb` a soubor `clipboard-sandbox-test.marker` s textem `MonitoringPC365 M5-03 synthetic clipboard test`. Test před přístupem ke schránce ověří účet, marker a výslovně zakázané přesměrování v souboru.
+
+Pro M5-04 spusť stejnou zkoušku s `--clipboard-sandbox --language cs` a poté s `--clipboard-sandbox --language en`. Zkouška ověří jazyk náhledu, stavy prázdné a obsazené schránky, zkrácení, nepodporované soubory a vyčištění náhledu po každém zavření.
 
 ## M5-05 · Ověření jazyka aplikace
 

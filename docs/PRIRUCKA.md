@@ -2,6 +2,8 @@
 
 Lokální monitor pro Windows 11 x64. Zobrazuje souhrn i jednotlivé fyzické disky, vytížení CPU, obsazení RAM a dostupné procesy. Aplikace běží při otevřeném okně s právy uživatele.
 
+Tato příručka popisuje verzi 1.1. Aktuální zveřejněné vydání 1.0.0 má vlastní balíčky v [přehledu vydání](../releases/README.md).
+
 [Zpět na úvod projektu](../README.md)
 
 ## Spuštění
@@ -15,6 +17,28 @@ dotnet run --project src/MonitoringPC365 -c Release
 ```
 
 Po sestavení lze přímo otevřít `src/MonitoringPC365/bin/Release/net10.0-windows/MonitoringPC365.exe`. Ponech ho vedle souborů DLL a JSON i podsložek. Ke spuštění sestavené verze je potřeba .NET Desktop Runtime 10 x64. Interaktivní diagram používá Microsoft Edge WebView2 Runtime.
+
+V dialogu **O aplikaci / About** vyber **Czech** nebo **English** a volbu ulož. Jazyk rozhraní se změní při příštím spuštění aplikace.
+
+## Paměť a cache
+
+Na kartě **Paměť** sleduj využitou, dostupnou a celkovou RAM. **Souborová cache v RAM** označuje rezidentní část systémové souborové cache ve využité RAM. **Pohotovostní (standby)** patří do dostupné RAM a může obsahovat i jiná data než soubory. Hodnoty nesčítej.
+
+Grafy ukazují vývoj využití paměti a cache. Kliknutím vyber snímek, tažením interval s údaji na jeho konci. Při zaměření grafu měň čas šipkami a klávesou Esc se vrať naživo.
+
+## Pauza a historie
+
+**Pozastavit** podrží zobrazení grafů i tabulky na stejném snímku. Sběr pokračuje na pozadí. **Pokračovat** nebo **Zpět naživo** obnoví aktuální přehled. Historie se uchovává v RAM nejvýše 60 minut. Po vypršení vybraného snímku se přehled vrátí naživo.
+
+## Náhled schránky
+
+Na kartě **Schránka** stiskni **Zobrazit obsah schránky** pouze tehdy, když chceš obsah zobrazit. Čtení proběhne na výslovný pokyn i při prohlížení historie. Náhled zobrazí nejvýše 4 096 jednotek UTF-16 prostého textu, u ostatních formátů uvede jejich typ. Obsah může být citlivý. Po zavření náhledu aplikace text zahodí a schránku ponechá beze změny.
+
+## Popisky k simulovaným ukázkám verze 1.1
+
+- **Paměť a cache** ukazuje využitou a dostupnou RAM spolu s rezidentní cache a standby. Hodnoty se překrývají podle svého významu.
+- **Historický snímek** ukazuje společný čas grafů a tabulky při pozastaveném zobrazení.
+- **Schránka** ukazuje simulovaný náhled se zkušebním textem.
 
 ## Jak číst grafy
 
